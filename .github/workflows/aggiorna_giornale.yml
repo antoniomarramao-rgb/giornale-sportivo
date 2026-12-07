@@ -1,0 +1,50 @@
+name: Aggiorna e Pubblica Giornale
+
+on:
+  schedule:
+    - cron: '30 5 * * *' # 06:30 ora italiana (05:30 UTC)
+  workflow_dispatch:     # Permette l'avvio manuale con un clic
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa dipendenze
+        run: pip install -r requirements.txt
+
+      - name: Genera edizione del giornale
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python genera_giornale.py
+
+      - name: Salva dati aggiornati nel repository
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add docs/dati_giornale.json
+          git commit -m "Aggiornamento edizione quotidiana" || exit 0
+          git push
+
+      - name: Carica artefatto GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'docs'
+
+      - name: Pubblica su GitHub Pages
+        uses: actions/deploy-pages@v4
+        
