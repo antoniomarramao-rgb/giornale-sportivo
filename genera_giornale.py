@@ -191,7 +191,8 @@ def cerca_notizie_tavily(query, max_results=5):
 def genera_articoli_ai(
     fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea,
     fonti_serie_b, fonti_serie_c, fonti_reggina,
-    fonti_basket, fonti_tennis, fonti_ciclismo, fonti_motori
+    fonti_basket, fonti_tennis, fonti_ciclismo, fonti_motori,
+    fonti_inverno_acqua_atletica, fonti_guida_tv, fonti_almanacco
 ):
     fallback = {
         "prima_pagina": {
@@ -200,15 +201,8 @@ def genera_articoli_ai(
             "editoriale": fonti_sport[:500] or "Aggiornamento in corso.",
             "spalla": []
         },
-        "juventus": {
-            "titolo": "Pianeta Juventus",
-            "articolo": fonti_juve[:500] or "Aggiornamento in corso.",
-            "indiscrezioni": []
-        },
-        "nazionale": {
-            "titolo": "Nazionale Italiana",
-            "articolo": fonti_nazionale[:500] or "Aggiornamento in corso."
-        },
+        "juventus": {"titolo": "Pianeta Juventus", "articolo": fonti_juve[:500] or "Aggiornamento in corso.", "indiscrezioni": []},
+        "nazionale": {"titolo": "Nazionale Italiana", "articolo": fonti_nazionale[:500] or "Aggiornamento in corso."},
         "coppe_e_formazioni": {
             "serie_a_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
             "champions_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
@@ -227,6 +221,20 @@ def genera_articoli_ai(
             "ciclismo": {"articolo": fonti_ciclismo[:450] or "In aggiornamento.", "punti": []},
             "formula_1": {"articolo": fonti_motori[:450] or "In aggiornamento.", "punti": []},
             "motogp": {"articolo": fonti_motori[:450] or "In aggiornamento.", "punti": []}
+        },
+        "altri_sport": {
+            "sci_alpino": {"articolo": fonti_inverno_acqua_atletica[:450] or "In aggiornamento.", "punti": []},
+            "biathlon": {"articolo": fonti_inverno_acqua_atletica[:450] or "In aggiornamento.", "punti": []},
+            "nuoto": {"articolo": fonti_inverno_acqua_atletica[:450] or "In aggiornamento.", "punti": []},
+            "atletica": {"articolo": fonti_inverno_acqua_atletica[:450] or "In aggiornamento.", "punti": []}
+        },
+        "guida_tv": {
+            "sintesi": fonti_guida_tv[:500] or "Palinsesto in aggiornamento.",
+            "eventi": []
+        },
+        "almanacco": {
+            "santo_del_giorno": "In aggiornamento",
+            "oroscopo": fonti_almanacco[:500] or "In aggiornamento."
         }
     }
 
@@ -269,6 +277,15 @@ FONTI CICLISMO:
 
 FONTI MOTORI (FORMULA 1 E MOTOGP):
 {fonti_motori}
+
+FONTI SCI ALPINO, BIATHLON, NUOTO, ATLETICA:
+{fonti_inverno_acqua_atletica}
+
+FONTI GUIDA TV SPORT OGGI:
+{fonti_guida_tv}
+
+FONTI SANTO DEL GIORNO E OROSCOPO OGGI:
+{fonti_almanacco}
 
 Restituisci esattamente questo schema JSON:
 {{
@@ -333,6 +350,34 @@ Restituisci esattamente questo schema JSON:
       "articolo": "MotoGP: risultati ultima gara, classifica mondiale, prossimo GP, line-up/piloti e indiscrezioni dai box (120-160 parole)",
       "punti": ["Ultima gara", "Mondiale", "Dal paddock MotoGP"]
     }}
+  }},
+  "altri_sport": {{
+    "sci_alpino": {{
+      "articolo": "Sci alpino Coppa del Mondo: ultime gare, classifiche, prossime prove e indiscrezioni squadre (110-150 parole)",
+      "punti": ["Ultima gara", "Classifica", "Prossima gara"]
+    }},
+    "biathlon": {{
+      "articolo": "Biathlon Coppa del Mondo: ultime gare, classifiche, prossime prove e indiscrezioni atleti (110-150 parole)",
+      "punti": ["Ultima gara", "Classifica", "Prossima gara"]
+    }},
+    "nuoto": {{
+      "articolo": "Nuoto: ultimi meeting/campionati, primati/classifiche, prossimi appuntamenti e indiscrezioni (110-150 parole)",
+      "punti": ["Ultimi risultati", "Classifiche/Tempi", "Prossimo evento"]
+    }},
+    "atletica": {{
+      "articolo": "Atletica leggera: ultimi meeting/gare, classifiche/prestazioni, prossimi appuntamenti e indiscrezioni (110-150 parole)",
+      "punti": ["Ultimi risultati", "Classifiche/Prestazioni", "Prossimo evento"]
+    }}
+  }},
+  "guida_tv": {{
+    "sintesi": "Panoramica degli eventi sportivi in TV e streaming oggi (90-130 parole)",
+    "eventi": [
+      {{"ora": "HH:MM", "evento": "Nome gara o partita", "canale": "Canale o piattaforma (es. Sky, DAZN, Rai, Eurosport)"}}
+    ]
+  }},
+  "almanacco": {{
+    "santo_del_giorno": "Nome del santo o dei santi celebrati oggi",
+    "oroscopo": "Oroscopo del giorno per i 12 segni zodiacali in forma chiara e scorrevole (150-220 parole)"
   }}
 }}
 """
@@ -367,6 +412,12 @@ def main():
     fonti_tennis = cerca_notizie_tavily("tennis ATP WTA Sinner italiani risultati classifica tornei oggi", 5)
     fonti_ciclismo = cerca_notizie_tavily("ciclismo risultati classifica prossime gare squadre oggi", 4)
     fonti_motori = cerca_notizie_tavily("Formula 1 MotoGP risultati classifica prossimo gran premio box oggi", 5)
+    fonti_inverno_acqua_atletica = cerca_notizie_tavily(
+        "sci alpino biathlon nuoto atletica risultati classifica prossime gare oggi",
+        5
+    )
+    fonti_guida_tv = cerca_notizie_tavily("diretta tv sport oggi calcio basket tennis formula 1 sci sky dazn rai", 5)
+    fonti_almanacco = cerca_notizie_tavily("santo del giorno oggi oroscopo del giorno segni zodiacali", 4)
 
     serie_a_dati = estrai_dati_competizione("SA")
     champions_dati = estrai_dati_competizione("CL")
@@ -377,7 +428,8 @@ def main():
     ai_contenuti = genera_articoli_ai(
         fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea,
         fonti_serie_b, fonti_serie_c, fonti_reggina,
-        fonti_basket, fonti_tennis, fonti_ciclismo, fonti_motori
+        fonti_basket, fonti_tennis, fonti_ciclismo, fonti_motori,
+        fonti_inverno_acqua_atletica, fonti_guida_tv, fonti_almanacco
     )
     intrattenimento = get_tmdb_intrattenimento()
     meteo = get_meteo()
@@ -399,9 +451,8 @@ def main():
     os.makedirs("docs", exist_ok=True)
     with open("docs/dati_giornale.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print("Giornale aggiornato con Basket, Tennis, Ciclismo, F1 e MotoGP!")
+    print("Giornale completo generato con successo!")
 
 
 if __name__ == "__main__":
     main()
-    
