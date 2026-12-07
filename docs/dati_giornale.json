@@ -1,5 +1,5 @@
 {
-  "aggiornamento": "07/12/2026 07:20",
+  "aggiornamento": "07/12/2026 07:25",
   "meteo": {
     "min": -5.8,
     "max": 5.2,
@@ -40,6 +40,32 @@
         "titolo": "Pianeta Reggina",
         "articolo": "- Reggina: Ultime Notizie di Oggi e Live, Calendario e Interviste: L'allenatore della Reggina racconta un episodio avvenuto quando giocava già per il Piacenza. Nella mansarda di casa successe che...\n\n## Ultime Partite\n\nSerie B, la Reggina fa la voce grossa: vittoria e aggancio al Genoa\n\nSerie B\n\n### Serie B, la Reggina fa la voce grossa: vittoria e aggancio al Genoa\n\nLa squadra di Filippo Inzaghi vince lo scontro d'alta classifica con il Grifone di Blessin: Aramu pareggia il gol di Canotto, poi ",
         "indiscrezioni": []
+      }
+    },
+    "sport_principali": {
+      "basket_serie_a": {
+        "articolo": "- LBA 8ª giornata | Risultati, classifica e prossimo turno - Sportando: ## Risultati\n\nUNA Hotels Reggio Emilia – Openjobmetis Varese 84-99  \nBC Roma – Tezenis Verona 88-89  \nNutribullet Treviso Basket – Longobardi Scafati Basket 91-81  \nNapoli Basketball – Pallacanestro Trieste 90-89  \nAcqua S.Bernardo Cantù – Bertram Derthona Tortona 92-106 (OT)  \nUmana Reyer Venezia – Maxima Roma 88-81  \nAPU Old Wild West Udine – Armani Olimpia Milano 70-83  \nD",
+        "punti": []
+      },
+      "eurolega": {
+        "articolo": "- LBA 8ª giornata | Risultati, classifica e prossimo turno - Sportando: ## Risultati\n\nUNA Hotels Reggio Emilia – Openjobmetis Varese 84-99  \nBC Roma – Tezenis Verona 88-89  \nNutribullet Treviso Basket – Longobardi Scafati Basket 91-81  \nNapoli Basketball – Pallacanestro Trieste 90-89  \nAcqua S.Bernardo Cantù – Bertram Derthona Tortona 92-106 (OT)  \nUmana Reyer Venezia – Maxima Roma 88-81  \nAPU Old Wild West Udine – Armani Olimpia Milano 70-83  \nD",
+        "punti": []
+      },
+      "tennis": {
+        "articolo": "- Classifica ATP oggi: Sinner resta numero 1, Bellucci risale: Gli altri italiani in classifica  \n23\\. Luciano Darderi – 2.160 punti  \n26\\. Lorenzo Musetti – 1.870 punti  \n36\\. Matteo Arnaldi – 1.386 punti  \n43\\. Matteo Berrettini – 1.173 punti  \n68\\. Mattia Bellucci – 812 punti  \n89\\. Lorenzo Sonego – 658 punti [...] ## La nuova classifica Atp oggi, lunedì 19 ottobre\n\n1\\. Jannik Sinner – 10.950 punti  \n2\\. Alexander Zverev – 10.070 punti  \n3\\. C",
+        "punti": []
+      },
+      "ciclismo": {
+        "articolo": "- Ciclismo Esordienti - Classifica, Risultati e Prossime Gare Categoria Esordienti: ---  ---  ---  | |  |  | 2023-09-24 - EMILIA ROMAGNA  - MANZOLINO (MO)  51 CIRCUITO DI MANZOLINO GARA UNICA di Km. 33,500 alla media di 37,303 Km/h | | Matteo Casadio  (Pedale Azzurro Rinascita) conquista la vittoria fra i primo anno a Manzolino |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  ---  ---  ---  ---  ---  ---  ---  ---  ---  ---",
+        "punti": []
+      },
+      "formula_1": {
+        "articolo": "- MotoGP 2024 | F1 GP Messico 2024, le pagelle di Mexico City: Formula 1\n\n News\n Gran Premi\n Team\n Piloti\n Calendario\n Classifica\n\nMotoGP 2024\n\n# F1 GP Messico 2024, le pagelle di Mexico City\n\nAvatar di Simone ValtieriSimone Valtieri,\n\n1 anno fa - Le pagelle di MotorBox dopo il GP del Messico 2024 all'Hermanos Rodriguez\n\n 25/10/24 - Formula 1, GP Messico 2024: orari, meteo e segreti del circuito\n\nLe pagelle di MotorBox dopo il GP del Messico 2024",
+        "punti": []
+      },
+      "motogp": {
+        "articolo": "- MotoGP 2024 | F1 GP Messico 2024, le pagelle di Mexico City: Formula 1\n\n News\n Gran Premi\n Team\n Piloti\n Calendario\n Classifica\n\nMotoGP 2024\n\n# F1 GP Messico 2024, le pagelle di Mexico City\n\nAvatar di Simone ValtieriSimone Valtieri,\n\n1 anno fa - Le pagelle di MotorBox dopo il GP del Messico 2024 all'Hermanos Rodriguez\n\n 25/10/24 - Formula 1, GP Messico 2024: orari, meteo e segreti del circuito\n\nLe pagelle di MotorBox dopo il GP del Messico 2024",
+        "punti": []
       }
     }
   },
@@ -622,6 +648,76 @@
       "prossime_partite": [],
       "classifica": []
     }
+  },
+  "f1": {
+    "classifica_piloti": [
+      {
+        "pos": "1",
+        "pilota": "Andrea Kimi Antonelli",
+        "team": "Mercedes",
+        "pt": "442"
+      },
+      {
+        "pos": "2",
+        "pilota": "Max Verstappen",
+        "team": "Red Bull",
+        "pt": "341"
+      },
+      {
+        "pos": "3",
+        "pilota": "George Russell",
+        "team": "Mercedes",
+        "pt": "294"
+      },
+      {
+        "pos": "4",
+        "pilota": "Lando Norris",
+        "team": "McLaren",
+        "pt": "284"
+      },
+      {
+        "pos": "5",
+        "pilota": "Lewis Hamilton",
+        "team": "Ferrari",
+        "pt": "283"
+      },
+      {
+        "pos": "6",
+        "pilota": "Charles Leclerc",
+        "team": "Ferrari",
+        "pt": "262"
+      },
+      {
+        "pos": "7",
+        "pilota": "Oscar Piastri",
+        "team": "McLaren",
+        "pt": "200"
+      },
+      {
+        "pos": "8",
+        "pilota": "Isack Hadjar",
+        "team": "Red Bull",
+        "pt": "130"
+      },
+      {
+        "pos": "9",
+        "pilota": "Liam Lawson",
+        "team": "RB F1 Team",
+        "pt": "91"
+      },
+      {
+        "pos": "10",
+        "pilota": "Pierre Gasly",
+        "team": "Alpine F1 Team",
+        "pt": "54"
+      }
+    ],
+    "ultima_gara": {
+      "nome": "Abu Dhabi Grand Prix",
+      "data": "2026-12-06",
+      "podio": "1° Verstappen | 2° Piastri | 3° Antonelli"
+    },
+    "prossima_gara": null
   },
   "intrattenimento": {
     "serie_tv": [
