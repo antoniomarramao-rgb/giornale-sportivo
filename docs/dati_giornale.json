@@ -1,5 +1,5 @@
 {
-  "aggiornamento": "07/12/2026 07:02",
+  "aggiornamento": "07/12/2026 07:11",
   "meteo": {
     "min": -5.8,
     "max": 5.2,
@@ -7,19 +7,605 @@
   },
   "ai": {
     "prima_pagina": {
-      "titolo_principale": "Aggiornamento in corso",
-      "occhiello": "",
-      "editoriale": "- SPORT ITALIANO: STRAORDINARIO TRIS DI VITTORIE TRA F1, MOTOGP E TENNIS: Domenica 29 marzo è stata una giornata incredibile per lo sport italiano. Tre grandi vittorie in Formula 1, MotoGp e tennis. In mattinata, Andrea Kimi Antonelli ha vinto il Gran Premio di Suzuka, firmando il secondo successo consecutivo dopo quello di Shanghai due settimane prima. Il 19enne bolognese della Mercedes è il più ",
+      "titolo_principale": "Edizione Sportiva del Giorno",
+      "occhiello": "Primo piano",
+      "editoriale": "- SPORT ITALIANO: STRAORDINARIO TRIS DI VITTORIE TRA F1, MOTOGP E TENNIS: Domenica 29 marzo è stata una giornata incredibile per lo sport italiano. Tre grandi vittorie in Formula 1, MotoGp e tennis. In mattinata, Andrea Kimi Antonelli ha vinto il Gran Premio di Suzuka, firmando il secondo successo consecutivo dopo quello di Shanghai due settimane prima. Il 19enne bolognese della Mercedes è il più giovane leader del Mondiale nella storia della F1. [...] In serata, l’Italia è arrivata davanti a tu",
       "spalla": []
     },
     "juventus": {
-      "titolo": "Ultime Juventus",
-      "articolo": "- Probabile formazione Juventus | Sky Sport: Woltemade N.\n\n|  |\n\n| Riserve |\n| Pinsoglio, Neto, Rugani, Gatti, Douglas Luiz, Cambiaso, Kelly, Nico Gonzalez, Zhegrova, Ekhator |\n| In dubbio |\n| Ekhator |\n| Squalificati |\n| Kolo Muani |\n| Indisponibili |\n| Yildiz, Locatelli, Thuram, Grabara, Cabal |\n| Allenatore |\n| Luciano Spalletti | [...] La probabile formazione della squadra Juventus in vista de",
+      "titolo": "Pianeta Juventus",
+      "articolo": "- Probabile formazione Juventus | Sky Sport: Woltemade N.\n\n|  |\n\n| Riserve |\n| Pinsoglio, Neto, Rugani, Gatti, Douglas Luiz, Cambiaso, Kelly, Nico Gonzalez, Zhegrova, Ekhator |\n| In dubbio |\n| Ekhator |\n| Squalificati |\n| Kolo Muani |\n| Indisponibili |\n| Yildiz, Locatelli, Thuram, Grabara, Cabal |\n| Allenatore |\n| Luciano Spalletti | [...] La probabile formazione della squadra Juventus in vista della prossima giornata di campionato, aggiornata in tempo reale in base alle notizie in arrivo dai no",
       "indiscrezioni": []
     },
     "nazionale": {
-      "titolo": "Ultime Nazionale",
-      "articolo": "- Calcio Nazionale Italiana: Ultime Notizie e Partite - OrizzonteMedia.it: > “Il ritorno di Roberto Mancini in panchina ha portato subito una ventata di novità: ben nove giocatori sono alla prima chiamata in azzurro.”\n\n### Cosa succede oggi con la Nazionale italiana di calcio?\n\nOggi, 18 settembre 2026, il fatto che muove la giornata è l’ufficialità della lista dei 34 convocati. Il nuovo corso di M"
+      "titolo": "Nazionale Italiana",
+      "articolo": "- Calcio Nazionale Italiana: Ultime Notizie e Partite - OrizzonteMedia.it: > “Il ritorno di Roberto Mancini in panchina ha portato subito una ventata di novità: ben nove giocatori sono alla prima chiamata in azzurro.”\n\n### Cosa succede oggi con la Nazionale italiana di calcio?\n\nOggi, 18 settembre 2026, il fatto che muove la giornata è l’ufficialità della lista dei 34 convocati. Il nuovo corso di Mancini parte con nove volti nuovi e l’attenzione è già tutta sulla sfida contro il Belgio. [...] Al "
+    },
+    "coppe_e_formazioni": {
+      "serie_a_approfondimento": "- Sorteggi Europa League e Conference, le avversarie di Juve, Milan e Atalanta in diretta streaming | Sky Sport: EUROPA LEAGUE 2026/27: FORMAT - QUALIFICATE - FORMAZIONI TIPO\n\n## Europa League, le avversarie delle italiane\n\n In casa: Benfica, Ferencvaros, Sunderland, Ararat-Armenia\n In trasferta: Olympiacos, Salisburgo, Bournemouth, Levski Sofia\n\n In casa: Real Sociedad, Rennes, Omonia, N.E.C.\n In trasferta: Az Alkmaar, Ferencvaros, Celta, Hapoel",
+      "champions_approfondimento": "- Sorteggi Europa League e Conference, le avversarie di Juve, Milan e Atalanta in diretta streaming | Sky Sport: EUROPA LEAGUE 2026/27: FORMAT - QUALIFICATE - FORMAZIONI TIPO\n\n## Europa League, le avversarie delle italiane\n\n In casa: Benfica, Ferencvaros, Sunderland, Ararat-Armenia\n In trasferta: Olympiacos, Salisburgo, Bournemouth, Levski Sofia\n\n In casa: Real Sociedad, Rennes, Omonia, N.E.C.\n In trasferta: Az Alkmaar, Ferencvaros, Celta, Hapoel",
+      "europa_league_approfondimento": "- Sorteggi Europa League e Conference, le avversarie di Juve, Milan e Atalanta in diretta streaming | Sky Sport: EUROPA LEAGUE 2026/27: FORMAT - QUALIFICATE - FORMAZIONI TIPO\n\n## Europa League, le avversarie delle italiane\n\n In casa: Benfica, Ferencvaros, Sunderland, Ararat-Armenia\n In trasferta: Olympiacos, Salisburgo, Bournemouth, Levski Sofia\n\n In casa: Real Sociedad, Rennes, Omonia, N.E.C.\n In trasferta: Az Alkmaar, Ferencvaros, Celta, Hapoel",
+      "conference_league_approfondimento": "- Sorteggi Europa League e Conference, le avversarie di Juve, Milan e Atalanta in diretta streaming | Sky Sport: EUROPA LEAGUE 2026/27: FORMAT - QUALIFICATE - FORMAZIONI TIPO\n\n## Europa League, le avversarie delle italiane\n\n In casa: Benfica, Ferencvaros, Sunderland, Ararat-Armenia\n In trasferta: Olympiacos, Salisburgo, Bournemouth, Levski Sofia\n\n In casa: Real Sociedad, Rennes, Omonia, N.E.C.\n In trasferta: Az Alkmaar, Ferencvaros, Celta, Hapoel"
+    }
+  },
+  "calcio": {
+    "serie_a": {
+      "ultimi_risultati": [
+        {
+          "casa": "Milan",
+          "ospite": "Parma",
+          "gol_casa": 1,
+          "gol_ospite": 0,
+          "data": "2026-12-06"
+        },
+        {
+          "casa": "Juventus",
+          "ospite": "Udinese",
+          "gol_casa": 4,
+          "gol_ospite": 0,
+          "data": "2026-12-06"
+        },
+        {
+          "casa": "Lazio",
+          "ospite": "Atalanta",
+          "gol_casa": 2,
+          "gol_ospite": 2,
+          "data": "2026-12-06"
+        },
+        {
+          "casa": "Genoa",
+          "ospite": "Torino",
+          "gol_casa": 2,
+          "gol_ospite": 2,
+          "data": "2026-12-06"
+        },
+        {
+          "casa": "Napoli",
+          "ospite": "Lecce",
+          "gol_casa": 0,
+          "gol_ospite": 1,
+          "data": "2026-12-05"
+        },
+        {
+          "casa": "Frosinone",
+          "ospite": "Inter",
+          "gol_casa": 4,
+          "gol_ospite": 4,
+          "data": "2026-12-05"
+        },
+        {
+          "casa": "Monza",
+          "ospite": "Como 1907",
+          "gol_casa": 2,
+          "gol_ospite": 0,
+          "data": "2026-12-05"
+        },
+        {
+          "casa": "Bologna",
+          "ospite": "Roma",
+          "gol_casa": 1,
+          "gol_ospite": 0,
+          "data": "2026-12-04"
+        }
+      ],
+      "prossime_partite": [
+        {
+          "casa": "Venezia FC",
+          "ospite": "Sassuolo",
+          "data": "2026-12-07 17:30"
+        },
+        {
+          "casa": "Fiorentina",
+          "ospite": "Cagliari",
+          "data": "2026-12-07 19:45"
+        },
+        {
+          "casa": "Udinese",
+          "ospite": "Frosinone",
+          "data": "2026-12-11 19:45"
+        },
+        {
+          "casa": "Cagliari",
+          "ospite": "Venezia FC",
+          "data": "2026-12-12 14:00"
+        },
+        {
+          "casa": "Lecce",
+          "ospite": "Sassuolo",
+          "data": "2026-12-12 17:00"
+        },
+        {
+          "casa": "Como 1907",
+          "ospite": "Bologna",
+          "data": "2026-12-12 19:45"
+        },
+        {
+          "casa": "Lazio",
+          "ospite": "Roma",
+          "data": "2026-12-13 11:30"
+        },
+        {
+          "casa": "Inter",
+          "ospite": "Torino",
+          "data": "2026-12-13 14:00"
+        }
+      ],
+      "classifica": [
+        {
+          "pos": 1,
+          "squadra": "Lazio",
+          "pg": 14,
+          "v": 11,
+          "p": 3,
+          "s": 0,
+          "pt": 36
+        },
+        {
+          "pos": 2,
+          "squadra": "Roma",
+          "pg": 14,
+          "v": 10,
+          "p": 3,
+          "s": 1,
+          "pt": 33
+        },
+        {
+          "pos": 3,
+          "squadra": "Inter",
+          "pg": 14,
+          "v": 10,
+          "p": 3,
+          "s": 1,
+          "pt": 33
+        },
+        {
+          "pos": 4,
+          "squadra": "Milan",
+          "pg": 14,
+          "v": 10,
+          "p": 3,
+          "s": 1,
+          "pt": 33
+        },
+        {
+          "pos": 5,
+          "squadra": "Como 1907",
+          "pg": 14,
+          "v": 9,
+          "p": 2,
+          "s": 3,
+          "pt": 29
+        },
+        {
+          "pos": 6,
+          "squadra": "Frosinone",
+          "pg": 14,
+          "v": 7,
+          "p": 3,
+          "s": 4,
+          "pt": 24
+        },
+        {
+          "pos": 7,
+          "squadra": "Juventus",
+          "pg": 14,
+          "v": 7,
+          "p": 3,
+          "s": 4,
+          "pt": 24
+        },
+        {
+          "pos": 8,
+          "squadra": "Bologna",
+          "pg": 14,
+          "v": 6,
+          "p": 4,
+          "s": 4,
+          "pt": 22
+        },
+        {
+          "pos": 9,
+          "squadra": "Napoli",
+          "pg": 14,
+          "v": 5,
+          "p": 4,
+          "s": 5,
+          "pt": 19
+        },
+        {
+          "pos": 10,
+          "squadra": "Atalanta",
+          "pg": 14,
+          "v": 5,
+          "p": 4,
+          "s": 5,
+          "pt": 19
+        },
+        {
+          "pos": 11,
+          "squadra": "Genoa",
+          "pg": 14,
+          "v": 5,
+          "p": 2,
+          "s": 7,
+          "pt": 17
+        },
+        {
+          "pos": 12,
+          "squadra": "Cagliari",
+          "pg": 13,
+          "v": 5,
+          "p": 1,
+          "s": 7,
+          "pt": 16
+        },
+        {
+          "pos": 13,
+          "squadra": "Torino",
+          "pg": 14,
+          "v": 4,
+          "p": 3,
+          "s": 7,
+          "pt": 15
+        },
+        {
+          "pos": 14,
+          "squadra": "Monza",
+          "pg": 14,
+          "v": 4,
+          "p": 1,
+          "s": 9,
+          "pt": 13
+        },
+        {
+          "pos": 15,
+          "squadra": "Lecce",
+          "pg": 14,
+          "v": 4,
+          "p": 1,
+          "s": 9,
+          "pt": 13
+        },
+        {
+          "pos": 16,
+          "squadra": "Fiorentina",
+          "pg": 13,
+          "v": 2,
+          "p": 3,
+          "s": 8,
+          "pt": 9
+        },
+        {
+          "pos": 17,
+          "squadra": "Sassuolo",
+          "pg": 13,
+          "v": 2,
+          "p": 3,
+          "s": 8,
+          "pt": 9
+        },
+        {
+          "pos": 18,
+          "squadra": "Udinese",
+          "pg": 14,
+          "v": 2,
+          "p": 3,
+          "s": 9,
+          "pt": 9
+        },
+        {
+          "pos": 19,
+          "squadra": "Parma",
+          "pg": 14,
+          "v": 2,
+          "p": 2,
+          "s": 10,
+          "pt": 8
+        },
+        {
+          "pos": 20,
+          "squadra": "Venezia FC",
+          "pg": 13,
+          "v": 2,
+          "p": 1,
+          "s": 10,
+          "pt": 7
+        }
+      ]
+    },
+    "champions": {
+      "ultimi_risultati": [
+        {
+          "casa": "Shaktar",
+          "ospite": "Fenerbahçe",
+          "gol_casa": 0,
+          "gol_ospite": 1,
+          "data": "2026-11-25"
+        },
+        {
+          "casa": "Sporting CP",
+          "ospite": "Man United",
+          "gol_casa": 2,
+          "gol_ospite": 2,
+          "data": "2026-11-25"
+        },
+        {
+          "casa": "Lille",
+          "ospite": "Bayern",
+          "gol_casa": 2,
+          "gol_ospite": 1,
+          "data": "2026-11-25"
+        },
+        {
+          "casa": "Club Brugge",
+          "ospite": "Liverpool",
+          "gol_casa": 0,
+          "gol_ospite": 3,
+          "data": "2026-11-25"
+        },
+        {
+          "casa": "PSG",
+          "ospite": "Roma",
+          "gol_casa": 2,
+          "gol_ospite": 2,
+          "data": "2026-11-25"
+        },
+        {
+          "casa": "Atleti",
+          "ospite": "Viking",
+          "gol_casa": 2,
+          "gol_ospite": 0,
+          "data": "2026-11-25"
+        },
+        {
+          "casa": "Inter",
+          "ospite": "Stuttgart",
+          "gol_casa": 2,
+          "gol_ospite": 0,
+          "data": "2026-11-25"
+        },
+        {
+          "casa": "Slavia Praha",
+          "ospite": "Villarreal",
+          "gol_casa": 0,
+          "gol_ospite": 1,
+          "data": "2026-11-25"
+        }
+      ],
+      "prossime_partite": [
+        {
+          "casa": "Villarreal",
+          "ospite": "Sabah FK",
+          "data": "2026-12-08 17:45"
+        },
+        {
+          "casa": "Viking",
+          "ospite": "Feyenoord",
+          "data": "2026-12-08 17:45"
+        },
+        {
+          "casa": "Barça",
+          "ospite": "Man City",
+          "data": "2026-12-08 20:00"
+        },
+        {
+          "casa": "Aston Villa",
+          "ospite": "PSG",
+          "data": "2026-12-08 20:00"
+        },
+        {
+          "casa": "Bayern",
+          "ospite": "Slavia Praha",
+          "data": "2026-12-08 20:00"
+        },
+        {
+          "casa": "Napoli",
+          "ospite": "Club Brugge",
+          "data": "2026-12-08 20:00"
+        },
+        {
+          "casa": "Roma",
+          "ospite": "Sporting CP",
+          "data": "2026-12-08 20:00"
+        },
+        {
+          "casa": "Man United",
+          "ospite": "RB Leipzig",
+          "data": "2026-12-08 20:00"
+        }
+      ],
+      "classifica": [
+        {
+          "pos": 1,
+          "squadra": "Real Madrid",
+          "pg": 5,
+          "v": 5,
+          "p": 0,
+          "s": 0,
+          "pt": 15
+        },
+        {
+          "pos": 2,
+          "squadra": "PSG",
+          "pg": 5,
+          "v": 4,
+          "p": 1,
+          "s": 0,
+          "pt": 13
+        },
+        {
+          "pos": 3,
+          "squadra": "Como 1907",
+          "pg": 5,
+          "v": 4,
+          "p": 0,
+          "s": 1,
+          "pt": 12
+        },
+        {
+          "pos": 4,
+          "squadra": "Barça",
+          "pg": 5,
+          "v": 4,
+          "p": 0,
+          "s": 1,
+          "pt": 12
+        },
+        {
+          "pos": 5,
+          "squadra": "Liverpool",
+          "pg": 5,
+          "v": 4,
+          "p": 0,
+          "s": 1,
+          "pt": 12
+        },
+        {
+          "pos": 6,
+          "squadra": "Real Betis",
+          "pg": 5,
+          "v": 4,
+          "p": 0,
+          "s": 1,
+          "pt": 12
+        },
+        {
+          "pos": 7,
+          "squadra": "Arsenal",
+          "pg": 5,
+          "v": 3,
+          "p": 2,
+          "s": 0,
+          "pt": 11
+        },
+        {
+          "pos": 8,
+          "squadra": "Man City",
+          "pg": 5,
+          "v": 3,
+          "p": 1,
+          "s": 1,
+          "pt": 10
+        },
+        {
+          "pos": 9,
+          "squadra": "Sporting CP",
+          "pg": 5,
+          "v": 3,
+          "p": 1,
+          "s": 1,
+          "pt": 10
+        },
+        {
+          "pos": 10,
+          "squadra": "Dortmund",
+          "pg": 5,
+          "v": 3,
+          "p": 1,
+          "s": 1,
+          "pt": 10
+        },
+        {
+          "pos": 11,
+          "squadra": "Aston Villa",
+          "pg": 5,
+          "v": 3,
+          "p": 0,
+          "s": 2,
+          "pt": 9
+        },
+        {
+          "pos": 12,
+          "squadra": "Inter",
+          "pg": 5,
+          "v": 3,
+          "p": 0,
+          "s": 2,
+          "pt": 9
+        },
+        {
+          "pos": 13,
+          "squadra": "Club Brugge",
+          "pg": 5,
+          "v": 3,
+          "p": 0,
+          "s": 2,
+          "pt": 9
+        },
+        {
+          "pos": 14,
+          "squadra": "Galatasaray",
+          "pg": 5,
+          "v": 3,
+          "p": 0,
+          "s": 2,
+          "pt": 9
+        },
+        {
+          "pos": 15,
+          "squadra": "Bayern",
+          "pg": 5,
+          "v": 2,
+          "p": 2,
+          "s": 1,
+          "pt": 8
+        },
+        {
+          "pos": 16,
+          "squadra": "Fenerbahçe",
+          "pg": 5,
+          "v": 2,
+          "p": 2,
+          "s": 1,
+          "pt": 8
+        },
+        {
+          "pos": 17,
+          "squadra": "Stuttgart",
+          "pg": 5,
+          "v": 2,
+          "p": 1,
+          "s": 2,
+          "pt": 7
+        },
+        {
+          "pos": 18,
+          "squadra": "Atleti",
+          "pg": 5,
+          "v": 2,
+          "p": 1,
+          "s": 2,
+          "pt": 7
+        },
+        {
+          "pos": 19,
+          "squadra": "Man United",
+          "pg": 5,
+          "v": 2,
+          "p": 1,
+          "s": 2,
+          "pt": 7
+        },
+        {
+          "pos": 20,
+          "squadra": "Bodø/Glimt",
+          "pg": 5,
+          "v": 2,
+          "p": 1,
+          "s": 2,
+          "pt": 7
+        }
+      ]
+    },
+    "europa_league": {
+      "ultimi_risultati": [],
+      "prossime_partite": [],
+      "classifica": []
+    },
+    "conference_league": {
+      "ultimi_risultati": [],
+      "prossime_partite": [],
+      "classifica": []
     }
   },
   "intrattenimento": {
