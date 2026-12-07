@@ -1,0 +1,177 @@
+{
+  "aggiornamento": "07/12/2026 06:59",
+  "meteo": {
+    "min": -5.8,
+    "max": 5.2,
+    "pioggia": 0
+  },
+  "ai": {
+    "prima_pagina": {
+      "titolo_principale": "Aggiornamento in corso",
+      "occhiello": "",
+      "editoriale": "- SPORT ITALIANO: STRAORDINARIO TRIS DI VITTORIE TRA F1, MOTOGP E TENNIS: Domenica 29 marzo è stata una giornata incredibile per lo sport italiano. Tre grandi vittorie in Formula 1, MotoGp e tennis. In mattinata, Andrea Kimi Antonelli ha vinto il Gran Premio di Suzuka, firmando il secondo successo consecutivo dopo quello di Shanghai due settimane prima. Il 19enne bolognese della Mercedes è il più ",
+      "spalla": []
+    },
+    "juventus": {
+      "titolo": "Ultime Juventus",
+      "articolo": "- Probabile formazione Juventus | Sky Sport: Woltemade N.\n\n|  |\n\n| Riserve |\n| Pinsoglio, Neto, Rugani, Gatti, Douglas Luiz, Cambiaso, Kelly, Nico Gonzalez, Zhegrova, Ekhator |\n| In dubbio |\n| Ekhator |\n| Squalificati |\n| Kolo Muani |\n| Indisponibili |\n| Yildiz, Locatelli, Thuram, Grabara, Cabal |\n| Allenatore |\n| Luciano Spalletti | [...] La probabile formazione della squadra Juventus in vista de",
+      "indiscrezioni": []
+    },
+    "nazionale": {
+      "titolo": "Ultime Nazionale",
+      "articolo": "- Calcio Nazionale Italiana: Ultime Notizie e Partite - OrizzonteMedia.it: > “Il ritorno di Roberto Mancini in panchina ha portato subito una ventata di novità: ben nove giocatori sono alla prima chiamata in azzurro.”\n\n### Cosa succede oggi con la Nazionale italiana di calcio?\n\nOggi, 18 settembre 2026, il fatto che muove la giornata è l’ufficialità della lista dei 34 convocati. Il nuovo corso di M"
+    }
+  },
+  "intrattenimento": {
+    "serie_tv": [
+      {
+        "titolo": "I Simpson",
+        "voto": 8.0,
+        "data": "1989-12-17",
+        "trama": "I Simpson (The Simpsons) è una popolare sitcom animata creata dal fumettista statunitense Matt Groening alla fine degli anni ottanta per la Fox Broadcasting Company. È una parodia ..."
+      },
+      {
+        "titolo": "Watch What Happens Live with Andy Cohen",
+        "voto": 4.9,
+        "data": "2009-07-16",
+        "trama": "..."
+      },
+      {
+        "titolo": "The Gilded Age",
+        "voto": 7.7,
+        "data": "2022-01-24",
+        "trama": "New York, 1882: la giovane Marian si trasferisce dalle zie a New York e incontra la dura realtà dell'alta società...."
+      },
+      {
+        "titolo": "런닝맨",
+        "voto": 8.1,
+        "data": "2010-07-11",
+        "trama": "..."
+      },
+      {
+        "titolo": "Doraemon",
+        "voto": 8.1,
+        "data": "2005-04-22",
+        "trama": "Nobita Nobi è un bambino pigro e sfortunato, continuamente tormentato dai bulli Gian e Suneo. Per evitare che il suo misero futuro rovini le generazioni successive, dal XXII secolo..."
+      },
+      {
+        "titolo": "The Daily Show",
+        "voto": 6.4,
+        "data": "1996-07-22",
+        "trama": "..."
+      },
+      {
+        "titolo": "Tomorrow Is Ours - Il domani è nostro",
+        "voto": 6.2,
+        "data": "2017-07-17",
+        "trama": "La serie si svolge a Sète in Francia sul mare e segue la vita quotidiana delle famiglie Delcourt, Vallorta, Lazzari, Beddiar, Moreno e Raynaud tra storie d'amore, piccoli e grandi ..."
+      },
+      {
+        "titolo": "Late Night with Seth Meyers",
+        "voto": 5.1,
+        "data": "2014-02-25",
+        "trama": "..."
+      }
+    ],
+    "film_streaming": [
+      {
+        "titolo": "Avengers: Doomsday",
+        "voto": 0.0,
+        "data": "2026-12-16",
+        "trama": "Gli universi collidono e la Saga del Multiverso dà inizio al suo capitolo finale in Avengers: Doomsday dei Marvel Studios. Amati eroi di tre universi distinti saranno messi su una ..."
+      },
+      {
+        "titolo": "2 Aile Arasında",
+        "voto": 7.8,
+        "data": "2026-12-03",
+        "trama": "..."
+      },
+      {
+        "titolo": "Hunger Games - L'alba sulla mietitura",
+        "voto": 7.6,
+        "data": "2026-11-19",
+        "trama": "Ventiquattro anni prima delle vicende di Katniss Everdeen, il giovane Haymitch Abernathy viene scelto come tributo del Distretto 12 per i cinquantesimi Hunger Games, la seconda Edi..."
+      },
+      {
+        "titolo": "Spider-Man: Brand New Day",
+        "voto": 8.4,
+        "data": "2026-07-29",
+        "trama": "Sono trascorsi quattro anni dagli eventi di No Way Home e Peter è ormai un adulto che vive completamente da solo, essendosi volontariamente cancellato dalla vita e dai ricordi di c..."
+      },
+      {
+        "titolo": "Clayface",
+        "voto": 7.6,
+        "data": "2026-10-22",
+        "trama": "La terrificante discesa di un uomo, da astro nascente di Hollywood a mostro assetato di vendetta, in una storia che esplora la perdita di identità e umanità, l’amore corrosivo e il..."
+      },
+      {
+        "titolo": "Missione: salvare il Natale",
+        "voto": 6.5,
+        "data": "2026-12-02",
+        "trama": "Quando l'iconico sacco rosso di Babbo Natale viene rubato da un elfo disonesto e rancoroso, il Natale è a rischio. Con la serata più importante dell'anno alle porte, Babbo Natale a..."
+      },
+      {
+        "titolo": "சீன்",
+        "voto": 7.7,
+        "data": "2026-11-05",
+        "trama": "..."
+      },
+      {
+        "titolo": "Odissea",
+        "voto": 8.0,
+        "data": "2026-07-16",
+        "trama": "Ogni leggenda ha un prezzo. Ogni ritorno richiede un sacrificio. Mentre il mare diventa il suo più grande nemico, Ulisse affronta un cammino fatto di illusioni, battaglie e prove i..."
+      }
+    ],
+    "film_cinema": [
+      {
+        "titolo": "Hunger Games - L'alba sulla mietitura",
+        "voto": 7.6,
+        "data": "2026-11-19",
+        "trama": "Ventiquattro anni prima delle vicende di Katniss Everdeen, il giovane Haymitch Abernathy viene scelto come tributo del Distretto 12 per i cinquantesimi Hunger Games, la seconda Edi..."
+      },
+      {
+        "titolo": "You Can See Everything",
+        "voto": 8.3,
+        "data": "2026-11-27",
+        "trama": "Trentaquattro giorni prima di entrare in prigione, Elizabeth Holmes, la controversa fondatrice di una società della Silicon Valley, invita una troupe cinematografica scettica a doc..."
+      },
+      {
+        "titolo": "Hexe - Il regno delle streghe",
+        "voto": 6.5,
+        "data": "2026-11-26",
+        "trama": "Billie Doe, un'adolescente impulsiva e non convenzionale, scopre di avere abilità magiche che la portano dalla periferia a Hexe, un regno di streghe. Con la cauta madre Alice indag..."
+      },
+      {
+        "titolo": "Hope",
+        "voto": 7.0,
+        "data": "2026-10-31",
+        "trama": "Nel remoto villaggio sudcoreano di Hope Harbor, il capo della polizia Bum-seok e l'agente Sung-ae vengono chiamati a indagare su una creatura misteriosa che sta seminando il caos n..."
+      },
+      {
+        "titolo": "Un'altra notte violenta e silenziosa",
+        "voto": 6.9,
+        "data": "2026-12-03",
+        "trama": "Il non proprio bonario San Nicola torna in azione per fermare uno spietato boss della criminalità che sta seminando il terrore tra i negozianti del centro commerciale Silver Bell M..."
+      },
+      {
+        "titolo": "Ramayana - La nascita di una leggenda",
+        "voto": 7.4,
+        "data": "2026-11-19",
+        "trama": "In un’epoca di dèi e re, il destino di interi mondi è in bilico. Rama, principe votato al dovere, al sacrificio e alla rettitudine, deve affrontare Ravana, sovrano immortale acceca..."
+      },
+      {
+        "titolo": "Ti presento i Fotter",
+        "voto": 7.0,
+        "data": "2026-11-26",
+        "trama": "Un giovane di nome Henry, figlio di Greg e Pam Focker, si ritrova ad affrontare il caos familiare quando decide di sposare una donna volitiva che sembra essere completamente divers..."
+      },
+      {
+        "titolo": "Ray Gunn",
+        "voto": 9.1,
+        "data": "2026-12-02",
+        "trama": "A Metropia, una gigantesca città in un futuro alternativo vista dal 1939, l'investigatore privato Raymond Gunn viene coinvolto in un caso che coinvolge alieni, omicidio e una star ..."
+      }
+    ]
+  }
+}
