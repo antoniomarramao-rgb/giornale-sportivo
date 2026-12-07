@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: "pages"
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
@@ -55,6 +55,7 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: 'docs'
+          retention-days: 1
 
       - name: Pubblica su GitHub Pages
         id: deployment
