@@ -136,6 +136,14 @@
       font-size: 0.8rem;
       font-weight: bold;
     }
+    .badge-live {
+      background: #138a36;
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
     table.sport-table {
       width: 100%;
       border-collapse: collapse;
@@ -159,6 +167,16 @@
       padding: 6px 0;
       font-family: sans-serif;
       font-size: 0.9rem;
+    }
+    .btn-refresh {
+      background: var(--testata);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: sans-serif;
+      font-weight: bold;
     }
   </style>
 </head>
@@ -269,6 +287,56 @@
       `;
     }
 
+    async function caricaCalcioLive() {
+      const target = document.getElementById("calcio-live-box");
+      if (!target) return;
+      target.innerHTML = "<p>Ricerca partite in corso e risultati di giornata...</p>";
+
+      const leghe = [
+        { slug: "ita.1", nome: "Serie A" },
+        { slug: "ita.2", nome: "Serie B" },
+        { slug: "uefa.champions", nome: "Champions League" },
+        { slug: "uefa.europa", nome: "Europa League" },
+        { slug: "uefa.europa.conf", nome: "Conference League" },
+        { slug: "eng.1", nome: "Premier League" },
+        { slug: "esp.1", nome: "La Liga" },
+        { slug: "ger.1", nome: "Bundesliga" },
+        { slug: "fra.1", nome: "Ligue 1" }
+      ];
+
+      let html = "";
+      for (const l of leghe) {
+        try {
+          const r = await fetch(`[https://site.api.espn.com/apis/site/v2/sports/soccer/$](https://site.api.espn.com/apis/site/v2/sports/soccer/$){l.slug}/scoreboard`);
+          const data = await r.json();
+          const events = data.events || [];
+          const rilevanti = events.filter(ev => {
+            const st = ev.status?.type?.state;
+            return st === "in" || st === "post" || st === "pre";
+          });
+          if (rilevanti.length > 0) {
+            html += `<div class="media-card" style="margin-bottom:14px;"><h3>${l.nome}</h3>`;
+            for (const ev of rilevanti) {
+              const comp = ev.competitions?.[0];
+              const home = comp?.competitors?.find(c => c.homeAway === "home");
+              const away = comp?.competitors?.find(c => c.homeAway === "away");
+              const state = ev.status?.type?.state;
+              const detail = ev.status?.type?.shortDetail || "";
+              const badge = state === "in" ? `<span class="badge-live">LIVE ${detail}</span>` : `<small>${detail}</small>`;
+              html += `
+                <div class="match-row">
+                  <span><strong>${home?.team?.shortDisplayName || ""}</strong> - <strong>${away?.team?.shortDisplayName || ""}</strong></span>
+                  <span><strong>${home?.score ?? "-"} : ${away?.score ?? "-"}</strong> ${badge}</span>
+                </div>`;
+            }
+            html += `</div>`;
+          }
+        } catch (e) {}
+      }
+
+      target.innerHTML = html || "<p>Nessuna partita rilevata in questo momento nei principali campionati.</p>";
+    }
+
     function apriPagina(id) {
       renderMenu(id);
       const box = document.getElementById("contenuto-pagina");
@@ -310,6 +378,46 @@
           <div class="page-header"><span>Pagine 12 - 13</span><span>Nazionale Italiana</span></div>
           <h2 class="headline">${ai.nazionale.titolo || ""}</h2>
           <p style="font-size:1.1rem; line-height:1.6;">${ai.nazionale.articolo || ""}</p>`;
+      } else if (id === "p14") {
+        const sb = ai?.serie_minori_reggina?.serie_b || {};
+        box.innerHTML = `
+          <div class="page-header"><span>Pagina 14</span><span>Serie B</span></div>
+          <h2 class="headline">Campionato Serie B: Risultati, Classifica & Prossimo Turno</h2>
+          <p style="font-size:1.1rem; line-height:1.6;">${sb.articolo || "In aggiornamento."}</p>
+          <div class="box-spalla">
+            <h3>Il Punto & Probabili Formazioni</h3>
+            <ul>${(sb.punti_chiave || []).map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>`;
+      } else if (id === "p15") {
+        const sc = ai?.serie_minori_reggina?.serie_c || {};
+        box.innerHTML = `
+          <div class="page-header"><span>Pagina 15</span><span>Serie C - Gironi A, B, C</span></div>
+          <h2 class="headline">Lega Pro: Risultati, Classifiche e Prossime Gare</h2>
+          <p style="font-size:1.1rem; line-height:1.6;">${sc.articolo || "In aggiornamento."}</p>
+          <div class="box-spalla">
+            <h3>Focus sui Tre Gironi</h3>
+            <ul>${(sc.punti_chiave || []).map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>`;
+      } else if (id === "p16") {
+        const reg = ai?.serie_minori_reggina?.reggina || {};
+        box.innerHTML = `
+          <div class="page-header"><span>Pagina 16</span><span>Speciale Reggina</span></div>
+          <div class="kicker">Pianeta Amaranto</div>
+          <h2 class="headline">${reg.titolo || "Ultime dal Mondo Reggina"}</h2>
+          <p style="font-size:1.1rem; line-height:1.6;">${reg.articolo || "In aggiornamento."}</p>
+          <div class="box-spalla">
+            <h3>Dal Campo, Classifica & Mercato</h3>
+            <ul>${(reg.indiscrezioni || []).map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>`;
+      } else if (id === "p17") {
+        box.innerHTML = `
+          <div class="page-header"><span>Pagina 17</span><span>Calcio Live in Tempo Reale</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2 style="margin:0;">Risultati Live & Giornata</h2>
+            <button class="btn-refresh" onclick="caricaCalcioLive()">Aggiorna ora</button>
+          </div>
+          <div id="calcio-live-box"></div>`;
+        caricaCalcioLive();
       } else if (id === "p40") {
         box.innerHTML = `<div class="page-header"><span>Pagina 40</span><span>Serie TV & Gradimento</span></div>` + renderMediaCards(intrattenimento.serie_tv);
       } else if (id === "p41") {
@@ -327,7 +435,7 @@
         box.innerHTML = `
           <div class="page-header"><span>${info.label}</span><span>Modulo Dati Sportivi</span></div>
           <h2>${info.label}</h2>
-          <p>Questa sezione è già impaginata nell'indice e verrà popolata con classifiche, risultati e calendari nel prossimo step di integrazione API sportive.</p>`;
+          <p>Questa sezione è già impaginata nell'indice e verrà popolata nel prossimo blocco.</p>`;
       }
     }
 
