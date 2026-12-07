@@ -1,19 +1,21 @@
 import os
 import json
+import time
 import datetime
 import requests
 from tavily import TavilyClient
 from google import genai
 
-GEMINI_KEY = os.environ.get("GEMINI_API_KEY")
-TAVILY_KEY = os.environ.get("TAVILY_API_KEY")
-TMDB_KEY = os.environ.get("TMDB_API_KEY")
+GEMINI_KEY = (os.environ.get("GEMINI_API_KEY") or "").strip()
+TAVILY_KEY = (os.environ.get("TAVILY_API_KEY") or "").strip()
+TMDB_KEY = (os.environ.get("TMDB_API_KEY") or "").strip()
+FD_KEY = (os.environ.get("FOOTBALL_DATA_KEY") or "").strip()
 
-tavily = TavilyClient(api_key=TAVILY_KEY)
-client = genai.Client(api_key=GEMINI_KEY)
+tavily = TavilyClient(api_key=TAVILY_KEY) if TAVILY_KEY else None
+client = genai.Client(api_key=GEMINI_KEY) if GEMINI_KEY else None
+
 
 def get_meteo():
-    # Coordinate Milano/Trezzano (modificabili a piacimento)
     url = "https://api.open-meteo.com/v1/forecast?latitude=45.42&longitude=9.06&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome"
     try:
         r = requests.get(url, timeout=10).json()
@@ -26,12 +28,14 @@ def get_meteo():
     except Exception:
         return {"min": "-", "max": "-", "pioggia": "-"}
 
+
 def get_tmdb_intrattenimento():
+    if not TMDB_KEY:
+        return {"serie_tv": [], "film_streaming": [], "film_cinema": []}
     headers = {"accept": "application/json"}
     base = "https://api.themoviedb.org/3"
     dati = {"serie_tv": [], "film_streaming": [], "film_cinema": []}
     try:
-        # Serie TV popolari in Italia
         r_tv = requests.get(f"{base}/tv/on_the_air?api_key={TMDB_KEY}&language=it-IT&region=IT", headers=headers, timeout=10).json()
         for item in r_tv.get("results", [])[:8]:
             dati["serie_tv"].append({
@@ -40,7 +44,6 @@ def get_tmdb_intrattenimento():
                 "data": item.get("first_air_date", ""),
                 "trama": item.get("overview", "")[:180] + "..."
             })
-        # Film al cinema in Italia
         r_cin = requests.get(f"{base}/movie/now_playing?api_key={TMDB_KEY}&language=it-IT&region=IT", headers=headers, timeout=10).json()
         for item in r_cin.get("results", [])[:8]:
             dati["film_cinema"].append({
@@ -49,7 +52,6 @@ def get_tmdb_intrattenimento():
                 "data": item.get("release_date", ""),
                 "trama": item.get("overview", "")[:180] + "..."
             })
-        # Film popolari (streaming/home)
         r_pop = requests.get(f"{base}/movie/popular?api_key={TMDB_KEY}&language=it-IT&region=IT", headers=headers, timeout=10).json()
         for item in r_pop.get("results", [])[:8]:
             dati["film_streaming"].append({
@@ -62,7 +64,68 @@ def get_tmdb_intrattenimento():
         print("Errore TMDB:", e)
     return dati
 
+
+def fd_get(endpoint):
+    if not FD_KEY:
+        return {}
+    headers = {"X-Auth-Token": FD_KEY}
+    try:
+        r = requests.get(f"https://api.football-data.org/v4{endpoint}", headers=headers, timeout=12)
+        if r.status_code == 429:
+            time.sleep(8)
+            r = requests.get(f"https://api.football-data.org/v4{endpoint}", headers=headers, timeout=12)
+        if r.status_code == 200:
+            return r.json()
+        print(f"Football-data status {r.status_code} su {endpoint}")
+    except Exception as e:
+        print(f"Errore Football-data su {endpoint}:", e)
+    return {}
+
+
+def estrai_dati_competizione(codice_comp):
+    risultato = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
+
+    match_fin = fd_get(f"/competitions/{codice_comp}/matches?status=FINISHED&limit=10")
+    for m in reversed((match_fin.get("matches") or [])[-8:]):
+        risultato["ultimi_risultati"].append({
+            "casa": m["homeTeam"].get("shortName") or m["homeTeam"].get("name"),
+            "ospite": m["awayTeam"].get("shortName") or m["awayTeam"].get("name"),
+            "gol_casa": (m.get("score") or {}).get("fullTime", {}).get("home"),
+            "gol_ospite": (m.get("score") or {}).get("fullTime", {}).get("away"),
+            "data": (m.get("utcDate") or "")[:10]
+        })
+
+    time.sleep(2)
+    match_next = fd_get(f"/competitions/{codice_comp}/matches?status=SCHEDULED&limit=10")
+    for m in (match_next.get("matches") or [])[:8]:
+        risultato["prossime_partite"].append({
+            "casa": m["homeTeam"].get("shortName") or m["homeTeam"].get("name"),
+            "ospite": m["awayTeam"].get("shortName") or m["awayTeam"].get("name"),
+            "data": (m.get("utcDate") or "")[:16].replace("T", " ")
+        })
+
+    time.sleep(2)
+    stand = fd_get(f"/competitions/{codice_comp}/standings")
+    for s in (stand.get("standings") or []):
+        if s.get("type") == "TOTAL":
+            for row in (s.get("table") or [])[:20]:
+                risultato["classifica"].append({
+                    "pos": row.get("position"),
+                    "squadra": row["team"].get("shortName") or row["team"].get("name"),
+                    "pg": row.get("playedGames"),
+                    "v": row.get("won"),
+                    "p": row.get("draw"),
+                    "s": row.get("lost"),
+                    "pt": row.get("points")
+                })
+            break
+
+    return risultato
+
+
 def cerca_notizie_tavily(query, max_results=5):
+    if not tavily:
+        return ""
     try:
         res = tavily.search(query=query, search_depth="basic", max_results=max_results, include_answer=False)
         testi = []
@@ -73,7 +136,35 @@ def cerca_notizie_tavily(query, max_results=5):
         print(f"Errore Tavily su '{query}':", e)
         return ""
 
-def genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale):
+
+def genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea):
+    fallback = {
+        "prima_pagina": {
+            "titolo_principale": "Edizione Sportiva del Giorno",
+            "occhiello": "Primo piano",
+            "editoriale": fonti_sport[:500] or "Aggiornamento in corso.",
+            "spalla": []
+        },
+        "juventus": {
+            "titolo": "Pianeta Juventus",
+            "articolo": fonti_juve[:500] or "Aggiornamento in corso.",
+            "indiscrezioni": []
+        },
+        "nazionale": {
+            "titolo": "Nazionale Italiana",
+            "articolo": fonti_nazionale[:500] or "Aggiornamento in corso."
+        },
+        "coppe_e_formazioni": {
+            "serie_a_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
+            "champions_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
+            "europa_league_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
+            "conference_league_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento."
+        }
+    }
+
+    if not client:
+        return fallback
+
     prompt = f"""
 Sei il caporedattore di un quotidiano sportivo italiano stile Gazzetta/Tuttosport.
 Usa SOLO le seguenti notizie raccolte oggi per scrivere testi giornalistici asciutti, concreti e ben strutturati in formato JSON puro (senza markdown ```json).
@@ -86,6 +177,9 @@ FONTI JUVENTUS:
 
 FONTI NAZIONALE ITALIANA:
 {fonti_nazionale}
+
+FONTI SERIE A, CHAMPIONS, EUROPA LEAGUE E CONFERENCE LEAGUE (formazioni, indiscrezioni, sorteggi, risultati):
+{fonti_coppe_seriea}
 
 Restituisci esattamente questo schema JSON:
 {{
@@ -103,6 +197,12 @@ Restituisci esattamente questo schema JSON:
   "nazionale": {{
     "titolo": "Titolo pagina Nazionale",
     "articolo": "Ultime novità sugli Azzurri, convocazioni, infortuni e prossime sfide (130-180 parole)"
+  }},
+  "coppe_e_formazioni": {{
+    "serie_a_approfondimento": "Probabili formazioni, infortuni e indiscrezioni dai campi di Serie A (120-160 parole)",
+    "champions_approfondimento": "Analisi Champions League: risultati, classifica/tabellone, sorteggi, probabili formazioni e indiscrezioni (120-160 parole)",
+    "europa_league_approfondimento": "Analisi Europa League: risultati, classifica/tabellone, sorteggi, probabili formazioni e indiscrezioni (120-160 parole)",
+    "conference_league_approfondimento": "Analisi Conference League: risultati, classifica/tabellone, sorteggi, probabili formazioni e indiscrezioni (120-160 parole)"
   }}
 }}
 """
@@ -111,25 +211,32 @@ Restituisci esattamente questo schema JSON:
             model="gemini-2.5-flash",
             contents=prompt
         )
-        raw = response.text.strip()
+        raw = (response.text or "").strip()
         if raw.startswith("```"):
             raw = raw.split("\n", 1)[1].rsplit("```", 1)[0]
         return json.loads(raw)
     except Exception as e:
         print("Errore Gemini:", e)
-        return {
-            "prima_pagina": {"titolo_principale": "Aggiornamento in corso", "occhiello": "", "editoriale": fonti_sport[:400], "spalla": []},
-            "juventus": {"titolo": "Ultime Juventus", "articolo": fonti_juve[:400], "indiscrezioni": []},
-            "nazionale": {"titolo": "Ultime Nazionale", "articolo": fonti_nazionale[:400]}
-        }
+        return fallback
+
 
 def main():
     oggi = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
-    fonti_sport = cerca_notizie_tavily("ultime notizie sport oggi calcio serie a tennis formula 1 motogp italia", 6)
+
+    fonti_sport = cerca_notizie_tavily("ultime notizie sport oggi calcio serie a tennis formula 1 motogp italia", 5)
     fonti_juve = cerca_notizie_tavily("Juventus ultime notizie infortuni probabili formazioni calciomercato oggi", 5)
     fonti_nazionale = cerca_notizie_tavily("Nazionale italiana calcio ultime notizie convocati partite oggi", 4)
+    fonti_coppe_seriea = cerca_notizie_tavily(
+        "Serie A Champions League Europa League Conference League probabili formazioni risultati sorteggi oggi",
+        6
+    )
 
-    ai_contenuti = genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale)
+    serie_a_dati = estrai_dati_competizione("SA")
+    champions_dati = estrai_dati_competizione("CL")
+    europa_dati = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
+    conference_dati = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
+
+    ai_contenuti = genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea)
     intrattenimento = get_tmdb_intrattenimento()
     meteo = get_meteo()
 
@@ -137,14 +244,21 @@ def main():
         "aggiornamento": oggi,
         "meteo": meteo,
         "ai": ai_contenuti,
+        "calcio": {
+            "serie_a": serie_a_dati,
+            "champions": champions_dati,
+            "europa_league": europa_dati,
+            "conference_league": conference_dati
+        },
         "intrattenimento": intrattenimento
     }
 
     os.makedirs("docs", exist_ok=True)
     with open("docs/dati_giornale.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print("Giornale generato con successo!")
+    print("Giornale aggiornato con Serie A e Coppe Europee!")
+
 
 if __name__ == "__main__":
     main()
-  
+    
