@@ -20,13 +20,13 @@
     header {
       background: var(--testata);
       color: white;
-      padding: 16px 20px;
+      padding: 14px 18px;
       text-align: center;
       border-bottom: 4px solid #111;
     }
     header h1 {
       margin: 0;
-      font-size: 2rem;
+      font-size: 1.8rem;
       letter-spacing: 1px;
       text-transform: uppercase;
     }
@@ -36,15 +36,15 @@
       flex-wrap: wrap;
       background: #111;
       color: #fff;
-      padding: 8px 20px;
+      padding: 7px 18px;
       font-family: sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
     }
     .nav-bar {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding: 10px 16px;
+      padding: 8px 14px;
       background: #fff;
       border-bottom: 1px solid var(--bordo);
       font-family: sans-serif;
@@ -52,11 +52,12 @@
     .nav-bar button {
       background: #f0ece6;
       border: 1px solid var(--bordo);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 4px;
       cursor: pointer;
       white-space: nowrap;
       font-weight: 600;
+      font-size: 0.78rem;
     }
     .nav-bar button.active {
       background: var(--testata);
@@ -64,10 +65,10 @@
       border-color: var(--testata);
     }
     .page-container {
-      max-width: 980px;
-      margin: 20px auto;
+      max-width: 1020px;
+      margin: 16px auto;
       background: var(--carta);
-      padding: 28px;
+      padding: 22px;
       box-shadow: 0 4px 18px rgba(0,0,0,0.12);
       border: 1px solid var(--bordo);
       min-height: 70vh;
@@ -76,17 +77,17 @@
       display: flex;
       justify-content: space-between;
       border-bottom: 2px solid #111;
-      padding-bottom: 6px;
-      margin-bottom: 20px;
+      padding-bottom: 5px;
+      margin-bottom: 16px;
       font-family: sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       font-weight: bold;
     }
     .headline {
-      font-size: 2rem;
-      line-height: 1.15;
-      margin: 8px 0 12px;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      margin: 6px 0 10px;
       color: #111;
     }
     .kicker {
@@ -94,107 +95,119 @@
       font-family: sans-serif;
       font-weight: 800;
       text-transform: uppercase;
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       letter-spacing: 0.4px;
     }
     .columns {
       display: grid;
       grid-template-columns: 2fr 1fr;
-      gap: 24px;
-      margin-top: 12px;
+      gap: 20px;
+      margin-top: 10px;
     }
     .tables-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-top: 10px;
     }
     .articles-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-top: 14px;
+      gap: 16px;
+      margin-top: 12px;
     }
     @media (max-width: 760px) {
       .columns, .tables-grid, .articles-grid { grid-template-columns: 1fr; }
+      .page-container { padding: 14px; margin: 10px; }
     }
     .box-spalla {
       background: #f3ece2;
-      padding: 16px;
+      padding: 12px 14px;
       border-left: 4px solid var(--testata);
+      font-size: 0.88rem;
     }
     .media-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
     }
     .media-card {
       background: #fff;
       border: 1px solid var(--bordo);
-      padding: 14px;
+      padding: 10px 12px;
       border-radius: 4px;
+      font-size: 0.84rem;
     }
     .media-card h3 {
       margin-top: 0;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-family: sans-serif;
-      font-size: 1rem;
+      font-size: 0.9rem;
     }
     .badge-voto {
       background: var(--testata);
       color: #fff;
-      padding: 2px 8px;
+      padding: 2px 6px;
       border-radius: 3px;
       font-family: sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       font-weight: bold;
     }
     .badge-live {
       background: #138a36;
       color: #fff;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 3px;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: bold;
     }
     table.sport-table {
       width: 100%;
       border-collapse: collapse;
       font-family: sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.74rem;
+      line-height: 1.25;
       background: #fff;
     }
     table.sport-table th, table.sport-table td {
       border: 1px solid var(--bordo);
-      padding: 6px 8px;
+      padding: 4px 6px;
       text-align: left;
+      white-space: nowrap;
+    }
+    table.sport-table td.wrap-cell {
+      white-space: normal;
     }
     table.sport-table th {
       background: #1a1a1a;
       color: #fff;
+      font-size: 0.72rem;
     }
     .match-row {
       display: flex;
       justify-content: space-between;
-      gap: 10px;
+      align-items: baseline;
+      gap: 8px;
       border-bottom: 1px dashed var(--bordo);
-      padding: 6px 0;
+      padding: 4px 0;
       font-family: sans-serif;
-      font-size: 0.88rem;
+      font-size: 0.76rem;
+      line-height: 1.3;
     }
     .btn-refresh {
       background: var(--testata);
       color: #fff;
       border: none;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 4px;
       cursor: pointer;
       font-family: sans-serif;
       font-weight: bold;
+      font-size: 0.78rem;
     }
     .girone-block {
-      margin-top: 22px;
-      padding-top: 14px;
+      margin-top: 16px;
+      padding-top: 10px;
       border-top: 2px solid var(--bordo);
     }
   </style>
@@ -214,36 +227,40 @@
 
   <script>
     const INDICE_PAGINE = [
-      { id: "p1", label: "Pag. 1 - Prima Pagina" },
-      { id: "p2_3", label: "Pag. 2-3 - Serie A" },
-      { id: "p4_5", label: "Pag. 4-5 - Champions" },
-      { id: "p6_7", label: "Pag. 6-7 - Europa League" },
-      { id: "p8_9", label: "Pag. 8-9 - Conference" },
-      { id: "p10_11", label: "Pag. 10-11 - Juventus" },
-      { id: "p12_13", label: "Pag. 12-13 - Nazionale" },
-      { id: "p14", label: "Pag. 14 - Serie B" },
-      { id: "p15", label: "Pag. 15 - Serie C" },
-      { id: "p16", label: "Pag. 16 - Reggina" },
-      { id: "p17", label: "Pag. 17 - Calcio Live" },
-      { id: "p18", label: "Pag. 18 - Basket Serie A" },
-      { id: "p19", label: "Pag. 19 - Eurolega" },
-      { id: "p20_21", label: "Pag. 20-21 - Tennis" },
-      { id: "p22_23", label: "Pag. 22-23 - Ciclismo" },
-      { id: "p24_25", label: "Pag. 24-25 - Formula 1" },
-      { id: "p26_27", label: "Pag. 26-27 - MotoGP" },
-      { id: "p28_29", label: "Pag. 28-29 - Sci Alpino" },
-      { id: "p30_31", label: "Pag. 30-31 - Biathlon" },
-      { id: "p32_33", label: "Pag. 32-33 - Nuoto" },
-      { id: "p34_35", label: "Pag. 34-35 - Atletica" },
-      { id: "p36_37", label: "Pag. 36-37 - Altri Sport Live" },
-      { id: "p38_39", label: "Pag. 38-39 - Guida TV Oggi" },
-      { id: "p40", label: "Pag. 40 - Serie TV" },
-      { id: "p41", label: "Pag. 41 - Film Streaming" },
-      { id: "p42", label: "Pag. 42 - Film al Cinema" },
-      { id: "p43", label: "Pag. 43 - Oroscopo, Meteo & Santo" }
+      { id: "p1",  pagNum: 1,  label: "Pag. 1 - Prima Pagina",     titoloPag: "Pagina 1" },
+      { id: "p2",  pagNum: 2,  label: "Pag. 2 - Serie A",          titoloPag: "Pagina 2" },
+      { id: "p3",  pagNum: 3,  label: "Pag. 3 - Champions",        titoloPag: "Pagina 3" },
+      { id: "p4",  pagNum: 4,  label: "Pag. 4 - Europa League",    titoloPag: "Pagina 4" },
+      { id: "p5",  pagNum: 5,  label: "Pag. 5 - Conference",       titoloPag: "Pagina 5" },
+      { id: "p6",  pagNum: 6,  label: "Pag. 6 - Juventus",         titoloPag: "Pagina 6" },
+      { id: "p7",  pagNum: 7,  label: "Pag. 7 - Nazionale",        titoloPag: "Pagina 7" },
+      { id: "p8",  pagNum: 8,  label: "Pag. 8 - Serie B",          titoloPag: "Pagina 8" },
+      { id: "p9",  pagNum: 9,  label: "Pag. 9 - Serie C",          titoloPag: "Pagina 9" },
+      { id: "p10", pagNum: 10, label: "Pag. 10 - Reggina",         titoloPag: "Pagina 10" },
+      { id: "p11", pagNum: 11, label: "Pag. 11 - Calcio Live",     titoloPag: "Pagina 11" },
+      { id: "p12", pagNum: 12, label: "Pag. 12 - Basket Serie A",  titoloPag: "Pagina 12" },
+      { id: "p13", pagNum: 13, label: "Pag. 13 - Eurolega",        titoloPag: "Pagina 13" },
+      { id: "p14", pagNum: 14, label: "Pag. 14 - Tennis",          titoloPag: "Pagina 14" },
+      { id: "p15", pagNum: 15, label: "Pag. 15 - Ciclismo",        titoloPag: "Pagina 15" },
+      { id: "p16", pagNum: 16, label: "Pag. 16 - Formula 1",       titoloPag: "Pagina 16" },
+      { id: "p17", pagNum: 17, label: "Pag. 17 - MotoGP",          titoloPag: "Pagina 17" },
+      { id: "p18", pagNum: 18, label: "Pag. 18 - Sci Alpino",      titoloPag: "Pagina 18" },
+      { id: "p19", pagNum: 19, label: "Pag. 19 - Biathlon",        titoloPag: "Pagina 19" },
+      { id: "p20", pagNum: 20, label: "Pag. 20 - Nuoto",           titoloPag: "Pagina 20" },
+      { id: "p21", pagNum: 21, label: "Pag. 21 - Atletica",        titoloPag: "Pagina 21" },
+      { id: "p22", pagNum: 22, label: "Pag. 22 - Altri Sport Live",titoloPag: "Pagina 22" },
+      { id: "p23", pagNum: 23, label: "Pag. 23 - Guida TV Oggi",   titoloPag: "Pagina 23" },
+      { id: "p24", pagNum: 24, label: "Pag. 24 - Serie TV",        titoloPag: "Pagina 24" },
+      { id: "p25", pagNum: 25, label: "Pag. 25 - Film Streaming",  titoloPag: "Pagina 25" },
+      { id: "p26", pagNum: 26, label: "Pag. 26 - Film al Cinema",  titoloPag: "Pagina 26" },
+      { id: "p27", pagNum: 27, label: "Pag. 27 - Oroscopo, Meteo & Santo", titoloPag: "Pagina 27" }
     ];
 
     let datiGiornale = null;
+
+    function getMetaPag(id) {
+      return INDICE_PAGINE.find(p => p.id === id) || INDICE_PAGINE[0];
+    }
 
     function renderMenu(activeId) {
       const nav = document.getElementById("menu-pagine");
@@ -269,7 +286,7 @@
           <span class="badge-voto">Voto: ${m.voto}/10</span>
           <h3>${m.titolo}</h3>
           <small>Uscita: ${formatDataIt(m.data) || 'N.D.'}</small>
-          <p>${m.trama}</p>
+          <p style="margin:6px 0 0; line-height:1.4;">${m.trama}</p>
         </div>
       `).join("") + `</div>`;
     }
@@ -280,7 +297,7 @@
       ).join("");
       if (!rows) return "";
       return `
-        <div class="media-card">
+        <div class="media-card" style="overflow-x:auto;">
           <h3>${titolo}</h3>
           <table class="sport-table">
             <thead><tr><th>#</th><th>Squadra</th><th>G</th><th>V</th><th>P</th><th>S</th><th>Pt</th></tr></thead>
@@ -295,7 +312,7 @@
       ).join("");
       if (!rows) return "";
       return `
-        <div class="media-card">
+        <div class="media-card" style="overflow-x:auto;">
           <h3>Classifica Marcatori</h3>
           <table class="sport-table">
             <thead><tr><th>#</th><th>Giocatore</th><th>Squadra</th><th>Gol</th></tr></thead>
@@ -332,24 +349,24 @@
       if (ampiaClassifica) {
         return `
           <div class="page-header"><span>${titoloPag}</span><span>${etichetta}</span></div>
-          ${classificaHtml ? `<div style="margin-bottom:20px;">${classificaHtml}</div>` : ""}
+          ${classificaHtml ? `<div style="margin-bottom:14px;">${classificaHtml}</div>` : ""}
           ${griglia}`;
       }
       return `
         <div class="page-header"><span>${titoloPag}</span><span>${etichetta}</span></div>
         ${griglia}
-        ${classificaHtml ? `<div style="margin-top:20px;">${classificaHtml}</div>` : ""}`;
+        ${classificaHtml ? `<div style="margin-top:14px;">${classificaHtml}</div>` : ""}`;
     }
 
-    function renderSerieA(datiSA) {
+    function renderSerieA(titoloPag, datiSA) {
       const grigliaSuperiore = renderRisultatiEProssimeCalcio(datiSA, "Prossimo Turno");
       const tabellaClassifica = renderTabellaSquadre("Classifica Serie A", datiSA?.classifica);
       const tabellaMarcatori = renderTabellaMarcatori(datiSA?.marcatori);
       const tabelleInferiori = (tabellaClassifica || tabellaMarcatori)
-        ? `<div class="tables-grid" style="margin-top:20px;">${tabellaClassifica}${tabellaMarcatori}</div>`
+        ? `<div class="tables-grid" style="margin-top:14px;">${tabellaClassifica}${tabellaMarcatori}</div>`
         : "";
       return `
-        <div class="page-header"><span>Pagine 2 - 3</span><span>Serie A</span></div>
+        <div class="page-header"><span>${titoloPag}</span><span>Serie A</span></div>
         ${grigliaSuperiore}
         ${tabelleInferiori}`;
     }
@@ -359,17 +376,17 @@
       const articoli = (b.articoli || []).map(a => `
         <article class="media-card">
           <div class="kicker">${a.occhiello || etichetta}</div>
-          <h3 style="font-family:'Georgia',serif; font-size:1.25rem; margin:6px 0 10px;">${a.titolo || ""}</h3>
-          ${(a.paragrafi || []).map(p => `<p style="line-height:1.58; margin:0 0 10px;">${p}</p>`).join("")}
+          <h3 style="font-family:'Georgia',serif; font-size:1.05rem; margin:4px 0 8px;">${a.titolo || ""}</h3>
+          ${(a.paragrafi || []).map(p => `<p style="line-height:1.48; margin:0 0 8px;">${p}</p>`).join("")}
         </article>
       `).join("");
 
       const schede = (b.schede || []).length ? `
-        <div class="tables-grid" style="margin-top:18px;">
+        <div class="tables-grid" style="margin-top:14px;">
           ${(b.schede || []).map(sc => `
             <div class="box-spalla">
               <div class="kicker">${sc.etichetta || "Nota"}</div>
-              <p style="margin:6px 0 0; line-height:1.5;">${sc.testo || ""}</p>
+              <p style="margin:4px 0 0; line-height:1.42;">${sc.testo || ""}</p>
             </div>
           `).join("")}
         </div>` : "";
@@ -392,11 +409,11 @@
       ).join("") || "<p><small>Nessuna gara prevista disponibile.</small></p>";
 
       const rowsClassifica = (b.classifica || []).map(c =>
-        `<tr><td>${c.pos ?? "-"}</td><td><strong>${c.voce ?? ""}</strong></td><td><strong>${c.valore ?? ""}</strong></td></tr>`
+        `<tr><td>${c.pos ?? "-"}</td><td class="wrap-cell"><strong>${c.voce ?? ""}</strong></td><td class="wrap-cell"><strong>${c.valore ?? ""}</strong></td></tr>`
       ).join("");
 
       const classificaHtml = rowsClassifica ? `
-        <div class="media-card" style="margin-top:18px;">
+        <div class="media-card" style="margin-top:14px; overflow-x:auto;">
           <h3>Classifica</h3>
           <table class="sport-table">
             <thead><tr><th>#</th><th>Atleta / Squadra / Voce</th><th>Posizione / Punti</th></tr></thead>
@@ -414,7 +431,7 @@
         ${classificaHtml}`;
     }
 
-    function renderFormula1Dati(f1Dati) {
+    function renderFormula1Dati(titoloPag, f1Dati) {
       const f = f1Dati || {};
       const ultimi = (f.ultimi_risultati || []).map(r =>
         `<div class="match-row"><span><strong>${r.evento ?? ""}</strong></span><span><strong>${r.esito ?? ""}</strong> <small>(${formatDataIt(r.data)})</small></span></div>`
@@ -429,16 +446,16 @@
       ).join("");
 
       return `
-        <div class="page-header"><span>Pagine 24 - 25</span><span>Formula 1</span></div>
+        <div class="page-header"><span>${titoloPag}</span><span>Formula 1</span></div>
         <h2 class="headline">Formula 1: Risultati, Prossime Gare & Classifica Piloti</h2>
         <div class="tables-grid">
           <div class="media-card"><h3>Ultimi Risultati</h3>${ultimi}</div>
           <div class="media-card"><h3>Prossime Gare</h3>${prossime}</div>
         </div>
-        ${rows ? `<div class="media-card" style="margin-top:18px;"><h3>Classifica Piloti</h3><table class="sport-table"><thead><tr><th>#</th><th>Pilota</th><th>Scuderia</th><th>Pt</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}`;
+        ${rows ? `<div class="media-card" style="margin-top:14px; overflow-x:auto;"><h3>Classifica Piloti</h3><table class="sport-table"><thead><tr><th>#</th><th>Pilota</th><th>Scuderia</th><th>Pt</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}`;
     }
 
-    function renderSerieC(scDati) {
+    function renderSerieC(titoloPag, scDati) {
       const sc = scDati || {};
       const gironi = [
         { key: "girone_a", titolo: "Girone A" },
@@ -447,33 +464,34 @@
       ];
       const blocchi = gironi.map(g => {
         const d = sc[g.key] || {};
+        const clHtml = renderTabellaSquadre("Classifica " + g.titolo, d.classifica);
         return `
           <div class="girone-block">
-            <h2 class="headline" style="font-size:1.45rem;">Serie C — ${g.titolo}</h2>
+            <h2 class="headline" style="font-size:1.2rem;">Serie C — ${g.titolo}</h2>
             ${renderRisultatiEProssimeCalcio(d, "Prossimo Turno")}
-            ${renderTabellaSquadre("Classifica " + g.titolo, d.classifica) ? `<div style="margin-top:16px;">${renderTabellaSquadre("Classifica " + g.titolo, d.classifica)}</div>` : ""}
+            ${clHtml ? `<div style="margin-top:12px;">${clHtml}</div>` : ""}
           </div>`;
       }).join("");
 
       return `
-        <div class="page-header"><span>Pagina 15</span><span>Serie C — Gironi A, B, C</span></div>
+        <div class="page-header"><span>${titoloPag}</span><span>Serie C — Gironi A, B, C</span></div>
         ${blocchi}`;
     }
 
-    function renderGuidaTv(guida) {
+    function renderGuidaTv(titoloPag, guida) {
       const g = guida || {};
       const eventi = (g.eventi || []).filter(ev => ev && (ev.evento || ev.sport));
       const rows = eventi.map(ev =>
         `<tr>
           <td><strong>${ev.ora || "-"}</strong></td>
           <td>${ev.sport || "Sport"}</td>
-          <td><strong>${ev.evento || ""}</strong></td>
+          <td class="wrap-cell"><strong>${ev.evento || ""}</strong></td>
           <td><span class="badge-voto">${ev.canale || "TV / Streaming"}</span></td>
         </tr>`
       ).join("");
 
       const tabellaHtml = rows
-        ? `<div class="media-card" style="margin-top:14px; overflow-x:auto;">
+        ? `<div class="media-card" style="margin-top:12px; overflow-x:auto;">
             <table class="sport-table">
               <thead>
                 <tr>
@@ -486,12 +504,12 @@
               <tbody>${rows}</tbody>
             </table>
           </div>`
-        : `<div class="media-card" style="margin-top:14px;"><p style="margin:0;">Nessun evento in palinsesto disponibile per questa edizione.</p></div>`;
+        : `<div class="media-card" style="margin-top:12px;"><p style="margin:0;">Nessun evento in palinsesto disponibile per questa edizione.</p></div>`;
 
       return `
-        <div class="page-header"><span>Pagine 38 - 39</span><span>Guida TV Sportiva</span></div>
+        <div class="page-header"><span>${titoloPag}</span><span>Guida TV Sportiva</span></div>
         <h2 class="headline">Guida TV Sportiva di Oggi</h2>
-        ${g.sintesi ? `<p style="margin:0 0 10px; color:#444; font-family:sans-serif; font-size:0.95rem;">${g.sintesi}</p>` : ""}
+        ${g.sintesi ? `<p style="margin:0 0 8px; color:#444; font-family:sans-serif; font-size:0.84rem;">${g.sintesi}</p>` : ""}
         ${tabellaHtml}`;
     }
 
@@ -515,7 +533,7 @@
       let html = "";
       for (const l of leghe) {
         try {
-          const r = await fetch(`[https://site.api.espn.com/apis/site/v2/sports/soccer/$](https://site.api.espn.com/apis/site/v2/sports/soccer/$){l.slug}/scoreboard`);
+          const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l.slug}/scoreboard`);
           const data = await r.json();
           const events = data.events || [];
           const rilevanti = events.filter(ev => {
@@ -523,7 +541,7 @@
             return st === "in" || st === "post" || st === "pre";
           });
           if (rilevanti.length > 0) {
-            html += `<div class="media-card" style="margin-bottom:14px;"><h3>${l.nome}</h3>`;
+            html += `<div class="media-card" style="margin-bottom:10px;"><h3>${l.nome}</h3>`;
             for (const ev of rilevanti) {
               const comp = ev.competitions?.[0];
               const home = comp?.competitors?.find(c => c.homeAway === "home");
@@ -551,10 +569,10 @@
       target.innerHTML = "<p>Controllo gare e incontri live (escluso calcio)...</p>";
 
       const feed = [
-        { url: "[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard)", nome: "Basket NBA" },
-        { url: "[https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard](https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard)", nome: "Hockey NHL" },
-        { url: "[https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard](https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard)", nome: "Tennis ATP" },
-        { url: "[https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard](https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard)", nome: "Tennis WTA" }
+        { url: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", nome: "Basket NBA" },
+        { url: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard", nome: "Hockey NHL" },
+        { url: "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard", nome: "Tennis ATP" },
+        { url: "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard", nome: "Tennis WTA" }
       ];
 
       let html = "";
@@ -564,7 +582,7 @@
           const data = await r.json();
           const events = (data.events || []).slice(0, 8);
           if (events.length > 0) {
-            html += `<div class="media-card" style="margin-bottom:14px;"><h3>${f.nome}</h3>`;
+            html += `<div class="media-card" style="margin-bottom:10px;"><h3>${f.nome}</h3>`;
             for (const ev of events) {
               const comp = ev.competitions?.[0];
               const c1 = comp?.competitors?.[0];
@@ -593,111 +611,115 @@
       const box = document.getElementById("contenuto-pagina");
       if (!datiGiornale) return;
 
+      const meta = getMetaPag(id);
+      const pTit = meta.titoloPag;
       const { ai, intrattenimento, meteo, calcio, f1 } = datiGiornale;
       const ds = ai?.dati_sport || {};
       const cd = ai?.coppe_dati || {};
 
       if (id === "p1") {
         box.innerHTML = `
-          <div class="page-header"><span>Pagina 1</span><span>Primo Piano</span></div>
+          <div class="page-header"><span>${pTit}</span><span>Primo Piano</span></div>
           <div class="kicker">${ai?.prima_pagina?.occhiello || ""}</div>
           <h2 class="headline">${ai?.prima_pagina?.titolo_principale || ""}</h2>
           <div class="columns">
-            <div><p style="font-size:1.1rem; line-height:1.6;">${ai?.prima_pagina?.editoriale || ""}</p></div>
+            <div><p style="font-size:0.96rem; line-height:1.55;">${ai?.prima_pagina?.editoriale || ""}</p></div>
             <aside class="box-spalla">
-              <h3>In Breve</h3>
-              <ul>${(ai?.prima_pagina?.spalla || []).map(s => `<li>${s}</li>`).join("")}</ul>
+              <h3 style="margin-top:0; font-size:0.92rem;">In Breve</h3>
+              <ul style="padding-left:16px; margin:0;">${(ai?.prima_pagina?.spalla || []).map(s => `<li style="margin-bottom:6px;">${s}</li>`).join("")}</ul>
             </aside>
           </div>`;
-      } else if (id === "p2_3") {
-        box.innerHTML = renderSerieA(calcio?.serie_a);
-      } else if (id === "p4_5") {
-        box.innerHTML = renderSezioneCoppa("Pagine 4 - 5", "Champions League", calcio?.champions, true);
-      } else if (id === "p6_7") {
-        box.innerHTML = renderSezioneCoppa("Pagine 6 - 7", "Europa League", cd?.europa_league, false);
-      } else if (id === "p8_9") {
-        box.innerHTML = renderSezioneCoppa("Pagine 8 - 9", "Conference League", cd?.conference_league, false);
-      } else if (id === "p10_11") {
-        box.innerHTML = renderArticoliGrafici("Pagine 10 - 11", "Pianeta Juventus", ai?.juventus);
-      } else if (id === "p12_13") {
-        box.innerHTML = renderArticoliGrafici("Pagine 12 - 13", "Nazionale Italiana", ai?.nazionale);
-      } else if (id === "p14") {
+      } else if (id === "p2") {
+        box.innerHTML = renderSerieA(pTit, calcio?.serie_a);
+      } else if (id === "p3") {
+        box.innerHTML = renderSezioneCoppa(pTit, "Champions League", calcio?.champions, true);
+      } else if (id === "p4") {
+        box.innerHTML = renderSezioneCoppa(pTit, "Europa League", cd?.europa_league, false);
+      } else if (id === "p5") {
+        box.innerHTML = renderSezioneCoppa(pTit, "Conference League", cd?.conference_league, false);
+      } else if (id === "p6") {
+        box.innerHTML = renderArticoliGrafici(pTit, "Pianeta Juventus", ai?.juventus);
+      } else if (id === "p7") {
+        box.innerHTML = renderArticoliGrafici(pTit, "Nazionale Italiana", ai?.nazionale);
+      } else if (id === "p8") {
         const sb = ds.serie_b || {};
+        const clSb = renderTabellaSquadre("Classifica Serie B", sb.classifica);
         box.innerHTML = `
-          <div class="page-header"><span>Pagina 14</span><span>Serie B</span></div>
+          <div class="page-header"><span>${pTit}</span><span>Serie B</span></div>
           <h2 class="headline">Serie B: Risultati, Prossimo Turno & Classifica</h2>
           ${renderRisultatiEProssimeCalcio(sb, "Prossimo Turno")}
-          ${renderTabellaSquadre("Classifica Serie B", sb.classifica) ? `<div style="margin-top:20px;">${renderTabellaSquadre("Classifica Serie B", sb.classifica)}</div>` : ""}`;
-      } else if (id === "p15") {
-        box.innerHTML = renderSerieC(ds.serie_c);
-      } else if (id === "p16") {
+          ${clSb ? `<div style="margin-top:14px;">${clSb}</div>` : ""}`;
+      } else if (id === "p9") {
+        box.innerHTML = renderSerieC(pTit, ds.serie_c);
+      } else if (id === "p10") {
         const reg = ds.reggina || {};
+        const clReg = renderTabellaSquadre("Classifica Reggina", reg.classifica);
         box.innerHTML = `
-          <div class="page-header"><span>Pagina 16</span><span>Reggina</span></div>
+          <div class="page-header"><span>${pTit}</span><span>Reggina</span></div>
           <h2 class="headline">Reggina: Risultati, Prossimo Turno & Classifica</h2>
           ${renderRisultatiEProssimeCalcio(reg, "Prossimo Turno")}
-          ${renderTabellaSquadre("Classifica Reggina", reg.classifica) ? `<div style="margin-top:20px;">${renderTabellaSquadre("Classifica Reggina", reg.classifica)}</div>` : ""}`;
-      } else if (id === "p17") {
+          ${clReg ? `<div style="margin-top:14px;">${clReg}</div>` : ""}`;
+      } else if (id === "p11") {
         box.innerHTML = `
-          <div class="page-header"><span>Pagina 17</span><span>Calcio Live in Tempo Reale</span></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-            <h2 style="margin:0;">Risultati Live & Giornata</h2>
+          <div class="page-header"><span>${pTit}</span><span>Calcio Live in Tempo Reale</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 class="headline" style="margin:0;">Risultati Live & Giornata</h2>
             <button class="btn-refresh" onclick="caricaCalcioLive()">Aggiorna ora</button>
           </div>
           <div id="calcio-live-box"></div>`;
         caricaCalcioLive();
+      } else if (id === "p12") {
+        box.innerHTML = renderSportDati(pTit, "Basket Serie A (LBA)", "Basket Serie A: Risultati, Prossime Gare & Classifica", ds.basket_serie_a);
+      } else if (id === "p13") {
+        box.innerHTML = renderSportDati(pTit, "Eurolega Basket", "Eurolega: Risultati, Prossime Gare & Classifica", ds.eurolega);
+      } else if (id === "p14") {
+        box.innerHTML = renderSportDati(pTit, "Tennis", "Tennis: Risultati, Prossime Gare & Classifiche", ds.tennis);
+      } else if (id === "p15") {
+        box.innerHTML = renderSportDati(pTit, "Ciclismo", "Ciclismo: Risultati, Prossime Gare & Classifiche", ds.ciclismo);
+      } else if (id === "p16") {
+        box.innerHTML = renderFormula1Dati(pTit, f1);
+      } else if (id === "p17") {
+        box.innerHTML = renderSportDati(pTit, "MotoGP", "MotoGP: Risultati, Prossime Gare & Classifica", ds.motogp);
       } else if (id === "p18") {
-        box.innerHTML = renderSportDati("Pagina 18", "Basket Serie A (LBA)", "Basket Serie A: Risultati, Prossime Gare & Classifica", ds.basket_serie_a);
+        box.innerHTML = renderSportDati(pTit, "Sci Alpino", "Sci Alpino: Risultati, Prossime Gare & Classifica", ds.sci_alpino);
       } else if (id === "p19") {
-        box.innerHTML = renderSportDati("Pagina 19", "Eurolega Basket", "Eurolega: Risultati, Prossime Gare & Classifica", ds.eurolega);
-      } else if (id === "p20_21") {
-        box.innerHTML = renderSportDati("Pagine 20 - 21", "Tennis", "Tennis: Risultati, Prossime Gare & Classifiche", ds.tennis);
-      } else if (id === "p22_23") {
-        box.innerHTML = renderSportDati("Pagine 22 - 23", "Ciclismo", "Ciclismo: Risultati, Prossime Gare & Classifiche", ds.ciclismo);
-      } else if (id === "p24_25") {
-        box.innerHTML = renderFormula1Dati(f1);
-      } else if (id === "p26_27") {
-        box.innerHTML = renderSportDati("Pagine 26 - 27", "MotoGP", "MotoGP: Risultati, Prossime Gare & Classifica", ds.motogp);
-      } else if (id === "p28_29") {
-        box.innerHTML = renderSportDati("Pagine 28 - 29", "Sci Alpino", "Sci Alpino: Risultati, Prossime Gare & Classifica", ds.sci_alpino);
-      } else if (id === "p30_31") {
-        box.innerHTML = renderSportDati("Pagine 30 - 31", "Biathlon", "Biathlon: Risultati, Prossime Gare & Classifica", ds.biathlon);
-      } else if (id === "p32_33") {
-        box.innerHTML = renderSportDati("Pagine 32 - 33", "Nuoto", "Nuoto: Risultati, Prossime Gare & Classifiche", ds.nuoto);
-      } else if (id === "p34_35") {
-        box.innerHTML = renderSportDati("Pagine 34 - 35", "Atletica Leggera", "Atletica Leggera: Risultati, Prossime Gare & Classifiche", ds.atletica);
-      } else if (id === "p36_37") {
+        box.innerHTML = renderSportDati(pTit, "Biathlon", "Biathlon: Risultati, Prossime Gare & Classifica", ds.biathlon);
+      } else if (id === "p20") {
+        box.innerHTML = renderSportDati(pTit, "Nuoto", "Nuoto: Risultati, Prossime Gare & Classifiche", ds.nuoto);
+      } else if (id === "p21") {
+        box.innerHTML = renderSportDati(pTit, "Atletica Leggera", "Atletica Leggera: Risultati, Prossime Gare & Classifiche", ds.atletica);
+      } else if (id === "p22") {
         box.innerHTML = `
-          <div class="page-header"><span>Pagine 36 - 37</span><span>Altri Sport Live (Escluso Calcio)</span></div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-            <h2 style="margin:0;">Cronaca & Risultati Live Altri Sport</h2>
+          <div class="page-header"><span>${pTit}</span><span>Altri Sport Live (Escluso Calcio)</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 class="headline" style="margin:0;">Cronaca & Risultati Live Altri Sport</h2>
             <button class="btn-refresh" onclick="caricaAltriSportLive()">Aggiorna ora</button>
           </div>
           <div id="altri-sport-live-box"></div>`;
         caricaAltriSportLive();
-      } else if (id === "p38_39") {
-        box.innerHTML = renderGuidaTv(ai?.guida_tv);
-      } else if (id === "p40") {
-        box.innerHTML = `<div class="page-header"><span>Pagina 40</span><span>Serie TV & Gradimento</span></div>` + renderMediaCards(intrattenimento.serie_tv);
-      } else if (id === "p41") {
-        box.innerHTML = `<div class="page-header"><span>Pagina 41</span><span>Film in Streaming</span></div>` + renderMediaCards(intrattenimento.film_streaming);
-      } else if (id === "p42") {
-        box.innerHTML = `<div class="page-header"><span>Pagina 42</span><span>Al Cinema</span></div>` + renderMediaCards(intrattenimento.film_cinema);
-      } else if (id === "p43") {
+      } else if (id === "p23") {
+        box.innerHTML = renderGuidaTv(pTit, ai?.guida_tv);
+      } else if (id === "p24") {
+        box.innerHTML = `<div class="page-header"><span>${pTit}</span><span>Serie TV & Gradimento</span></div>` + renderMediaCards(intrattenimento.serie_tv);
+      } else if (id === "p25") {
+        box.innerHTML = `<div class="page-header"><span>${pTit}</span><span>Film in Streaming</span></div>` + renderMediaCards(intrattenimento.film_streaming);
+      } else if (id === "p26") {
+        box.innerHTML = `<div class="page-header"><span>${pTit}</span><span>Al Cinema</span></div>` + renderMediaCards(intrattenimento.film_cinema);
+      } else if (id === "p27") {
         const alm = ai?.almanacco || {};
         box.innerHTML = `
-          <div class="page-header"><span>Pagina 43</span><span>Oroscopo, Meteo & Santo del Giorno</span></div>
-          <div class="media-card" style="margin-bottom:16px;">
+          <div class="page-header"><span>${pTit}</span><span>Oroscopo, Meteo & Santo del Giorno</span></div>
+          <div class="media-card" style="margin-bottom:12px;">
             <h3>Santo del Giorno</h3>
-            <p style="font-size:1.15rem; margin:0;"><strong>${alm.santo_del_giorno || "In aggiornamento"}</strong></p>
+            <p style="font-size:0.98rem; margin:0;"><strong>${alm.santo_del_giorno || "In aggiornamento"}</strong></p>
           </div>
-          <div class="media-card" style="margin-bottom:16px;">
+          <div class="media-card" style="margin-bottom:12px;">
             <h3>Meteo di Oggi</h3>
             <p style="margin:0;">Temperatura Minima: <strong>${meteo.min}°C</strong> | Massima: <strong>${meteo.max}°C</strong> | Probabilità Pioggia: <strong>${meteo.pioggia}%</strong></p>
           </div>
           <div class="box-spalla">
-            <h3>Oroscopo del Giorno</h3>
-            <p style="line-height:1.6; margin:0;">${alm.oroscopo || "In aggiornamento."}</p>
+            <h3 style="margin-top:0; font-size:0.92rem;">Oroscopo del Giorno</h3>
+            <p style="line-height:1.5; margin:0;">${alm.oroscopo || "In aggiornamento."}</p>
           </div>`;
       }
     }
