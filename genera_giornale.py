@@ -123,6 +123,57 @@ def estrai_dati_competizione(codice_comp):
     return risultato
 
 
+def get_f1_dati():
+    dati = {"classifica_piloti": [], "ultima_gara": None, "prossima_gara": None}
+    try:
+        r_stand = requests.get("https://api.jolpi.ca/ergast/f1/current/driverStandings.json", timeout=10).json()
+        lists = (r_stand.get("MRData") or {}).get("StandingsTable", {}).get("StandingsLists", [])
+        if lists:
+            for d in (lists[0].get("DriverStandings") or [])[:10]:
+                pilota = d.get("Driver", {})
+                costr = (d.get("Constructors") or [{}])[0]
+                dati["classifica_piloti"].append({
+                    "pos": d.get("position"),
+                    "pilota": f"{pilota.get('givenName', '')} {pilota.get('familyName', '')}".strip(),
+                    "team": costr.get("name", ""),
+                    "pt": d.get("points")
+                })
+    except Exception as e:
+        print("Errore Jolpica F1 standings:", e)
+
+    try:
+        r_last = requests.get("https://api.jolpi.ca/ergast/f1/current/last/results.json", timeout=10).json()
+        races = (r_last.get("MRData") or {}).get("RaceTable", {}).get("Races", [])
+        if races:
+            race = races[0]
+            podio = []
+            for res in (race.get("Results") or [])[:3]:
+                p = res.get("Driver", {})
+                podio.append(f"{res.get('position')}° {p.get('familyName', '')}")
+            dati["ultima_gara"] = {
+                "nome": race.get("raceName"),
+                "data": race.get("date"),
+                "podio": " | ".join(podio)
+            }
+    except Exception as e:
+        print("Errore Jolpica F1 last:", e)
+
+    try:
+        r_next = requests.get("https://api.jolpi.ca/ergast/f1/current/next.json", timeout=10).json()
+        races = (r_next.get("MRData") or {}).get("RaceTable", {}).get("Races", [])
+        if races:
+            race = races[0]
+            dati["prossima_gara"] = {
+                "nome": race.get("raceName"),
+                "circuito": (race.get("Circuit") or {}).get("circuitName", ""),
+                "data": race.get("date")
+            }
+    except Exception as e:
+        print("Errore Jolpica F1 next:", e)
+
+    return dati
+
+
 def cerca_notizie_tavily(query, max_results=5):
     if not tavily:
         return ""
@@ -137,7 +188,11 @@ def cerca_notizie_tavily(query, max_results=5):
         return ""
 
 
-def genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea, fonti_serie_b, fonti_serie_c, fonti_reggina):
+def genera_articoli_ai(
+    fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea,
+    fonti_serie_b, fonti_serie_c, fonti_reggina,
+    fonti_basket, fonti_tennis, fonti_ciclismo, fonti_motori
+):
     fallback = {
         "prima_pagina": {
             "titolo_principale": "Edizione Sportiva del Giorno",
@@ -164,6 +219,14 @@ def genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_ser
             "serie_b": {"articolo": fonti_serie_b[:500] or "In aggiornamento.", "punti_chiave": []},
             "serie_c": {"articolo": fonti_serie_c[:500] or "In aggiornamento.", "punti_chiave": []},
             "reggina": {"titolo": "Pianeta Reggina", "articolo": fonti_reggina[:500] or "In aggiornamento.", "indiscrezioni": []}
+        },
+        "sport_principali": {
+            "basket_serie_a": {"articolo": fonti_basket[:450] or "In aggiornamento.", "punti": []},
+            "eurolega": {"articolo": fonti_basket[:450] or "In aggiornamento.", "punti": []},
+            "tennis": {"articolo": fonti_tennis[:450] or "In aggiornamento.", "punti": []},
+            "ciclismo": {"articolo": fonti_ciclismo[:450] or "In aggiornamento.", "punti": []},
+            "formula_1": {"articolo": fonti_motori[:450] or "In aggiornamento.", "punti": []},
+            "motogp": {"articolo": fonti_motori[:450] or "In aggiornamento.", "punti": []}
         }
     }
 
@@ -194,6 +257,18 @@ FONTI SERIE C:
 
 FONTI REGGINA:
 {fonti_reggina}
+
+FONTI BASKET (SERIE A E EUROLEGA):
+{fonti_basket}
+
+FONTI TENNIS:
+{fonti_tennis}
+
+FONTI CICLISMO:
+{fonti_ciclismo}
+
+FONTI MOTORI (FORMULA 1 E MOTOGP):
+{fonti_motori}
 
 Restituisci esattamente questo schema JSON:
 {{
@@ -232,6 +307,32 @@ Restituisci esattamente questo schema JSON:
       "articolo": "Ultime partite, classifica, prossimo avversario, probabili formazioni e notizie societarie/mercato sulla Reggina (150-200 parole)",
       "indiscrezioni": ["Dal Sant'Agata 1", "Prossima sfida 2", "Classifica/Mercato 3"]
     }}
+  }},
+  "sport_principali": {{
+    "basket_serie_a": {{
+      "articolo": "LBA Serie A basket: ultimi risultati, classifica, prossime partite, quintetti/indiscrezioni (120-160 parole)",
+      "punti": ["Risultato/Classifica", "Prossimo match", "Indiscrezione"]
+    }},
+    "eurolega": {{
+      "articolo": "Eurolega basket: ultimi risultati, classifica, prossime sfide e indiscrezioni (120-160 parole)",
+      "punti": ["Risultato/Classifica", "Prossima sfida", "Indiscrezione"]
+    }},
+    "tennis": {{
+      "articolo": "Tennis ATP/WTA/italiani: risultati recenti, ranking/classifiche, prossimi tornei e indiscrezioni (130-170 parole)",
+      "punti": ["Risultato/Ranking", "Prossimo torneo", "Azzurri in campo"]
+    }},
+    "ciclismo": {{
+      "articolo": "Ciclismo: ultime corse/tappe, classifiche, prossimi appuntamenti e indiscrezioni squadre (120-160 parole)",
+      "punti": ["Ultima corsa", "Classifica", "Prossimo impegno"]
+    }},
+    "formula_1": {{
+      "articolo": "Formula 1: analisi ultima gara, classifica piloti/costruttori, prossimo GP e indiscrezioni dai box (120-160 parole)",
+      "punti": ["Ultima gara", "Mondiale", "Dal paddock F1"]
+    }},
+    "motogp": {{
+      "articolo": "MotoGP: risultati ultima gara, classifica mondiale, prossimo GP, line-up/piloti e indiscrezioni dai box (120-160 parole)",
+      "punti": ["Ultima gara", "Mondiale", "Dal paddock MotoGP"]
+    }}
   }}
 }}
 """
@@ -262,15 +363,21 @@ def main():
     fonti_serie_b = cerca_notizie_tavily("Serie B risultati classifica prossime partite probabili formazioni oggi", 5)
     fonti_serie_c = cerca_notizie_tavily("Serie C girone A B C risultati classifica prossime partite oggi", 5)
     fonti_reggina = cerca_notizie_tavily("Reggina calcio ultime notizie risultati classifica prossima partita oggi", 5)
+    fonti_basket = cerca_notizie_tavily("basket Serie A LBA Eurolega risultati classifica prossime partite oggi", 5)
+    fonti_tennis = cerca_notizie_tavily("tennis ATP WTA Sinner italiani risultati classifica tornei oggi", 5)
+    fonti_ciclismo = cerca_notizie_tavily("ciclismo risultati classifica prossime gare squadre oggi", 4)
+    fonti_motori = cerca_notizie_tavily("Formula 1 MotoGP risultati classifica prossimo gran premio box oggi", 5)
 
     serie_a_dati = estrai_dati_competizione("SA")
     champions_dati = estrai_dati_competizione("CL")
     europa_dati = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
     conference_dati = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
+    f1_dati = get_f1_dati()
 
     ai_contenuti = genera_articoli_ai(
         fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea,
-        fonti_serie_b, fonti_serie_c, fonti_reggina
+        fonti_serie_b, fonti_serie_c, fonti_reggina,
+        fonti_basket, fonti_tennis, fonti_ciclismo, fonti_motori
     )
     intrattenimento = get_tmdb_intrattenimento()
     meteo = get_meteo()
@@ -285,15 +392,16 @@ def main():
             "europa_league": europa_dati,
             "conference_league": conference_dati
         },
+        "f1": f1_dati,
         "intrattenimento": intrattenimento
     }
 
     os.makedirs("docs", exist_ok=True)
     with open("docs/dati_giornale.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print("Giornale aggiornato con Serie B, Serie C e Reggina!")
+    print("Giornale aggiornato con Basket, Tennis, Ciclismo, F1 e MotoGP!")
 
 
 if __name__ == "__main__":
     main()
-            
+    
