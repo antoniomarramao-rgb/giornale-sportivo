@@ -294,7 +294,7 @@
         <h2 class="headline">${titoloH2}</h2>
         <p style="font-size:1.1rem; line-height:1.6;">${b.articolo || "In aggiornamento."}</p>
         <div class="box-spalla">
-          <h3>Risultati, Classifiche & Indiscrezioni</h3>
+          <h3>Risultati, Classifiche, Prossime Gare & Indiscrezioni</h3>
           <ul>${(b.punti || []).map(p => `<li>${p}</li>`).join("")}</ul>
         </div>`;
     }
@@ -324,6 +324,19 @@
           <h3>Indiscrezioni dai Box</h3>
           <ul>${(b.punti || []).map(p => `<li>${p}</li>`).join("")}</ul>
         </div>`;
+    }
+
+    function renderGuidaTv(guida) {
+      const g = guida || {};
+      const rows = (g.eventi || []).map(ev =>
+        `<tr><td><strong>${ev.ora || "-"}</strong></td><td>${ev.evento || ""}</td><td><span class="badge-voto">${ev.canale || "TV/Streaming"}</span></td></tr>`
+      ).join("");
+
+      return `
+        <div class="page-header"><span>Pagine 38 - 39</span><span>Guida TV Sportiva</span></div>
+        <h2 class="headline">Eventi Sportivi di Oggi in TV e Streaming</h2>
+        <p style="font-size:1.05rem; line-height:1.6;">${g.sintesi || ""}</p>
+        ${rows ? `<table class="sport-table" style="margin-top:16px;"><thead><tr><th>Ora</th><th>Evento / Partita</th><th>Canale / Piattaforma</th></tr></thead><tbody>${rows}</tbody></table>` : "<p>Dettaglio palinsesto in aggiornamento nella prossima edizione.</p>"}`;
     }
 
     async function caricaCalcioLive() {
@@ -376,6 +389,49 @@
       target.innerHTML = html || "<p>Nessuna partita rilevata in questo momento nei principali campionati.</p>";
     }
 
+    async function caricaAltriSportLive() {
+      const target = document.getElementById("altri-sport-live-box");
+      if (!target) return;
+      target.innerHTML = "<p>Controllo gare e incontri live (escluso calcio)...</p>";
+
+      const feed = [
+        { url: "[https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard](https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard)", nome: "Basket NBA" },
+        { url: "[https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard](https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard)", nome: "Hockey NHL" },
+        { url: "[https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard](https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard)", nome: "Tennis ATP" },
+        { url: "[https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard](https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard)", nome: "Tennis WTA" }
+      ];
+
+      let html = "";
+      for (const f of feed) {
+        try {
+          const r = await fetch(f.url);
+          const data = await r.json();
+          const events = (data.events || []).slice(0, 8);
+          if (events.length > 0) {
+            html += `<div class="media-card" style="margin-bottom:14px;"><h3>${f.nome}</h3>`;
+            for (const ev of events) {
+              const comp = ev.competitions?.[0];
+              const c1 = comp?.competitors?.[0];
+              const c2 = comp?.competitors?.[1];
+              const state = ev.status?.type?.state;
+              const detail = ev.status?.type?.shortDetail || "";
+              const badge = state === "in" ? `<span class="badge-live">LIVE ${detail}</span>` : `<small>${detail}</small>`;
+              const n1 = c1?.team?.shortDisplayName || c1?.athlete?.displayName || "Sfida";
+              const n2 = c2?.team?.shortDisplayName || c2?.athlete?.displayName || "";
+              html += `
+                <div class="match-row">
+                  <span><strong>${n1}</strong>${n2 ? ` vs <strong>${n2}</strong>` : ""}</span>
+                  <span><strong>${c1?.score ?? ""}</strong>${c2?.score !== undefined ? ` - <strong>${c2.score}</strong>` : ""} ${badge}</span>
+                </div>`;
+            }
+            html += `</div>`;
+          }
+        } catch (e) {}
+      }
+
+      target.innerHTML = html || "<p>Nessun evento live rilevato al momento per gli altri sport.</p>";
+    }
+
     function apriPagina(id) {
       renderMenu(id);
       const box = document.getElementById("contenuto-pagina");
@@ -383,6 +439,7 @@
 
       const { ai, intrattenimento, meteo, calcio, f1 } = datiGiornale;
       const sp = ai?.sport_principali || {};
+      const alt = ai?.altri_sport || {};
 
       if (id === "p1") {
         box.innerHTML = `
@@ -470,6 +527,25 @@
         box.innerHTML = renderFormula1(f1, sp.formula_1);
       } else if (id === "p26_27") {
         box.innerHTML = renderSportArticolo("Pagine 26 - 27", "MotoGP", "MotoGP: Gare, Classifiche, Piloti & Box", sp.motogp);
+      } else if (id === "p28_29") {
+        box.innerHTML = renderSportArticolo("Pagine 28 - 29", "Sci Alpino", "Sci Alpino: Gare, Classifiche & Prossime Discese", alt.sci_alpino);
+      } else if (id === "p30_31") {
+        box.innerHTML = renderSportArticolo("Pagine 30 - 31", "Biathlon", "Biathlon: Gare, Classifiche & Prossime Prove", alt.biathlon);
+      } else if (id === "p32_33") {
+        box.innerHTML = renderSportArticolo("Pagine 32 - 33", "Nuoto", "Nuoto: Gare, Classifiche & Prossimi Appuntamenti", alt.nuoto);
+      } else if (id === "p34_35") {
+        box.innerHTML = renderSportArticolo("Pagine 34 - 35", "Atletica Leggera", "Atletica Leggera: Gare, Classifiche & Prossimi Meeting", alt.atletica);
+      } else if (id === "p36_37") {
+        box.innerHTML = `
+          <div class="page-header"><span>Pagine 36 - 37</span><span>Altri Sport Live (Escluso Calcio)</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2 style="margin:0;">Cronaca & Risultati Live Altri Sport</h2>
+            <button class="btn-refresh" onclick="caricaAltriSportLive()">Aggiorna ora</button>
+          </div>
+          <div id="altri-sport-live-box"></div>`;
+        caricaAltriSportLive();
+      } else if (id === "p38_39") {
+        box.innerHTML = renderGuidaTv(ai?.guida_tv);
       } else if (id === "p40") {
         box.innerHTML = `<div class="page-header"><span>Pagina 40</span><span>Serie TV & Gradimento</span></div>` + renderMediaCards(intrattenimento.serie_tv);
       } else if (id === "p41") {
@@ -477,17 +553,21 @@
       } else if (id === "p42") {
         box.innerHTML = `<div class="page-header"><span>Pagina 42</span><span>Al Cinema</span></div>` + renderMediaCards(intrattenimento.film_cinema);
       } else if (id === "p43") {
+        const alm = ai?.almanacco || {};
         box.innerHTML = `
-          <div class="page-header"><span>Pagina 43</span><span>Almanacco & Meteo</span></div>
-          <h2>Previsioni Meteo di Oggi</h2>
-          <p>Temperatura Minima: <strong>${meteo.min}°C</strong> | Massima: <strong>${meteo.max}°C</strong> | Probabilità Pioggia: <strong>${meteo.pioggia}%</strong></p>
-          <p><em>Sezione Oroscopo e Santo del giorno pronta per il prossimo modulo Python.</em></p>`;
-      } else {
-        const info = INDICE_PAGINE.find(x => x.id === id);
-        box.innerHTML = `
-          <div class="page-header"><span>${info.label}</span><span>Modulo Dati Sportivi</span></div>
-          <h2>${info.label}</h2>
-          <p>Questa sezione è già impaginata nell'indice e verrà popolata nel prossimo blocco.</p>`;
+          <div class="page-header"><span>Pagina 43</span><span>Oroscopo, Meteo & Santo del Giorno</span></div>
+          <div class="media-card" style="margin-bottom:16px;">
+            <h3>Santo del Giorno</h3>
+            <p style="font-size:1.15rem; margin:0;"><strong>${alm.santo_del_giorno || "In aggiornamento"}</strong></p>
+          </div>
+          <div class="media-card" style="margin-bottom:16px;">
+            <h3>Meteo di Oggi</h3>
+            <p style="margin:0;">Temperatura Minima: <strong>${meteo.min}°C</strong> | Massima: <strong>${meteo.max}°C</strong> | Probabilità Pioggia: <strong>${meteo.pioggia}%</strong></p>
+          </div>
+          <div class="box-spalla">
+            <h3>Oroscopo del Giorno</h3>
+            <p style="line-height:1.6; margin:0;">${alm.oroscopo || "In aggiornamento."}</p>
+          </div>`;
       }
     }
 
