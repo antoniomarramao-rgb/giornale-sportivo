@@ -102,8 +102,14 @@
       gap: 24px;
       margin-top: 16px;
     }
-    @media (max-width: 700px) {
-      .columns { grid-template-columns: 1fr; }
+    .tables-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+    @media (max-width: 750px) {
+      .columns, .tables-grid { grid-template-columns: 1fr; }
     }
     .box-spalla {
       background: #f3ece2;
@@ -129,6 +135,30 @@
       font-family: sans-serif;
       font-size: 0.8rem;
       font-weight: bold;
+    }
+    table.sport-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+    table.sport-table th, table.sport-table td {
+      border: 1px solid var(--bordo);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    table.sport-table th {
+      background: #1a1a1a;
+      color: #fff;
+    }
+    .match-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--bordo);
+      padding: 6px 0;
+      font-family: sans-serif;
+      font-size: 0.9rem;
     }
   </style>
 </head>
@@ -197,30 +227,80 @@
       `).join("") + `</div>`;
     }
 
+    function renderSezioneCoppaCampionato(titoloPag, etichetta, datiComp, testoAi) {
+      const ultimi = ((datiComp && datiComp.ultimi_risultati) || []).map(m =>
+        `<div class="match-row"><span><strong>${m.casa}</strong> - <strong>${m.ospite}</strong></span><span><strong>${m.gol_casa ?? '-'} : ${m.gol_ospite ?? '-'}</strong> <small>(${m.data})</small></span></div>`
+      ).join("") || "<p><small>Risultati API non disponibili per questa competizione: vedi sintesi sopra.</small></p>";
+
+      const prossime = ((datiComp && datiComp.prossime_partite) || []).map(m =>
+        `<div class="match-row"><span><strong>${m.casa}</strong> - <strong>${m.ospite}</strong></span><span><small>${m.data}</small></span></div>`
+      ).join("") || "<p><small>Prossime gare non disponibili via API: vedi sintesi sopra.</small></p>";
+
+      const classificaRows = ((datiComp && datiComp.classifica) || []).map(r =>
+        `<tr><td>${r.pos}</td><td><strong>${r.squadra}</strong></td><td>${r.pg}</td><td>${r.v}</td><td>${r.p}</td><td>${r.s}</td><td><strong>${r.pt}</strong></td></tr>`
+      ).join("");
+
+      const classificaHtml = classificaRows ? `
+        <div style="margin-top:20px;">
+          <h3>Classifica</h3>
+          <table class="sport-table">
+            <thead><tr><th>#</th><th>Squadra</th><th>G</th><th>V</th><th>P</th><th>S</th><th>Pt</th></tr></thead>
+            <tbody>${classificaRows}</tbody>
+          </table>
+        </div>` : "";
+
+      return `
+        <div class="page-header"><span>${titoloPag}</span><span>${etichetta}</span></div>
+        <div class="box-spalla" style="margin-bottom:18px;">
+          <h3>Probabili Formazioni, Indiscrezioni & Sorteggi</h3>
+          <p style="line-height:1.55; margin:0;">${testoAi || "Analisi in aggiornamento nella prossima edizione."}</p>
+        </div>
+        <div class="tables-grid">
+          <div class="media-card">
+            <h3>Ultimi Risultati</h3>
+            ${ultimi}
+          </div>
+          <div class="media-card">
+            <h3>Prossime Partite</h3>
+            ${prossime}
+          </div>
+        </div>
+        ${classificaHtml}
+      `;
+    }
+
     function apriPagina(id) {
       renderMenu(id);
       const box = document.getElementById("contenuto-pagina");
       if (!datiGiornale) return;
 
-      const { ai, intrattenimento, meteo } = datiGiornale;
+      const { ai, intrattenimento, meteo, calcio } = datiGiornale;
 
       if (id === "p1") {
         box.innerHTML = `
           <div class="page-header"><span>Pagina 1</span><span>Primo Piano</span></div>
-          <div class="kicker">${ai.prima_pagina.occhiello}</div>
-          <h2 class="headline">${ai.prima_pagina.titolo_principale}</h2>
+          <div class="kicker">${ai.prima_pagina.occhiello || ""}</div>
+          <h2 class="headline">${ai.prima_pagina.titolo_principale || ""}</h2>
           <div class="columns">
-            <div><p style="font-size:1.1rem; line-height:1.6;">${ai.prima_pagina.editoriale}</p></div>
+            <div><p style="font-size:1.1rem; line-height:1.6;">${ai.prima_pagina.editoriale || ""}</p></div>
             <aside class="box-spalla">
               <h3>In Breve</h3>
               <ul>${(ai.prima_pagina.spalla || []).map(s => `<li>${s}</li>`).join("")}</ul>
             </aside>
           </div>`;
+      } else if (id === "p2_3") {
+        box.innerHTML = renderSezioneCoppaCampionato("Pagine 2 - 3", "Serie A", calcio?.serie_a, ai?.coppe_e_formazioni?.serie_a_approfondimento);
+      } else if (id === "p4_5") {
+        box.innerHTML = renderSezioneCoppaCampionato("Pagine 4 - 5", "Champions League", calcio?.champions, ai?.coppe_e_formazioni?.champions_approfondimento);
+      } else if (id === "p6_7") {
+        box.innerHTML = renderSezioneCoppaCampionato("Pagine 6 - 7", "Europa League", calcio?.europa_league, ai?.coppe_e_formazioni?.europa_league_approfondimento);
+      } else if (id === "p8_9") {
+        box.innerHTML = renderSezioneCoppaCampionato("Pagine 8 - 9", "Conference League", calcio?.conference_league, ai?.coppe_e_formazioni?.conference_league_approfondimento);
       } else if (id === "p10_11") {
         box.innerHTML = `
           <div class="page-header"><span>Pagine 10 - 11</span><span>Pianeta Juventus</span></div>
-          <h2 class="headline">${ai.juventus.titolo}</h2>
-          <p style="font-size:1.1rem; line-height:1.6;">${ai.juventus.articolo}</p>
+          <h2 class="headline">${ai.juventus.titolo || ""}</h2>
+          <p style="font-size:1.1rem; line-height:1.6;">${ai.juventus.articolo || ""}</p>
           <div class="box-spalla">
             <h3>Dal Campo & Mercato</h3>
             <ul>${(ai.juventus.indiscrezioni || []).map(i => `<li>${i}</li>`).join("")}</ul>
@@ -228,8 +308,8 @@
       } else if (id === "p12_13") {
         box.innerHTML = `
           <div class="page-header"><span>Pagine 12 - 13</span><span>Nazionale Italiana</span></div>
-          <h2 class="headline">${ai.nazionale.titolo}</h2>
-          <p style="font-size:1.1rem; line-height:1.6;">${ai.nazionale.articolo}</p>`;
+          <h2 class="headline">${ai.nazionale.titolo || ""}</h2>
+          <p style="font-size:1.1rem; line-height:1.6;">${ai.nazionale.articolo || ""}</p>`;
       } else if (id === "p40") {
         box.innerHTML = `<div class="page-header"><span>Pagina 40</span><span>Serie TV & Gradimento</span></div>` + renderMediaCards(intrattenimento.serie_tv);
       } else if (id === "p41") {
