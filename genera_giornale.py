@@ -322,7 +322,7 @@ def genera_contenuti_ai(
             "nuoto": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []},
             "atletica": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []}
         },
-        "guida_tv": {"sintesi": "Palinsesto sportivo del giorno.", "eventi": []},
+        "guida_tv": {"sintesi": f"Palinsesto sportivo del {data_oggi_it}", "eventi": []},
         "almanacco": {"santo_del_giorno": "In aggiornamento", "oroscopo": "In aggiornamento."}
     }
 
@@ -335,6 +335,7 @@ Usa SOLO informazioni coerenti con la data odierna ({data_oggi_it}) e con le fon
 Restituisci ESCLUSIVAMENTE un oggetto JSON valido (niente markdown ```json, niente testo extra fuori dal JSON).
 Tutte le date nei campi "data" devono essere in formato italiano gg/mm/aaaa (o gg/mm/aaaa HH:MM).
 Per le pagine di dati sportivi (Serie B, Serie C sui 3 gironi, Reggina, Basket, Eurolega, Tennis, Ciclismo, MotoGP, Sci Alpino, Biathlon, Nuoto, Atletica, Europa League, Conference League) NON scrivere articoli narrativi lunghi: inserisci solo dati sintetici e ordinati di ultimi risultati, prossime partite/gare e classifiche.
+Per "guida_tv", restituisci una lista ordinata di eventi con "ora", "sport", "evento" e "canale" per una tabella pulita.
 
 FONTI SPORT OGGI:
 {fonti_sport}
@@ -518,4 +519,137 @@ Schema JSON richiesto:
       "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
     }}
   }},
-  "guida
+  "guida_tv": {{
+    "sintesi": "Palinsesto sportivo di oggi {data_oggi_it}",
+    "eventi": [
+      {{"ora": "HH:MM", "sport": "Disciplina", "evento": "Titolo evento o partita", "canale": "Canale o Piattaforma"}}
+    ]
+  }},
+  "almanacco": {{
+    "santo_del_giorno": "Santo del giorno del {data_oggi_it}",
+    "oroscopo": "Oroscopo del giorno per i 12 segni"
+  }}
+}}
+"""
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt
+        )
+        parsed = estrai_json_sicuro(response.text)
+        if isinstance(parsed, dict) and "prima_pagina" in parsed:
+            for key_coppa in ["europa_league", "conference_league"]:
+                c_obj = (parsed.get("coppe_dati") or {}).get(key_coppa) or {}
+                for r in c_obj.get("ultimi_risultati") or []:
+                    r["data"] = formatta_data_it(r.get("data"))
+                for p in c_obj.get("prossime_partite") or []:
+                    p["data"] = formatta_data_it(p.get("data"))
+
+            ds = parsed.get("dati_sport") or {}
+            for k_calcio in ["serie_b", "reggina"]:
+                obj = ds.get(k_calcio) or {}
+                for r in obj.get("ultimi_risultati") or []:
+                    r["data"] = formatta_data_it(r.get("data"))
+                for p in obj.get("prossime_partite") or []:
+                    p["data"] = formatta_data_it(p.get("data"))
+
+            sc_obj = ds.get("serie_c") or {}
+            for g in ["girone_a", "girone_b", "girone_c"]:
+                g_obj = sc_obj.get(g) or {}
+                for r in g_obj.get("ultimi_risultati") or []:
+                    r["data"] = formatta_data_it(r.get("data"))
+                for p in g_obj.get("prossime_partite") or []:
+                    p["data"] = formatta_data_it(p.get("data"))
+
+            for k_sport in ["basket_serie_a", "eurolega", "tennis", "ciclismo", "motogp", "sci_alpino", "biathlon", "nuoto", "atletica"]:
+                s_obj = ds.get(k_sport) or {}
+                for r in s_obj.get("ultimi_risultati") or []:
+                    r["data"] = formatta_data_it(r.get("data"))
+                for p in s_obj.get("prossime_gare") or []:
+                    p["data"] = formatta_data_it(p.get("data"))
+
+            gtv = parsed.get("guida_tv") or {}
+            gtv["sintesi"] = pulisci_testo_grezzo(gtv.get("sintesi", ""))
+            eventi_puliti = []
+            for ev in (gtv.get("eventi") or []):
+                if isinstance(ev, dict):
+                    eventi_puliti.append({
+                        "ora": pulisci_testo_grezzo(ev.get("ora", "-")),
+                        "sport": pulisci_testo_grezzo(ev.get("sport", "Sport")),
+                        "evento": pulisci_testo_grezzo(ev.get("evento", "")),
+                        "canale": pulisci_testo_grezzo(ev.get("canale", "TV / Streaming"))
+                    })
+            gtv["eventi"] = eventi_puliti
+            parsed["guida_tv"] = gtv
+
+            return parsed
+    except Exception as e:
+        print("Errore Gemini:", e)
+    return fallback
+
+
+def main():
+    adesso = datetime.datetime.now()
+    oggi_aggiornamento = adesso.strftime("%d/%m/%Y %H:%M")
+    data_oggi_it = adesso.strftime("%d/%m/%Y")
+
+    fonti_sport = cerca_notizie_tavily(f"notizie sport oggi {data_oggi_it} calcio tennis motori", 5)
+    fonti_juve = cerca_notizie_tavily(f"Juventus notizie oggi {data_oggi_it} squadra campo mercato", 5)
+    fonti_nazionale = cerca_notizie_tavily(f"Nazionale italiana calcio oggi {data_oggi_it} convocati partite", 4)
+    fonti_coppe = cerca_notizie_tavily(
+        f"Europa League Conference League risultati classifica partite oggi {data_oggi_it}",
+        5
+    )
+    fonti_serie_b = cerca_notizie_tavily(f"Serie B risultati classifica prossime partite oggi {data_oggi_it}", 4)
+    fonti_serie_c = cerca_notizie_tavily(
+        f"Serie C girone A B C risultati classifica prossime partite oggi {data_oggi_it}",
+        5
+    )
+    fonti_reggina = cerca_notizie_tavily(f"Reggina risultati classifica prossima partita oggi {data_oggi_it}", 4)
+    fonti_basket_lba = cerca_notizie_tavily(f"basket Serie A LBA risultati classifica prossime gare oggi {data_oggi_it}", 4)
+    fonti_eurolega = cerca_notizie_tavily(f"Eurolega basket risultati classifica prossime partite oggi {data_oggi_it}", 4)
+    fonti_tennis = cerca_notizie_tavily(f"tennis ATP WTA risultati classifica tornei oggi {data_oggi_it}", 4)
+    fonti_ciclismo = cerca_notizie_tavily(f"ciclismo risultati classifica prossime gare oggi {data_oggi_it}", 4)
+    fonti_motogp = cerca_notizie_tavily(f"MotoGP risultati classifica prossima gara oggi {data_oggi_it}", 4)
+    fonti_sci = cerca_notizie_tavily(f"sci alpino Coppa del Mondo risultati classifica prossime gare oggi {data_oggi_it}", 4)
+    fonti_biathlon = cerca_notizie_tavily(f"biathlon Coppa del Mondo risultati classifica prossime gare oggi {data_oggi_it}", 4)
+    fonti_nuoto = cerca_notizie_tavily(f"nuoto risultati classifiche prossime gare oggi {data_oggi_it}", 4)
+    fonti_atletica = cerca_notizie_tavily(f"atletica leggera risultati classifiche prossime gare oggi {data_oggi_it}", 4)
+    fonti_guida_tv = cerca_notizie_tavily(f"diretta tv sport oggi {data_oggi_it} calcio basket tennis motori sci", 4)
+    fonti_almanacco = cerca_notizie_tavily(f"santo del giorno oroscopo oggi {data_oggi_it}", 4)
+
+    serie_a_dati = estrai_dati_competizione("SA", includi_marcatori=True)
+    champions_dati = estrai_dati_competizione("CL", includi_marcatori=False)
+    f1_dati = get_f1_dati()
+
+    ai_contenuti = genera_contenuti_ai(
+        data_oggi_it,
+        fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe,
+        fonti_serie_b, fonti_serie_c, fonti_reggina,
+        fonti_basket_lba, fonti_eurolega, fonti_tennis, fonti_ciclismo, fonti_motogp,
+        fonti_sci, fonti_biathlon, fonti_nuoto, fonti_atletica,
+        fonti_guida_tv, fonti_almanacco
+    )
+    intrattenimento = get_tmdb_intrattenimento()
+    meteo = get_meteo()
+
+    output = {
+        "aggiornamento": oggi_aggiornamento,
+        "meteo": meteo,
+        "ai": ai_contenuti,
+        "calcio": {
+            "serie_a": serie_a_dati,
+            "champions": champions_dati
+        },
+        "f1": f1_dati,
+        "intrattenimento": intrattenimento
+    }
+
+    os.makedirs("docs", exist_ok=True)
+    with open("docs/dati_giornale.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print("Giornale aggiornato con tutte le revisioni richieste!")
+
+
+if __name__ == "__main__":
+    main()
