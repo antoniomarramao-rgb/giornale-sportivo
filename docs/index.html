@@ -287,6 +287,45 @@
       `;
     }
 
+    function renderSportArticolo(titoloPag, etichetta, titoloH2, blocco) {
+      const b = blocco || {};
+      return `
+        <div class="page-header"><span>${titoloPag}</span><span>${etichetta}</span></div>
+        <h2 class="headline">${titoloH2}</h2>
+        <p style="font-size:1.1rem; line-height:1.6;">${b.articolo || "In aggiornamento."}</p>
+        <div class="box-spalla">
+          <h3>Risultati, Classifiche & Indiscrezioni</h3>
+          <ul>${(b.punti || []).map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>`;
+    }
+
+    function renderFormula1(f1Dati, bloccoAi) {
+      const b = bloccoAi || {};
+      const ultima = f1Dati?.ultima_gara
+        ? `<p><strong>Ultima gara:</strong> ${f1Dati.ultima_gara.nome} (${f1Dati.ultima_gara.data})<br><strong>Podio:</strong> ${f1Dati.ultima_gara.podio}</p>`
+        : "<p>Ultima gara in aggiornamento.</p>";
+      const prossima = f1Dati?.prossima_gara
+        ? `<p><strong>Prossimo GP:</strong> ${f1Dati.prossima_gara.nome} — ${f1Dati.prossima_gara.circuito} (${f1Dati.prossima_gara.data})</p>`
+        : "<p>Prossimo GP in aggiornamento.</p>";
+      const rows = (f1Dati?.classifica_piloti || []).map(p =>
+        `<tr><td>${p.pos}</td><td><strong>${p.pilota}</strong></td><td>${p.team}</td><td><strong>${p.pt}</strong></td></tr>`
+      ).join("");
+
+      return `
+        <div class="page-header"><span>Pagine 24 - 25</span><span>Formula 1</span></div>
+        <h2 class="headline">Mondiale Formula 1: Gare, Classifica & Box</h2>
+        <p style="font-size:1.08rem; line-height:1.6;">${b.articolo || "In aggiornamento."}</p>
+        <div class="tables-grid">
+          <div class="media-card"><h3>Ultima Gara</h3>${ultima}</div>
+          <div class="media-card"><h3>Prossima Gara</h3>${prossima}</div>
+        </div>
+        ${rows ? `<div style="margin-top:20px;"><h3>Classifica Piloti</h3><table class="sport-table"><thead><tr><th>#</th><th>Pilota</th><th>Scuderia</th><th>Pt</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
+        <div class="box-spalla" style="margin-top:18px;">
+          <h3>Indiscrezioni dai Box</h3>
+          <ul>${(b.punti || []).map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>`;
+    }
+
     async function caricaCalcioLive() {
       const target = document.getElementById("calcio-live-box");
       if (!target) return;
@@ -342,7 +381,8 @@
       const box = document.getElementById("contenuto-pagina");
       if (!datiGiornale) return;
 
-      const { ai, intrattenimento, meteo, calcio } = datiGiornale;
+      const { ai, intrattenimento, meteo, calcio, f1 } = datiGiornale;
+      const sp = ai?.sport_principali || {};
 
       if (id === "p1") {
         box.innerHTML = `
@@ -418,6 +458,18 @@
           </div>
           <div id="calcio-live-box"></div>`;
         caricaCalcioLive();
+      } else if (id === "p18") {
+        box.innerHTML = renderSportArticolo("Pagina 18", "Basket Serie A (LBA)", "Basket Serie A: Risultati, Classifica & Prossimo Turno", sp.basket_serie_a);
+      } else if (id === "p19") {
+        box.innerHTML = renderSportArticolo("Pagina 19", "Eurolega Basket", "Eurolega: Risultati, Classifica & Prossime Sfide", sp.eurolega);
+      } else if (id === "p20_21") {
+        box.innerHTML = renderSportArticolo("Pagine 20 - 21", "Tennis", "Tennis ATP, WTA & Azzurri: Risultati, Classifiche & Tornei", sp.tennis);
+      } else if (id === "p22_23") {
+        box.innerHTML = renderSportArticolo("Pagine 22 - 23", "Ciclismo", "Ciclismo: Gare, Classifiche & Prossimi Appuntamenti", sp.ciclismo);
+      } else if (id === "p24_25") {
+        box.innerHTML = renderFormula1(f1, sp.formula_1);
+      } else if (id === "p26_27") {
+        box.innerHTML = renderSportArticolo("Pagine 26 - 27", "MotoGP", "MotoGP: Gare, Classifiche, Piloti & Box", sp.motogp);
       } else if (id === "p40") {
         box.innerHTML = `<div class="page-header"><span>Pagina 40</span><span>Serie TV & Gradimento</span></div>` + renderMediaCards(intrattenimento.serie_tv);
       } else if (id === "p41") {
