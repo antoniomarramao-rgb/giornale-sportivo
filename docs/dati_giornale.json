@@ -1,98 +1,149 @@
 {
-  "aggiornamento": "07/12/2026 07:29",
+  "aggiornamento": "07/12/2026 08:05",
   "meteo": {
     "min": -5.8,
-    "max": 5.2,
+    "max": 5.5,
     "pioggia": 0
   },
   "ai": {
     "prima_pagina": {
-      "titolo_principale": "Edizione Sportiva del Giorno",
-      "occhiello": "Primo piano",
-      "editoriale": "- SPORT ITALIANO: STRAORDINARIO TRIS DI VITTORIE TRA F1, MOTOGP E TENNIS: Domenica 29 marzo è stata una giornata incredibile per lo sport italiano. Tre grandi vittorie in Formula 1, MotoGp e tennis. In mattinata, Andrea Kimi Antonelli ha vinto il Gran Premio di Suzuka, firmando il secondo successo consecutivo dopo quello di Shanghai due settimane prima. Il 19enne bolognese della Mercedes è il più giovane leader del Mondiale nella storia della F1. [...] In serata, l’Italia è arrivata davanti a tu",
+      "titolo_principale": "Edizione del 07/12/2026",
+      "occhiello": "Primo Piano Sportivo",
+      "editoriale": "Aggiornamento editoriale in corso per la giornata odierna.",
       "spalla": []
     },
     "juventus": {
       "titolo": "Pianeta Juventus",
-      "articolo": "- Probabile formazione Juventus | Sky Sport: Woltemade N.\n\n|  |\n\n| Riserve |\n| Pinsoglio, Neto, Rugani, Gatti, Douglas Luiz, Cambiaso, Kelly, Nico Gonzalez, Zhegrova, Ekhator |\n| In dubbio |\n| Ekhator |\n| Squalificati |\n| Kolo Muani |\n| Indisponibili |\n| Yildiz, Locatelli, Thuram, Grabara, Cabal |\n| Allenatore |\n| Luciano Spalletti | [...] La probabile formazione della squadra Juventus in vista della prossima giornata di campionato, aggiornata in tempo reale in base alle notizie in arrivo dai no",
-      "indiscrezioni": []
+      "articoli": [
+        {
+          "occhiello": "Cronaca & Campo",
+          "titolo": "Analisi e ultime novità in casa bianconera",
+          "paragrafi": [
+            "Aggiornamento in corso sulle ultime sfide, condizioni della rosa e preparazione."
+          ]
+        },
+        {
+          "occhiello": "Spogliatoio & Mercato",
+          "titolo": "Scelte tecniche e movimenti sul fronte societario",
+          "paragrafi": [
+            "Approfondimento sulle prossime mosse tecniche e di mercato."
+          ]
+        }
+      ],
+      "schede": []
     },
     "nazionale": {
       "titolo": "Nazionale Italiana",
-      "articolo": "- Calcio Nazionale Italiana: Ultime Notizie e Partite - OrizzonteMedia.it: > “Il ritorno di Roberto Mancini in panchina ha portato subito una ventata di novità: ben nove giocatori sono alla prima chiamata in azzurro.”\n\n### Cosa succede oggi con la Nazionale italiana di calcio?\n\nOggi, 18 settembre 2026, il fatto che muove la giornata è l’ufficialità della lista dei 34 convocati. Il nuovo corso di Mancini parte con nove volti nuovi e l’attenzione è già tutta sulla sfida contro il Belgio. [...] Al "
+      "articoli": [
+        {
+          "occhiello": "Azzurri",
+          "titolo": "Quadro tecnico e impegni della Nazionale",
+          "paragrafi": [
+            "Aggiornamento sulle ultime novità riguardanti gli Azzurri."
+          ]
+        },
+        {
+          "occhiello": "Rosa & Prospettive",
+          "titolo": "Convocazioni, stato di forma e prossimi appuntamenti",
+          "paragrafi": [
+            "Dettagli sulle scelte dello staff e sulle prossime sfide in programma."
+          ]
+        }
+      ]
     },
-    "coppe_e_formazioni": {
-      "serie_a_approfondimento": "- Sorteggi Europa League e Conference, le avversarie di Juve, Milan e Atalanta in diretta streaming | Sky Sport: EUROPA LEAGUE 2026/27: FORMAT - QUALIFICATE - FORMAZIONI TIPO\n\n## Europa League, le avversarie delle italiane\n\n In casa: Benfica, Ferencvaros, Sunderland, Ararat-Armenia\n In trasferta: Olympiacos, Salisburgo, Bournemouth, Levski Sofia\n\n In casa: Real Sociedad, Rennes, Omonia, N.E.C.\n In trasferta: Az Alkmaar, Ferencvaros, Celta, Hapoel",
-      "champions_approfondimento": "- Sorteggi Europa League e Conference, le avversarie di Juve, Milan e Atalanta in diretta streaming | Sky Sport: EUROPA LEAGUE 2026/27: FORMAT - QUALIFICATE - FORMAZIONI TIPO\n\n## Europa League, le avversarie delle italiane\n\n In casa: Benfica, Ferencvaros, Sunderland, Ararat-Armenia\n In trasferta: Olympiacos, Salisburgo, Bournemouth, Levski Sofia\n\n In casa: Real Sociedad, Rennes, Omonia, N.E.C.\n In trasferta: Az Alkmaar, Ferencvaros, Celta, Hapoel",
-      "europa_league_approfondimento": "- Sorteggi Europa League e Conference, le avversarie di Juve, Milan e Atalanta in diretta streaming | Sky Sport: EUROPA LEAGUE 2026/27: FORMAT - QUALIFICATE - FORMAZIONI TIPO\n\n## Europa League, le avversarie delle italiane\n\n In casa: Benfica, Ferencvaros, Sunderland, Ararat-Armenia\n In trasferta: Olympiacos, Salisburgo, Bournemouth, Levski Sofia\n\n In casa: Real Sociedad, Rennes, Omonia, N.E.C.\n In trasferta: Az Alkmaar, Ferencvaros, Celta, Hapoel",
-      "conference_league_approfondimento": "- Sorteggi Europa League e Conference, le avversarie di Juve, Milan e Atalanta in diretta streaming | Sky Sport: EUROPA LEAGUE 2026/27: FORMAT - QUALIFICATE - FORMAZIONI TIPO\n\n## Europa League, le avversarie delle italiane\n\n In casa: Benfica, Ferencvaros, Sunderland, Ararat-Armenia\n In trasferta: Olympiacos, Salisburgo, Bournemouth, Levski Sofia\n\n In casa: Real Sociedad, Rennes, Omonia, N.E.C.\n In trasferta: Az Alkmaar, Ferencvaros, Celta, Hapoel"
+    "coppe_dati": {
+      "europa_league": {
+        "ultimi_risultati": [],
+        "prossime_partite": [],
+        "classifica": []
+      },
+      "conference_league": {
+        "ultimi_risultati": [],
+        "prossime_partite": [],
+        "classifica": []
+      }
     },
-    "serie_minori_reggina": {
+    "dati_sport": {
       "serie_b": {
-        "articolo": "- Calendario serie B: news su risultati e partite di oggi: # Calendario Serie B\n\nQui trovi il calendario di Serie B aggiornato con prossime partite in programma e gli orari dei singoli match. Cliccando su ogni squadra potrai scoprire i risultati delle partite e non solo: scopri anche le probabili formazioni delle prossime partite. Segui su TuttoSport l’evoluzione della classifica di Serie B.\n- Probabili formazioni Serie B: orari e dove vedere le partite della 36esima giornata: vive le speranze d",
-        "punti_chiave": []
+        "ultimi_risultati": [],
+        "prossime_partite": [],
+        "classifica": []
       },
       "serie_c": {
-        "articolo": "- Serie C, i risultati delle partite di oggi: vincono Salernitana, Vicenza, Potenza e Novara | Gazzetta.it: ## GIRONE A\n\n—\n\nRisultati e marcatori:\n\n- Ospitaletto-Brescia 0-0\n- AlbinoLeffe-Virtus Verona 3-1 Potop (A) al 29’, Astrologo (A) al 34’ p.t.; Mandelli (A) al 26’, Munaretti (V) al 33’ s.t.\n- Alcione-Novara 0-1 Basso al 26’ s.t.\n- Vicenza-Renate 1-0 Cuomo al 10’ p.t.\n- Lecco-Pro Patria 1-0 Furrer al 13’ p.t.\n\n## girone b\n\n—\n\nRisultati e marcatori:\n\n- Livorno-Ravenna 1-1 Gentile (L) al 24’ ",
-        "punti_chiave": []
+        "girone_a": {
+          "ultimi_risultati": [],
+          "prossime_partite": [],
+          "classifica": []
+        },
+        "girone_b": {
+          "ultimi_risultati": [],
+          "prossime_partite": [],
+          "classifica": []
+        },
+        "girone_c": {
+          "ultimi_risultati": [],
+          "prossime_partite": [],
+          "classifica": []
+        }
       },
       "reggina": {
-        "titolo": "Pianeta Reggina",
-        "articolo": "- Reggina: Ultime Notizie di Oggi e Live, Calendario e Interviste: L'allenatore della Reggina racconta un episodio avvenuto quando giocava già per il Piacenza. Nella mansarda di casa successe che...\n\n## Ultime Partite\n\nSerie B, la Reggina fa la voce grossa: vittoria e aggancio al Genoa\n\nSerie B\n\n### Serie B, la Reggina fa la voce grossa: vittoria e aggancio al Genoa\n\nLa squadra di Filippo Inzaghi vince lo scontro d'alta classifica con il Grifone di Blessin: Aramu pareggia il gol di Canotto, poi ",
-        "indiscrezioni": []
-      }
-    },
-    "sport_principali": {
+        "ultimi_risultati": [],
+        "prossime_partite": [],
+        "classifica": []
+      },
       "basket_serie_a": {
-        "articolo": "- LBA 8ª giornata | Risultati, classifica e prossimo turno - Sportando: ## Risultati\n\nUNA Hotels Reggio Emilia – Openjobmetis Varese 84-99  \nBC Roma – Tezenis Verona 88-89  \nNutribullet Treviso Basket – Longobardi Scafati Basket 91-81  \nNapoli Basketball – Pallacanestro Trieste 90-89  \nAcqua S.Bernardo Cantù – Bertram Derthona Tortona 92-106 (OT)  \nUmana Reyer Venezia – Maxima Roma 88-81  \nAPU Old Wild West Udine – Armani Olimpia Milano 70-83  \nD",
-        "punti": []
+        "ultimi_risultati": [],
+        "prossime_gare": [],
+        "classifica": []
       },
       "eurolega": {
-        "articolo": "- LBA 8ª giornata | Risultati, classifica e prossimo turno - Sportando: ## Risultati\n\nUNA Hotels Reggio Emilia – Openjobmetis Varese 84-99  \nBC Roma – Tezenis Verona 88-89  \nNutribullet Treviso Basket – Longobardi Scafati Basket 91-81  \nNapoli Basketball – Pallacanestro Trieste 90-89  \nAcqua S.Bernardo Cantù – Bertram Derthona Tortona 92-106 (OT)  \nUmana Reyer Venezia – Maxima Roma 88-81  \nAPU Old Wild West Udine – Armani Olimpia Milano 70-83  \nD",
-        "punti": []
+        "ultimi_risultati": [],
+        "prossime_gare": [],
+        "classifica": []
       },
       "tennis": {
-        "articolo": "- Classifica ATP oggi: Sinner resta numero 1, Bellucci risale: Gli altri italiani in classifica  \n23\\. Luciano Darderi – 2.160 punti  \n26\\. Lorenzo Musetti – 1.870 punti  \n36\\. Matteo Arnaldi – 1.386 punti  \n43\\. Matteo Berrettini – 1.173 punti  \n68\\. Mattia Bellucci – 812 punti  \n89\\. Lorenzo Sonego – 658 punti [...] ## La nuova classifica Atp oggi, lunedì 19 ottobre\n\n1\\. Jannik Sinner – 10.950 punti  \n2\\. Alexander Zverev – 10.070 punti  \n3\\. C",
-        "punti": []
+        "ultimi_risultati": [],
+        "prossime_gare": [],
+        "classifica": []
       },
       "ciclismo": {
-        "articolo": "- Ciclismo Esordienti - Classifica, Risultati e Prossime Gare Categoria Esordienti: ---  ---  ---  | |  |  | 2023-09-24 - EMILIA ROMAGNA  - MANZOLINO (MO)  51 CIRCUITO DI MANZOLINO GARA UNICA di Km. 33,500 alla media di 37,303 Km/h | | Matteo Casadio  (Pedale Azzurro Rinascita) conquista la vittoria fra i primo anno a Manzolino |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  ---  ---  ---  ---  ---  ---  ---  ---  ---  ---",
-        "punti": []
-      },
-      "formula_1": {
-        "articolo": "- MotoGP 2024 | F1 GP Messico 2024, le pagelle di Mexico City: Formula 1\n\n News\n Gran Premi\n Team\n Piloti\n Calendario\n Classifica\n\nMotoGP 2024\n\n# F1 GP Messico 2024, le pagelle di Mexico City\n\nAvatar di Simone ValtieriSimone Valtieri,\n\n1 anno fa - Le pagelle di MotorBox dopo il GP del Messico 2024 all'Hermanos Rodriguez\n\n 25/10/24 - Formula 1, GP Messico 2024: orari, meteo e segreti del circuito\n\nLe pagelle di MotorBox dopo il GP del Messico 2024",
-        "punti": []
+        "ultimi_risultati": [],
+        "prossime_gare": [],
+        "classifica": []
       },
       "motogp": {
-        "articolo": "- MotoGP 2024 | F1 GP Messico 2024, le pagelle di Mexico City: Formula 1\n\n News\n Gran Premi\n Team\n Piloti\n Calendario\n Classifica\n\nMotoGP 2024\n\n# F1 GP Messico 2024, le pagelle di Mexico City\n\nAvatar di Simone ValtieriSimone Valtieri,\n\n1 anno fa - Le pagelle di MotorBox dopo il GP del Messico 2024 all'Hermanos Rodriguez\n\n 25/10/24 - Formula 1, GP Messico 2024: orari, meteo e segreti del circuito\n\nLe pagelle di MotorBox dopo il GP del Messico 2024",
-        "punti": []
-      }
-    },
-    "altri_sport": {
+        "ultimi_risultati": [],
+        "prossime_gare": [],
+        "classifica": []
+      },
       "sci_alpino": {
-        "articolo": "- Diretta.it - Risultati Sci Alpino: Pubblicità\n\nPubblicità\n\nPubblicità\n\nPubblicità\n\nAD\n\nPubblicità\n\nSci alpino\n\nTutte le Gare\n\nTutte\n\nLIVE\n\nTerminate\n\nIn Programma\n\n29/01 Gio\n\nNon ci sono gare in programma oggi.\n\nUltima gara il: 28.01.2026\n\nProssima gara il: 30.01.2026\n\nDiretta News [...] Per selezionare i tuoi campionati clicca semplicemente sull'icona  che trovi a fianco del nome del campionato.\n\nPubblicità\n\nMie Squadre\n\nAggiungi la squadra\n\nC",
-        "punti": []
+        "ultimi_risultati": [],
+        "prossime_gare": [],
+        "classifica": []
       },
       "biathlon": {
-        "articolo": "- Diretta.it - Risultati Sci Alpino: Pubblicità\n\nPubblicità\n\nPubblicità\n\nPubblicità\n\nAD\n\nPubblicità\n\nSci alpino\n\nTutte le Gare\n\nTutte\n\nLIVE\n\nTerminate\n\nIn Programma\n\n29/01 Gio\n\nNon ci sono gare in programma oggi.\n\nUltima gara il: 28.01.2026\n\nProssima gara il: 30.01.2026\n\nDiretta News [...] Per selezionare i tuoi campionati clicca semplicemente sull'icona  che trovi a fianco del nome del campionato.\n\nPubblicità\n\nMie Squadre\n\nAggiungi la squadra\n\nC",
-        "punti": []
+        "ultimi_risultati": [],
+        "prossime_gare": [],
+        "classifica": []
       },
       "nuoto": {
-        "articolo": "- Diretta.it - Risultati Sci Alpino: Pubblicità\n\nPubblicità\n\nPubblicità\n\nPubblicità\n\nAD\n\nPubblicità\n\nSci alpino\n\nTutte le Gare\n\nTutte\n\nLIVE\n\nTerminate\n\nIn Programma\n\n29/01 Gio\n\nNon ci sono gare in programma oggi.\n\nUltima gara il: 28.01.2026\n\nProssima gara il: 30.01.2026\n\nDiretta News [...] Per selezionare i tuoi campionati clicca semplicemente sull'icona  che trovi a fianco del nome del campionato.\n\nPubblicità\n\nMie Squadre\n\nAggiungi la squadra\n\nC",
-        "punti": []
+        "ultimi_risultati": [],
+        "prossime_gare": [],
+        "classifica": []
       },
       "atletica": {
-        "articolo": "- Diretta.it - Risultati Sci Alpino: Pubblicità\n\nPubblicità\n\nPubblicità\n\nPubblicità\n\nAD\n\nPubblicità\n\nSci alpino\n\nTutte le Gare\n\nTutte\n\nLIVE\n\nTerminate\n\nIn Programma\n\n29/01 Gio\n\nNon ci sono gare in programma oggi.\n\nUltima gara il: 28.01.2026\n\nProssima gara il: 30.01.2026\n\nDiretta News [...] Per selezionare i tuoi campionati clicca semplicemente sull'icona  che trovi a fianco del nome del campionato.\n\nPubblicità\n\nMie Squadre\n\nAggiungi la squadra\n\nC",
-        "punti": []
+        "ultimi_risultati": [],
+        "prossime_gare": [],
+        "classifica": []
       }
     },
     "guida_tv": {
-      "sintesi": "- Sport in TV oggi, lunedì 16 novembre 2026: orari e canali di calcio, tennis e basket - CronacaPop: - Sky Sport Uno e Sky Sport Tennis — ore 18:00 — Doppio: Sessione Serale…, in diretta\n- Rai Sport — ore 18:10 — Atletica\n- DAZN — ore 19:30 — AS Bakaridjan vs. Derby Académie\n- Sportitalia — ore 20:00 — Cartellino Rosa, in diretta\n- Italia 1 — ore 20:25 — Cobolli - Medvedev\n- DAZN — ore 20:30 — Aragua FC vs. Deportivo Lara\n- Eurosport — ore 22:00 — Levi: Donne Slalom\n- Sportitalia — ore 23:00 — S",
+      "sintesi": "Palinsesto sportivo del 07/12/2026",
       "eventi": []
     },
     "almanacco": {
       "santo_del_giorno": "In aggiornamento",
-      "oroscopo": "- Oggi 20 Maggio | Oroscopo segno per segno, proverbio e santo del giorno: LEONE\n\nAmore – La Luna entra nel tuo segno e ti rende il re della festa! Hai un carisma travolgente e una generosità d'animo che conquista chiunque. Se sei single, stasera non passerai inosservato; se sei in coppia, sarai il motore di ogni iniziativa.\n\nLavoro – Sei un vulcano di iniziativa. Il Sole in Gemelli stimola i tuoi contatti sociali: è il momento perfetto per presentare te stesso o un tuo progetto a un pubblico pi"
+      "oroscopo": "In aggiornamento."
     }
   },
   "calcio": {
@@ -103,98 +154,108 @@
           "ospite": "Parma",
           "gol_casa": 1,
           "gol_ospite": 0,
-          "data": "2026-12-06"
+          "data": "06/12/2026"
         },
         {
           "casa": "Juventus",
           "ospite": "Udinese",
           "gol_casa": 4,
           "gol_ospite": 0,
-          "data": "2026-12-06"
+          "data": "06/12/2026"
         },
         {
           "casa": "Lazio",
           "ospite": "Atalanta",
           "gol_casa": 2,
           "gol_ospite": 2,
-          "data": "2026-12-06"
+          "data": "06/12/2026"
         },
         {
           "casa": "Genoa",
           "ospite": "Torino",
           "gol_casa": 2,
           "gol_ospite": 2,
-          "data": "2026-12-06"
+          "data": "06/12/2026"
         },
         {
           "casa": "Napoli",
           "ospite": "Lecce",
           "gol_casa": 0,
           "gol_ospite": 1,
-          "data": "2026-12-05"
+          "data": "05/12/2026"
         },
         {
           "casa": "Frosinone",
           "ospite": "Inter",
           "gol_casa": 4,
           "gol_ospite": 4,
-          "data": "2026-12-05"
+          "data": "05/12/2026"
         },
         {
           "casa": "Monza",
           "ospite": "Como 1907",
           "gol_casa": 2,
           "gol_ospite": 0,
-          "data": "2026-12-05"
+          "data": "05/12/2026"
         },
         {
           "casa": "Bologna",
           "ospite": "Roma",
           "gol_casa": 1,
           "gol_ospite": 0,
-          "data": "2026-12-04"
+          "data": "04/12/2026"
         }
       ],
       "prossime_partite": [
         {
           "casa": "Venezia FC",
           "ospite": "Sassuolo",
-          "data": "2026-12-07 17:30"
+          "data": "07/12/2026 17:30"
         },
         {
           "casa": "Fiorentina",
           "ospite": "Cagliari",
-          "data": "2026-12-07 19:45"
+          "data": "07/12/2026 19:45"
         },
         {
           "casa": "Udinese",
           "ospite": "Frosinone",
-          "data": "2026-12-11 19:45"
+          "data": "11/12/2026 19:45"
         },
         {
           "casa": "Cagliari",
           "ospite": "Venezia FC",
-          "data": "2026-12-12 14:00"
+          "data": "12/12/2026 14:00"
         },
         {
           "casa": "Lecce",
           "ospite": "Sassuolo",
-          "data": "2026-12-12 17:00"
+          "data": "12/12/2026 17:00"
         },
         {
           "casa": "Como 1907",
           "ospite": "Bologna",
-          "data": "2026-12-12 19:45"
+          "data": "12/12/2026 19:45"
         },
         {
           "casa": "Lazio",
           "ospite": "Roma",
-          "data": "2026-12-13 11:30"
+          "data": "13/12/2026 11:30"
         },
         {
           "casa": "Inter",
           "ospite": "Torino",
-          "data": "2026-12-13 14:00"
+          "data": "13/12/2026 14:00"
+        },
+        {
+          "casa": "Parma",
+          "ospite": "Fiorentina",
+          "data": "13/12/2026 17:00"
+        },
+        {
+          "casa": "Napoli",
+          "ospite": "Milan",
+          "data": "13/12/2026 19:45"
         }
       ],
       "classifica": [
@@ -378,6 +439,68 @@
           "s": 10,
           "pt": 7
         }
+      ],
+      "marcatori": [
+        {
+          "pos": 1,
+          "giocatore": "Donyell Malen",
+          "squadra": "Roma",
+          "gol": 13
+        },
+        {
+          "pos": 2,
+          "giocatore": "Gustavo Varela",
+          "squadra": "Monza",
+          "gol": 12
+        },
+        {
+          "pos": 3,
+          "giocatore": "Nikola Krstović",
+          "squadra": "Atalanta",
+          "gol": 9
+        },
+        {
+          "pos": 4,
+          "giocatore": "Marcus Thuram-Ulien",
+          "squadra": "Inter",
+          "gol": 9
+        },
+        {
+          "pos": 5,
+          "giocatore": "Francesco Esposito",
+          "squadra": "Inter",
+          "gol": 8
+        },
+        {
+          "pos": 6,
+          "giocatore": "Antonio Raimondo",
+          "squadra": "Frosinone",
+          "gol": 8
+        },
+        {
+          "pos": 7,
+          "giocatore": "Anastasios Douvikas",
+          "squadra": "Como 1907",
+          "gol": 7
+        },
+        {
+          "pos": 8,
+          "giocatore": "Alphadjo Cisse",
+          "squadra": "Milan",
+          "gol": 6
+        },
+        {
+          "pos": 9,
+          "giocatore": "Adrien Rabiot",
+          "squadra": "Milan",
+          "gol": 6
+        },
+        {
+          "pos": 10,
+          "giocatore": "Milutin Osmajić",
+          "squadra": "Genoa",
+          "gol": 6
+        }
       ]
     },
     "champions": {
@@ -387,98 +510,108 @@
           "ospite": "Fenerbahçe",
           "gol_casa": 0,
           "gol_ospite": 1,
-          "data": "2026-11-25"
+          "data": "25/11/2026"
         },
         {
           "casa": "Sporting CP",
           "ospite": "Man United",
           "gol_casa": 2,
           "gol_ospite": 2,
-          "data": "2026-11-25"
+          "data": "25/11/2026"
         },
         {
           "casa": "Lille",
           "ospite": "Bayern",
           "gol_casa": 2,
           "gol_ospite": 1,
-          "data": "2026-11-25"
+          "data": "25/11/2026"
         },
         {
           "casa": "Club Brugge",
           "ospite": "Liverpool",
           "gol_casa": 0,
           "gol_ospite": 3,
-          "data": "2026-11-25"
+          "data": "25/11/2026"
         },
         {
           "casa": "PSG",
           "ospite": "Roma",
           "gol_casa": 2,
           "gol_ospite": 2,
-          "data": "2026-11-25"
+          "data": "25/11/2026"
         },
         {
           "casa": "Atleti",
           "ospite": "Viking",
           "gol_casa": 2,
           "gol_ospite": 0,
-          "data": "2026-11-25"
+          "data": "25/11/2026"
         },
         {
           "casa": "Inter",
           "ospite": "Stuttgart",
           "gol_casa": 2,
           "gol_ospite": 0,
-          "data": "2026-11-25"
+          "data": "25/11/2026"
         },
         {
           "casa": "Slavia Praha",
           "ospite": "Villarreal",
           "gol_casa": 0,
           "gol_ospite": 1,
-          "data": "2026-11-25"
+          "data": "25/11/2026"
         }
       ],
       "prossime_partite": [
         {
           "casa": "Villarreal",
           "ospite": "Sabah FK",
-          "data": "2026-12-08 17:45"
+          "data": "08/12/2026 17:45"
         },
         {
           "casa": "Viking",
           "ospite": "Feyenoord",
-          "data": "2026-12-08 17:45"
+          "data": "08/12/2026 17:45"
         },
         {
           "casa": "Barça",
           "ospite": "Man City",
-          "data": "2026-12-08 20:00"
+          "data": "08/12/2026 20:00"
         },
         {
           "casa": "Aston Villa",
           "ospite": "PSG",
-          "data": "2026-12-08 20:00"
+          "data": "08/12/2026 20:00"
         },
         {
           "casa": "Bayern",
           "ospite": "Slavia Praha",
-          "data": "2026-12-08 20:00"
+          "data": "08/12/2026 20:00"
         },
         {
           "casa": "Napoli",
           "ospite": "Club Brugge",
-          "data": "2026-12-08 20:00"
+          "data": "08/12/2026 20:00"
         },
         {
           "casa": "Roma",
           "ospite": "Sporting CP",
-          "data": "2026-12-08 20:00"
+          "data": "08/12/2026 20:00"
         },
         {
           "casa": "Man United",
           "ospite": "RB Leipzig",
-          "data": "2026-12-08 20:00"
+          "data": "08/12/2026 20:00"
+        },
+        {
+          "casa": "PAE AEK",
+          "ospite": "Galatasaray",
+          "data": "08/12/2026 20:00"
+        },
+        {
+          "casa": "Real Betis",
+          "ospite": "Como 1907",
+          "data": "09/12/2026 17:45"
         }
       ],
       "classifica": [
@@ -662,17 +795,8 @@
           "s": 2,
           "pt": 7
         }
-      ]
-    },
-    "europa_league": {
-      "ultimi_risultati": [],
-      "prossime_partite": [],
-      "classifica": []
-    },
-    "conference_league": {
-      "ultimi_risultati": [],
-      "prossime_partite": [],
-      "classifica": []
+      ],
+      "marcatori": []
     }
   },
   "f1": {
@@ -736,165 +860,76 @@
         "pilota": "Pierre Gasly",
         "team": "Alpine F1 Team",
         "pt": "54"
+      },
+      {
+        "pos": "11",
+        "pilota": "Arvid Lindblad",
+        "team": "RB F1 Team",
+        "pt": "38"
+      },
+      {
+        "pos": "12",
+        "pilota": "Franco Colapinto",
+        "team": "Alpine F1 Team",
+        "pt": "35"
+      },
+      {
+        "pos": "13",
+        "pilota": "Oliver Bearman",
+        "team": "Haas F1 Team",
+        "pt": "24"
+      },
+      {
+        "pos": "14",
+        "pilota": "Gabriel Bortoleto",
+        "team": "Audi",
+        "pt": "15"
+      },
+      {
+        "pos": "15",
+        "pilota": "Nico Hülkenberg",
+        "team": "Audi",
+        "pt": "14"
       }
     ],
     "ultima_gara": {
       "nome": "Abu Dhabi Grand Prix",
-      "data": "2026-12-06",
+      "data": "06/12/2026",
       "podio": "1° Verstappen | 2° Piastri | 3° Antonelli"
     },
-    "prossima_gara": null
+    "prossima_gara": null,
+    "ultimi_risultati": [
+      {
+        "evento": "Abu Dhabi Grand Prix — 1° Max Verstappen ()",
+        "esito": "Finished",
+        "data": "06/12/2026"
+      },
+      {
+        "evento": "Abu Dhabi Grand Prix — 2° Oscar Piastri ()",
+        "esito": "Finished",
+        "data": "06/12/2026"
+      },
+      {
+        "evento": "Abu Dhabi Grand Prix — 3° Andrea Kimi Antonelli ()",
+        "esito": "Finished",
+        "data": "06/12/2026"
+      },
+      {
+        "evento": "Abu Dhabi Grand Prix — 4° George Russell ()",
+        "esito": "Finished",
+        "data": "06/12/2026"
+      },
+      {
+        "evento": "Abu Dhabi Grand Prix — 5° Lando Norris ()",
+        "esito": "Finished",
+        "data": "06/12/2026"
+      }
+    ],
+    "prossime_gare": []
   },
   "intrattenimento": {
-    "serie_tv": [
-      {
-        "titolo": "I Simpson",
-        "voto": 8.0,
-        "data": "1989-12-17",
-        "trama": "I Simpson (The Simpsons) è una popolare sitcom animata creata dal fumettista statunitense Matt Groening alla fine degli anni ottanta per la Fox Broadcasting Company. È una parodia ..."
-      },
-      {
-        "titolo": "Watch What Happens Live with Andy Cohen",
-        "voto": 4.9,
-        "data": "2009-07-16",
-        "trama": "..."
-      },
-      {
-        "titolo": "The Gilded Age",
-        "voto": 7.7,
-        "data": "2022-01-24",
-        "trama": "New York, 1882: la giovane Marian si trasferisce dalle zie a New York e incontra la dura realtà dell'alta società...."
-      },
-      {
-        "titolo": "런닝맨",
-        "voto": 8.1,
-        "data": "2010-07-11",
-        "trama": "..."
-      },
-      {
-        "titolo": "Doraemon",
-        "voto": 8.1,
-        "data": "2005-04-22",
-        "trama": "Nobita Nobi è un bambino pigro e sfortunato, continuamente tormentato dai bulli Gian e Suneo. Per evitare che il suo misero futuro rovini le generazioni successive, dal XXII secolo..."
-      },
-      {
-        "titolo": "The Daily Show",
-        "voto": 6.4,
-        "data": "1996-07-22",
-        "trama": "..."
-      },
-      {
-        "titolo": "Tomorrow Is Ours - Il domani è nostro",
-        "voto": 6.2,
-        "data": "2017-07-17",
-        "trama": "La serie si svolge a Sète in Francia sul mare e segue la vita quotidiana delle famiglie Delcourt, Vallorta, Lazzari, Beddiar, Moreno e Raynaud tra storie d'amore, piccoli e grandi ..."
-      },
-      {
-        "titolo": "Late Night with Seth Meyers",
-        "voto": 5.1,
-        "data": "2014-02-25",
-        "trama": "..."
-      }
-    ],
-    "film_streaming": [
-      {
-        "titolo": "Avengers: Doomsday",
-        "voto": 0.0,
-        "data": "2026-12-16",
-        "trama": "Gli universi collidono e la Saga del Multiverso dà inizio al suo capitolo finale in Avengers: Doomsday dei Marvel Studios. Amati eroi di tre universi distinti saranno messi su una ..."
-      },
-      {
-        "titolo": "2 Aile Arasında",
-        "voto": 7.8,
-        "data": "2026-12-03",
-        "trama": "..."
-      },
-      {
-        "titolo": "Hunger Games - L'alba sulla mietitura",
-        "voto": 7.6,
-        "data": "2026-11-19",
-        "trama": "Ventiquattro anni prima delle vicende di Katniss Everdeen, il giovane Haymitch Abernathy viene scelto come tributo del Distretto 12 per i cinquantesimi Hunger Games, la seconda Edi..."
-      },
-      {
-        "titolo": "Spider-Man: Brand New Day",
-        "voto": 8.4,
-        "data": "2026-07-29",
-        "trama": "Sono trascorsi quattro anni dagli eventi di No Way Home e Peter è ormai un adulto che vive completamente da solo, essendosi volontariamente cancellato dalla vita e dai ricordi di c..."
-      },
-      {
-        "titolo": "Clayface",
-        "voto": 7.6,
-        "data": "2026-10-22",
-        "trama": "La terrificante discesa di un uomo, da astro nascente di Hollywood a mostro assetato di vendetta, in una storia che esplora la perdita di identità e umanità, l’amore corrosivo e il..."
-      },
-      {
-        "titolo": "Missione: salvare il Natale",
-        "voto": 6.5,
-        "data": "2026-12-02",
-        "trama": "Quando l'iconico sacco rosso di Babbo Natale viene rubato da un elfo disonesto e rancoroso, il Natale è a rischio. Con la serata più importante dell'anno alle porte, Babbo Natale a..."
-      },
-      {
-        "titolo": "சீன்",
-        "voto": 7.7,
-        "data": "2026-11-05",
-        "trama": "..."
-      },
-      {
-        "titolo": "Odissea",
-        "voto": 8.0,
-        "data": "2026-07-16",
-        "trama": "Ogni leggenda ha un prezzo. Ogni ritorno richiede un sacrificio. Mentre il mare diventa il suo più grande nemico, Ulisse affronta un cammino fatto di illusioni, battaglie e prove i..."
-      }
-    ],
-    "film_cinema": [
-      {
-        "titolo": "Hunger Games - L'alba sulla mietitura",
-        "voto": 7.6,
-        "data": "2026-11-19",
-        "trama": "Ventiquattro anni prima delle vicende di Katniss Everdeen, il giovane Haymitch Abernathy viene scelto come tributo del Distretto 12 per i cinquantesimi Hunger Games, la seconda Edi..."
-      },
-      {
-        "titolo": "You Can See Everything",
-        "voto": 8.3,
-        "data": "2026-11-27",
-        "trama": "Trentaquattro giorni prima di entrare in prigione, Elizabeth Holmes, la controversa fondatrice di una società della Silicon Valley, invita una troupe cinematografica scettica a doc..."
-      },
-      {
-        "titolo": "Hexe - Il regno delle streghe",
-        "voto": 6.5,
-        "data": "2026-11-26",
-        "trama": "Billie Doe, un'adolescente impulsiva e non convenzionale, scopre di avere abilità magiche che la portano dalla periferia a Hexe, un regno di streghe. Con la cauta madre Alice indag..."
-      },
-      {
-        "titolo": "Hope",
-        "voto": 7.0,
-        "data": "2026-10-31",
-        "trama": "Nel remoto villaggio sudcoreano di Hope Harbor, il capo della polizia Bum-seok e l'agente Sung-ae vengono chiamati a indagare su una creatura misteriosa che sta seminando il caos n..."
-      },
-      {
-        "titolo": "Un'altra notte violenta e silenziosa",
-        "voto": 6.9,
-        "data": "2026-12-03",
-        "trama": "Il non proprio bonario San Nicola torna in azione per fermare uno spietato boss della criminalità che sta seminando il terrore tra i negozianti del centro commerciale Silver Bell M..."
-      },
-      {
-        "titolo": "Ramayana - La nascita di una leggenda",
-        "voto": 7.4,
-        "data": "2026-11-19",
-        "trama": "In un’epoca di dèi e re, il destino di interi mondi è in bilico. Rama, principe votato al dovere, al sacrificio e alla rettitudine, deve affrontare Ravana, sovrano immortale acceca..."
-      },
-      {
-        "titolo": "Ti presento i Fotter",
-        "voto": 7.0,
-        "data": "2026-11-26",
-        "trama": "Un giovane di nome Henry, figlio di Greg e Pam Focker, si ritrova ad affrontare il caos familiare quando decide di sposare una donna volitiva che sembra essere completamente divers..."
-      },
-      {
-        "titolo": "Ray Gunn",
-        "voto": 9.1,
-        "data": "2026-12-02",
-        "trama": "A Metropia, una gigantesca città in un futuro alternativo vista dal 1939, l'investigatore privato Raymond Gunn viene coinvolto in un caso che coinvolge alieni, omicidio e una star ..."
-      }
-    ]
+    "serie_tv": [],
+    "film_streaming": [],
+    "film_cinema": []
   }
 }
