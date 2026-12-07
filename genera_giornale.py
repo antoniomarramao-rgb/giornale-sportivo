@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import time
 import datetime
@@ -8,11 +9,33 @@ from google import genai
 
 GEMINI_KEY = (os.environ.get("GEMINI_API_KEY") or "").strip()
 TAVILY_KEY = (os.environ.get("TAVILY_API_KEY") or "").strip()
-TMDB_KEY = (os.environ.get("TMDB_API_KEY") or "").strip()
+TMDB_KEY = (os.environ.get("TMDB_KEY") or "").strip()
 FD_KEY = (os.environ.get("FOOTBALL_DATA_KEY") or "").strip()
 
 tavily = TavilyClient(api_key=TAVILY_KEY) if TAVILY_KEY else None
 client = genai.Client(api_key=GEMINI_KEY) if GEMINI_KEY else None
+
+
+def formatta_data_it(valore):
+    if not valore:
+        return "-"
+    s = str(valore).strip()
+    m_dt = re.match(r"^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}:\d{2})", s)
+    if m_dt:
+        return f"{m_dt.group(3)}/{m_dt.group(2)}/{m_dt.group(1)} {m_dt.group(4)}"
+    m_d = re.match(r"^(\d{4})-(\d{2})-(\d{2})", s)
+    if m_d:
+        return f"{m_d.group(3)}/{m_d.group(2)}/{m_d.group(1)}"
+    return s
+
+
+def pulisci_testo_grezzo(testo):
+    if not testo:
+        return ""
+    t = re.sub(r"#+", " ", str(testo))
+    t = re.sub(r"\s*\|\s*", " · ", t)
+    t = re.sub(r"\s{2,}", " ", t).strip()
+    return t
 
 
 def get_meteo():
@@ -41,24 +64,24 @@ def get_tmdb_intrattenimento():
             dati["serie_tv"].append({
                 "titolo": item.get("name"),
                 "voto": round(item.get("vote_average", 0), 1),
-                "data": item.get("first_air_date", ""),
-                "trama": item.get("overview", "")[:180] + "..."
+                "data": formatta_data_it(item.get("first_air_date", "")),
+                "trama": pulisci_testo_grezzo(item.get("overview", ""))[:180] + "..."
             })
         r_cin = requests.get(f"{base}/movie/now_playing?api_key={TMDB_KEY}&language=it-IT&region=IT", headers=headers, timeout=10).json()
         for item in r_cin.get("results", [])[:8]:
             dati["film_cinema"].append({
                 "titolo": item.get("title"),
                 "voto": round(item.get("vote_average", 0), 1),
-                "data": item.get("release_date", ""),
-                "trama": item.get("overview", "")[:180] + "..."
+                "data": formatta_data_it(item.get("release_date", "")),
+                "trama": pulisci_testo_grezzo(item.get("overview", ""))[:180] + "..."
             })
         r_pop = requests.get(f"{base}/movie/popular?api_key={TMDB_KEY}&language=it-IT&region=IT", headers=headers, timeout=10).json()
         for item in r_pop.get("results", [])[:8]:
             dati["film_streaming"].append({
                 "titolo": item.get("title"),
                 "voto": round(item.get("vote_average", 0), 1),
-                "data": item.get("release_date", ""),
-                "trama": item.get("overview", "")[:180] + "..."
+                "data": formatta_data_it(item.get("release_date", "")),
+                "trama": pulisci_testo_grezzo(item.get("overview", ""))[:180] + "..."
             })
     except Exception as e:
         print("Errore TMDB:", e)
@@ -82,8 +105,8 @@ def fd_get(endpoint):
     return {}
 
 
-def estrai_dati_competizione(codice_comp):
-    risultato = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
+def estrai_dati_competizione(codice_comp, includi_marcatori=False):
+    risultato = {"ultimi_risultati": [], "prossime_partite": [], "classifica": [], "marcatori": []}
 
     match_fin = fd_get(f"/competitions/{codice_comp}/matches?status=FINISHED&limit=10")
     for m in reversed((match_fin.get("matches") or [])[-8:]):
@@ -92,16 +115,16 @@ def estrai_dati_competizione(codice_comp):
             "ospite": m["awayTeam"].get("shortName") or m["awayTeam"].get("name"),
             "gol_casa": (m.get("score") or {}).get("fullTime", {}).get("home"),
             "gol_ospite": (m.get("score") or {}).get("fullTime", {}).get("away"),
-            "data": (m.get("utcDate") or "")[:10]
+            "data": formatta_data_it((m.get("utcDate") or "")[:10])
         })
 
     time.sleep(2)
     match_next = fd_get(f"/competitions/{codice_comp}/matches?status=SCHEDULED&limit=10")
-    for m in (match_next.get("matches") or [])[:8]:
+    for m in (match_next.get("matches") or [])[:10]:
         risultato["prossime_partite"].append({
             "casa": m["homeTeam"].get("shortName") or m["homeTeam"].get("name"),
             "ospite": m["awayTeam"].get("shortName") or m["awayTeam"].get("name"),
-            "data": (m.get("utcDate") or "")[:16].replace("T", " ")
+            "data": formatta_data_it((m.get("utcDate") or "")[:16])
         })
 
     time.sleep(2)
@@ -120,16 +143,29 @@ def estrai_dati_competizione(codice_comp):
                 })
             break
 
+    if includi_marcatori:
+        time.sleep(2)
+        scorers = fd_get(f"/competitions/{codice_comp}/scorers?limit=10")
+        for idx, sc in enumerate((scorers.get("scorers") or [])[:10], start=1):
+            player = sc.get("player") or {}
+            team = sc.get("team") or {}
+            risultato["marcatori"].append({
+                "pos": idx,
+                "giocatore": player.get("name", ""),
+                "squadra": team.get("shortName") or team.get("name", ""),
+                "gol": sc.get("goals", 0)
+            })
+
     return risultato
 
 
 def get_f1_dati():
-    dati = {"classifica_piloti": [], "ultima_gara": None, "prossima_gara": None}
+    dati = {"classifica_piloti": [], "ultima_gara": None, "prossima_gara": None, "ultimi_risultati": [], "prossime_gare": []}
     try:
         r_stand = requests.get("https://api.jolpi.ca/ergast/f1/current/driverStandings.json", timeout=10).json()
         lists = (r_stand.get("MRData") or {}).get("StandingsTable", {}).get("StandingsLists", [])
         if lists:
-            for d in (lists[0].get("DriverStandings") or [])[:10]:
+            for d in (lists[0].get("DriverStandings") or [])[:15]:
                 pilota = d.get("Driver", {})
                 costr = (d.get("Constructors") or [{}])[0]
                 dati["classifica_piloti"].append({
@@ -146,13 +182,22 @@ def get_f1_dati():
         races = (r_last.get("MRData") or {}).get("RaceTable", {}).get("Races", [])
         if races:
             race = races[0]
+            data_it = formatta_data_it(race.get("date"))
             podio = []
-            for res in (race.get("Results") or [])[:3]:
+            for res in (race.get("Results") or [])[:5]:
                 p = res.get("Driver", {})
-                podio.append(f"{res.get('position')}° {p.get('familyName', '')}")
+                c = (res.get("Constructors") or [{}])[0]
+                nome_p = f"{p.get('givenName', '')} {p.get('familyName', '')}".strip()
+                if int(res.get("position", 99)) <= 3:
+                    podio.append(f"{res.get('position')}° {p.get('familyName', '')}")
+                dati["ultimi_risultati"].append({
+                    "evento": f"{race.get('raceName')} — {res.get('position')}° {nome_p} ({c.get('name', '')})",
+                    "esito": res.get("status", "Arrivo"),
+                    "data": data_it
+                })
             dati["ultima_gara"] = {
                 "nome": race.get("raceName"),
-                "data": race.get("date"),
+                "data": data_it,
                 "podio": " | ".join(podio)
             }
     except Exception as e:
@@ -163,11 +208,16 @@ def get_f1_dati():
         races = (r_next.get("MRData") or {}).get("RaceTable", {}).get("Races", [])
         if races:
             race = races[0]
+            data_it = formatta_data_it(race.get("date"))
             dati["prossima_gara"] = {
                 "nome": race.get("raceName"),
                 "circuito": (race.get("Circuit") or {}).get("circuitName", ""),
-                "data": race.get("date")
+                "data": data_it
             }
+            dati["prossime_gare"].append({
+                "evento": f"{race.get('raceName')} ({(race.get('Circuit') or {}).get('circuitName', '')})",
+                "data": data_it
+            })
     except Exception as e:
         print("Errore Jolpica F1 next:", e)
 
@@ -181,71 +231,112 @@ def cerca_notizie_tavily(query, max_results=5):
         res = tavily.search(query=query, search_depth="basic", max_results=max_results, include_answer=False)
         testi = []
         for r in res.get("results", []):
-            testi.append(f"- {r.get('title')}: {r.get('content')}")
+            titolo = pulisci_testo_grezzo(r.get("title", ""))
+            contenuto = pulisci_testo_grezzo(r.get("content", ""))
+            testi.append(f"- {titolo}: {contenuto}")
         return "\n".join(testi)
     except Exception as e:
         print(f"Errore Tavily su '{query}':", e)
         return ""
 
 
-def genera_articoli_ai(
-    fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea,
+def estrai_json_sicuro(raw_text):
+    if not raw_text:
+        return None
+    t = raw_text.strip()
+    t = re.sub(r"^```(?:json)?\s*", "", t, flags=re.IGNORECASE)
+    t = re.sub(r"\s*```$", "", t)
+    match = re.search(r"\{.*\}", t, flags=re.DOTALL)
+    candidate = match.group(0) if match else t
+    try:
+        return json.loads(candidate)
+    except Exception:
+        return None
+
+
+def genera_contenuti_ai(
+    data_oggi_it,
+    fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe,
     fonti_serie_b, fonti_serie_c, fonti_reggina,
-    fonti_basket, fonti_tennis, fonti_ciclismo, fonti_motori,
-    fonti_inverno_acqua_atletica, fonti_guida_tv, fonti_almanacco
+    fonti_basket_lba, fonti_eurolega, fonti_tennis, fonti_ciclismo, fonti_motogp,
+    fonti_sci, fonti_biathlon, fonti_nuoto, fonti_atletica,
+    fonti_guida_tv, fonti_almanacco
 ):
     fallback = {
         "prima_pagina": {
-            "titolo_principale": "Edizione Sportiva del Giorno",
-            "occhiello": "Primo piano",
-            "editoriale": fonti_sport[:500] or "Aggiornamento in corso.",
+            "titolo_principale": f"Edizione del {data_oggi_it}",
+            "occhiello": "Primo Piano Sportivo",
+            "editoriale": "Aggiornamento editoriale in corso per la giornata odierna.",
             "spalla": []
         },
-        "juventus": {"titolo": "Pianeta Juventus", "articolo": fonti_juve[:500] or "Aggiornamento in corso.", "indiscrezioni": []},
-        "nazionale": {"titolo": "Nazionale Italiana", "articolo": fonti_nazionale[:500] or "Aggiornamento in corso."},
-        "coppe_e_formazioni": {
-            "serie_a_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
-            "champions_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
-            "europa_league_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
-            "conference_league_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento."
+        "juventus": {
+            "titolo": "Pianeta Juventus",
+            "articoli": [
+                {
+                    "occhiello": "Cronaca & Campo",
+                    "titolo": "Analisi e ultime novità in casa bianconera",
+                    "paragrafi": ["Aggiornamento in corso sulle ultime sfide, condizioni della rosa e preparazione."]
+                },
+                {
+                    "occhiello": "Spogliatoio & Mercato",
+                    "titolo": "Scelte tecniche e movimenti sul fronte societario",
+                    "paragrafi": ["Approfondimento sulle prossime mosse tecniche e di mercato."]
+                }
+            ],
+            "schede": []
         },
-        "serie_minori_reggina": {
-            "serie_b": {"articolo": fonti_serie_b[:500] or "In aggiornamento.", "punti_chiave": []},
-            "serie_c": {"articolo": fonti_serie_c[:500] or "In aggiornamento.", "punti_chiave": []},
-            "reggina": {"titolo": "Pianeta Reggina", "articolo": fonti_reggina[:500] or "In aggiornamento.", "indiscrezioni": []}
+        "nazionale": {
+            "titolo": "Nazionale Italiana",
+            "articoli": [
+                {
+                    "occhiello": "Azzurri",
+                    "titolo": "Quadro tecnico e impegni della Nazionale",
+                    "paragrafi": ["Aggiornamento sulle ultime novità riguardanti gli Azzurri."]
+                },
+                {
+                    "occhiello": "Rosa & Prospettive",
+                    "titolo": "Convocazioni, stato di forma e prossimi appuntamenti",
+                    "paragrafi": ["Dettagli sulle scelte dello staff e sulle prossime sfide in programma."]
+                }
+            ]
         },
-        "sport_principali": {
-            "basket_serie_a": {"articolo": fonti_basket[:450] or "In aggiornamento.", "punti": []},
-            "eurolega": {"articolo": fonti_basket[:450] or "In aggiornamento.", "punti": []},
-            "tennis": {"articolo": fonti_tennis[:450] or "In aggiornamento.", "punti": []},
-            "ciclismo": {"articolo": fonti_ciclismo[:450] or "In aggiornamento.", "punti": []},
-            "formula_1": {"articolo": fonti_motori[:450] or "In aggiornamento.", "punti": []},
-            "motogp": {"articolo": fonti_motori[:450] or "In aggiornamento.", "punti": []}
+        "coppe_dati": {
+            "europa_league": {"ultimi_risultati": [], "prossime_partite": [], "classifica": []},
+            "conference_league": {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
         },
-        "altri_sport": {
-            "sci_alpino": {"articolo": fonti_inverno_acqua_atletica[:450] or "In aggiornamento.", "punti": []},
-            "biathlon": {"articolo": fonti_inverno_acqua_atletica[:450] or "In aggiornamento.", "punti": []},
-            "nuoto": {"articolo": fonti_inverno_acqua_atletica[:450] or "In aggiornamento.", "punti": []},
-            "atletica": {"articolo": fonti_inverno_acqua_atletica[:450] or "In aggiornamento.", "punti": []}
+        "dati_sport": {
+            "serie_b": {"ultimi_risultati": [], "prossime_partite": [], "classifica": []},
+            "serie_c": {
+                "girone_a": {"ultimi_risultati": [], "prossime_partite": [], "classifica": []},
+                "girone_b": {"ultimi_risultati": [], "prossime_partite": [], "classifica": []},
+                "girone_c": {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
+            },
+            "reggina": {"ultimi_risultati": [], "prossime_partite": [], "classifica": []},
+            "basket_serie_a": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []},
+            "eurolega": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []},
+            "tennis": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []},
+            "ciclismo": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []},
+            "motogp": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []},
+            "sci_alpino": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []},
+            "biathlon": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []},
+            "nuoto": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []},
+            "atletica": {"ultimi_risultati": [], "prossime_gare": [], "classifica": []}
         },
-        "guida_tv": {
-            "sintesi": fonti_guida_tv[:500] or "Palinsesto in aggiornamento.",
-            "eventi": []
-        },
-        "almanacco": {
-            "santo_del_giorno": "In aggiornamento",
-            "oroscopo": fonti_almanacco[:500] or "In aggiornamento."
-        }
+        "guida_tv": {"sintesi": "Palinsesto sportivo del giorno.", "eventi": []},
+        "almanacco": {"santo_del_giorno": "In aggiornamento", "oroscopo": "In aggiornamento."}
     }
 
     if not client:
         return fallback
 
     prompt = f"""
-Sei il caporedattore di un quotidiano sportivo italiano stile Gazzetta/Tuttosport.
-Usa SOLO le seguenti notizie raccolte oggi per scrivere testi giornalistici asciutti, concreti e ben strutturati in formato JSON puro (senza markdown ```json).
+Oggi è {data_oggi_it}. Sei il caporedattore di un quotidiano sportivo italiano.
+Usa SOLO informazioni coerenti con la data odierna ({data_oggi_it}) e con le fonti fornite. Non citare date vecchie spacciandole per oggi.
+Restituisci ESCLUSIVAMENTE un oggetto JSON valido (niente markdown ```json, niente testo extra fuori dal JSON).
+Tutte le date nei campi "data" devono essere in formato italiano gg/mm/aaaa (o gg/mm/aaaa HH:MM).
+Per le pagine di dati sportivi (Serie B, Serie C sui 3 gironi, Reggina, Basket, Eurolega, Tennis, Ciclismo, MotoGP, Sci Alpino, Biathlon, Nuoto, Atletica, Europa League, Conference League) NON scrivere articoli narrativi lunghi: inserisci solo dati sintetici e ordinati di ultimi risultati, prossime partite/gare e classifiche.
 
-FONTI SPORT GENERALE:
+FONTI SPORT OGGI:
 {fonti_sport}
 
 FONTI JUVENTUS:
@@ -254,20 +345,23 @@ FONTI JUVENTUS:
 FONTI NAZIONALE ITALIANA:
 {fonti_nazionale}
 
-FONTI SERIE A E COPPE EUROPEE:
-{fonti_coppe_seriea}
+FONTI COPPE EUROPEE (EUROPA LEAGUE / CONFERENCE LEAGUE):
+{fonti_coppe}
 
 FONTI SERIE B:
 {fonti_serie_b}
 
-FONTI SERIE C:
+FONTI SERIE C (GIRONI A, B, C):
 {fonti_serie_c}
 
 FONTI REGGINA:
 {fonti_reggina}
 
-FONTI BASKET (SERIE A E EUROLEGA):
-{fonti_basket}
+FONTI BASKET SERIE A:
+{fonti_basket_lba}
+
+FONTI EUROLEGA:
+{fonti_eurolega}
 
 FONTI TENNIS:
 {fonti_tennis}
@@ -275,184 +369,153 @@ FONTI TENNIS:
 FONTI CICLISMO:
 {fonti_ciclismo}
 
-FONTI MOTORI (FORMULA 1 E MOTOGP):
-{fonti_motori}
+FONTI MOTOGP:
+{fonti_motogp}
 
-FONTI SCI ALPINO, BIATHLON, NUOTO, ATLETICA:
-{fonti_inverno_acqua_atletica}
+FONTI SCI ALPINO:
+{fonti_sci}
 
-FONTI GUIDA TV SPORT OGGI:
+FONTI BIATHLON:
+{fonti_biathlon}
+
+FONTI NUOTO:
+{fonti_nuoto}
+
+FONTI ATLETICA:
+{fonti_atletica}
+
+FONTI GUIDA TV:
 {fonti_guida_tv}
 
-FONTI SANTO DEL GIORNO E OROSCOPO OGGI:
+FONTI SANTO E OROSCOPO:
 {fonti_almanacco}
 
-Restituisci esattamente questo schema JSON:
+Schema JSON richiesto:
 {{
   "prima_pagina": {{
-    "titolo_principale": "Titolo ad effetto sul fatto sportivo del giorno",
-    "occhiello": "Breve sottotitolo di contesto",
-    "editoriale": "Articolo di apertura di 120-150 parole",
-    "spalla": ["Notizia breve 1", "Notizia breve 2", "Notizia breve 3"]
+    "titolo_principale": "Titolo principale aggiornato al {data_oggi_it}",
+    "occhiello": "Occhiello sintetico",
+    "editoriale": "Articolo di apertura chiaro e completo in italiano (120-160 parole)",
+    "spalla": ["Flash 1", "Flash 2", "Flash 3"]
   }},
   "juventus": {{
-    "titolo": "Titolo pagina Juventus",
-    "articolo": "Analisi su ultime partite, infortuni, probabili formazioni e mercato (150-200 parole)",
-    "indiscrezioni": ["Punto chiave 1", "Punto chiave 2", "Punto chiave 3"]
-  }},
-  "nazionale": {{
-    "titolo": "Titolo pagina Nazionale",
-    "articolo": "Ultime novità sugli Azzurri, convocazioni, infortuni e prossime sfide (130-180 parole)"
-  }},
-  "coppe_e_formazioni": {{
-    "serie_a_approfondimento": "Probabili formazioni, infortuni e indiscrezioni dai campi di Serie A (120-160 parole)",
-    "champions_approfondimento": "Analisi Champions League: risultati, classifica/tabellone, sorteggi, probabili formazioni e indiscrezioni (120-160 parole)",
-    "europa_league_approfondimento": "Analisi Europa League: risultati, classifica/tabellone, sorteggi, probabili formazioni e indiscrezioni (120-160 parole)",
-    "conference_league_approfondimento": "Analisi Conference League: risultati, classifica/tabellone, sorteggi, probabili formazioni e indiscrezioni (120-160 parole)"
-  }},
-  "serie_minori_reggina": {{
-    "serie_b": {{
-      "articolo": "Sintesi ultimi risultati, testa/coda della classifica, prossime gare e probabili formazioni di Serie B (140-180 parole)",
-      "punti_chiave": ["Risultato/Classifica 1", "Prossimo turno 2", "Indiscrezione dai campi 3"]
-    }},
-    "serie_c": {{
-      "articolo": "Sintesi gironi A, B e C di Serie C: ultimi risultati, capoliste, prossime partite e formazioni (140-180 parole)",
-      "punti_chiave": ["Girone A", "Girone B", "Girone C"]
-    }},
-    "reggina": {{
-      "titolo": "Titolo dedicato alla Reggina",
-      "articolo": "Ultime partite, classifica, prossimo avversario, probabili formazioni e notizie societarie/mercato sulla Reggina (150-200 parole)",
-      "indiscrezioni": ["Dal Sant'Agata 1", "Prossima sfida 2", "Classifica/Mercato 3"]
-    }}
-  }},
-  "sport_principali": {{
-    "basket_serie_a": {{
-      "articolo": "LBA Serie A basket: ultimi risultati, classifica, prossime partite, quintetti/indiscrezioni (120-160 parole)",
-      "punti": ["Risultato/Classifica", "Prossimo match", "Indiscrezione"]
-    }},
-    "eurolega": {{
-      "articolo": "Eurolega basket: ultimi risultati, classifica, prossime sfide e indiscrezioni (120-160 parole)",
-      "punti": ["Risultato/Classifica", "Prossima sfida", "Indiscrezione"]
-    }},
-    "tennis": {{
-      "articolo": "Tennis ATP/WTA/italiani: risultati recenti, ranking/classifiche, prossimi tornei e indiscrezioni (130-170 parole)",
-      "punti": ["Risultato/Ranking", "Prossimo torneo", "Azzurri in campo"]
-    }},
-    "ciclismo": {{
-      "articolo": "Ciclismo: ultime corse/tappe, classifiche, prossimi appuntamenti e indiscrezioni squadre (120-160 parole)",
-      "punti": ["Ultima corsa", "Classifica", "Prossimo impegno"]
-    }},
-    "formula_1": {{
-      "articolo": "Formula 1: analisi ultima gara, classifica piloti/costruttori, prossimo GP e indiscrezioni dai box (120-160 parole)",
-      "punti": ["Ultima gara", "Mondiale", "Dal paddock F1"]
-    }},
-    "motogp": {{
-      "articolo": "MotoGP: risultati ultima gara, classifica mondiale, prossimo GP, line-up/piloti e indiscrezioni dai box (120-160 parole)",
-      "punti": ["Ultima gara", "Mondiale", "Dal paddock MotoGP"]
-    }}
-  }},
-  "altri_sport": {{
-    "sci_alpino": {{
-      "articolo": "Sci alpino Coppa del Mondo: ultime gare, classifiche, prossime prove e indiscrezioni squadre (110-150 parole)",
-      "punti": ["Ultima gara", "Classifica", "Prossima gara"]
-    }},
-    "biathlon": {{
-      "articolo": "Biathlon Coppa del Mondo: ultime gare, classifiche, prossime prove e indiscrezioni atleti (110-150 parole)",
-      "punti": ["Ultima gara", "Classifica", "Prossima gara"]
-    }},
-    "nuoto": {{
-      "articolo": "Nuoto: ultimi meeting/campionati, primati/classifiche, prossimi appuntamenti e indiscrezioni (110-150 parole)",
-      "punti": ["Ultimi risultati", "Classifiche/Tempi", "Prossimo evento"]
-    }},
-    "atletica": {{
-      "articolo": "Atletica leggera: ultimi meeting/gare, classifiche/prestazioni, prossimi appuntamenti e indiscrezioni (110-150 parole)",
-      "punti": ["Ultimi risultati", "Classifiche/Prestazioni", "Prossimo evento"]
-    }}
-  }},
-  "guida_tv": {{
-    "sintesi": "Panoramica degli eventi sportivi in TV e streaming oggi (90-130 parole)",
-    "eventi": [
-      {{"ora": "HH:MM", "evento": "Nome gara o partita", "canale": "Canale o piattaforma (es. Sky, DAZN, Rai, Eurosport)"}}
+    "titolo": "Pianeta Juventus",
+    "articoli": [
+      {{
+        "occhiello": "Campo & Risultati",
+        "titolo": "Titolo articolo 1 sulla Juventus",
+        "paragrafi": ["Paragrafo 1", "Paragrafo 2"]
+      }},
+      {{
+        "occhiello": "Squadra & Mercato",
+        "titolo": "Titolo articolo 2 su indiscrezioni e mercato",
+        "paragrafi": ["Paragrafo 1", "Paragrafo 2"]
+      }}
+    ],
+    "schede": [
+      {{"etichetta": "Dal Campo", "testo": "Nota sintetica"}},
+      {{"etichetta": "Mercato", "testo": "Nota sintetica"}}
     ]
   }},
-  "almanacco": {{
-    "santo_del_giorno": "Nome del santo o dei santi celebrati oggi",
-    "oroscopo": "Oroscopo del giorno per i 12 segni zodiacali in forma chiara e scorrevole (150-220 parole)"
-  }}
-}}
-"""
-    try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
-        )
-        raw = (response.text or "").strip()
-        if raw.startswith("```"):
-            raw = raw.split("\n", 1)[1].rsplit("```", 1)[0]
-        return json.loads(raw)
-    except Exception as e:
-        print("Errore Gemini:", e)
-        return fallback
-
-
-def main():
-    oggi = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
-
-    fonti_sport = cerca_notizie_tavily("ultime notizie sport oggi calcio serie a tennis formula 1 motogp italia", 5)
-    fonti_juve = cerca_notizie_tavily("Juventus ultime notizie infortuni probabili formazioni calciomercato oggi", 5)
-    fonti_nazionale = cerca_notizie_tavily("Nazionale italiana calcio ultime notizie convocati partite oggi", 4)
-    fonti_coppe_seriea = cerca_notizie_tavily(
-        "Serie A Champions League Europa League Conference League probabili formazioni risultati sorteggi oggi",
-        6
-    )
-    fonti_serie_b = cerca_notizie_tavily("Serie B risultati classifica prossime partite probabili formazioni oggi", 5)
-    fonti_serie_c = cerca_notizie_tavily("Serie C girone A B C risultati classifica prossime partite oggi", 5)
-    fonti_reggina = cerca_notizie_tavily("Reggina calcio ultime notizie risultati classifica prossima partita oggi", 5)
-    fonti_basket = cerca_notizie_tavily("basket Serie A LBA Eurolega risultati classifica prossime partite oggi", 5)
-    fonti_tennis = cerca_notizie_tavily("tennis ATP WTA Sinner italiani risultati classifica tornei oggi", 5)
-    fonti_ciclismo = cerca_notizie_tavily("ciclismo risultati classifica prossime gare squadre oggi", 4)
-    fonti_motori = cerca_notizie_tavily("Formula 1 MotoGP risultati classifica prossimo gran premio box oggi", 5)
-    fonti_inverno_acqua_atletica = cerca_notizie_tavily(
-        "sci alpino biathlon nuoto atletica risultati classifica prossime gare oggi",
-        5
-    )
-    fonti_guida_tv = cerca_notizie_tavily("diretta tv sport oggi calcio basket tennis formula 1 sci sky dazn rai", 5)
-    fonti_almanacco = cerca_notizie_tavily("santo del giorno oggi oroscopo del giorno segni zodiacali", 4)
-
-    serie_a_dati = estrai_dati_competizione("SA")
-    champions_dati = estrai_dati_competizione("CL")
-    europa_dati = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
-    conference_dati = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
-    f1_dati = get_f1_dati()
-
-    ai_contenuti = genera_articoli_ai(
-        fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea,
-        fonti_serie_b, fonti_serie_c, fonti_reggina,
-        fonti_basket, fonti_tennis, fonti_ciclismo, fonti_motori,
-        fonti_inverno_acqua_atletica, fonti_guida_tv, fonti_almanacco
-    )
-    intrattenimento = get_tmdb_intrattenimento()
-    meteo = get_meteo()
-
-    output = {
-        "aggiornamento": oggi,
-        "meteo": meteo,
-        "ai": ai_contenuti,
-        "calcio": {
-            "serie_a": serie_a_dati,
-            "champions": champions_dati,
-            "europa_league": europa_dati,
-            "conference_league": conference_dati
-        },
-        "f1": f1_dati,
-        "intrattenimento": intrattenimento
-    }
-
-    os.makedirs("docs", exist_ok=True)
-    with open("docs/dati_giornale.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-    print("Giornale completo generato con successo!")
-
-
-if __name__ == "__main__":
-    main()
+  "nazionale": {{
+    "titolo": "Speciale Nazionale Italiana",
+    "articoli": [
+      {{
+        "occhiello": "Azzurri",
+        "titolo": "Titolo articolo 1 sulla Nazionale",
+        "paragrafi": ["Paragrafo 1", "Paragrafo 2"]
+      }},
+      {{
+        "occhiello": "Tecnica & Calendario",
+        "titolo": "Titolo articolo 2 su convocati e impegni",
+        "paragrafi": ["Paragrafo 1", "Paragrafo 2"]
+      }}
+    ]
+  }},
+  "coppe_dati": {{
+    "europa_league": {{
+      "ultimi_risultati": [{{"casa": "", "ospite": "", "gol_casa": "", "gol_ospite": "", "data": "gg/mm/aaaa"}}],
+      "prossime_partite": [{{"casa": "", "ospite": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "squadra": "", "pg": 0, "v": 0, "p": 0, "s": 0, "pt": 0}}]
+    }},
+    "conference_league": {{
+      "ultimi_risultati": [{{"casa": "", "ospite": "", "gol_casa": "", "gol_ospite": "", "data": "gg/mm/aaaa"}}],
+      "prossime_partite": [{{"casa": "", "ospite": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "squadra": "", "pg": 0, "v": 0, "p": 0, "s": 0, "pt": 0}}]
+    }}
+  }},
+  "dati_sport": {{
+    "serie_b": {{
+      "ultimi_risultati": [{{"casa": "", "ospite": "", "gol_casa": "", "gol_ospite": "", "data": "gg/mm/aaaa"}}],
+      "prossime_partite": [{{"casa": "", "ospite": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "squadra": "", "pg": 0, "v": 0, "p": 0, "s": 0, "pt": 0}}]
+    }},
+    "serie_c": {{
+      "girone_a": {{
+        "ultimi_risultati": [{{"casa": "", "ospite": "", "gol_casa": "", "gol_ospite": "", "data": "gg/mm/aaaa"}}],
+        "prossime_partite": [{{"casa": "", "ospite": "", "data": "gg/mm/aaaa"}}],
+        "classifica": [{{"pos": 1, "squadra": "", "pg": 0, "v": 0, "p": 0, "s": 0, "pt": 0}}]
+      }},
+      "girone_b": {{
+        "ultimi_risultati": [{{"casa": "", "ospite": "", "gol_casa": "", "gol_ospite": "", "data": "gg/mm/aaaa"}}],
+        "prossime_partite": [{{"casa": "", "ospite": "", "data": "gg/mm/aaaa"}}],
+        "classifica": [{{"pos": 1, "squadra": "", "pg": 0, "v": 0, "p": 0, "s": 0, "pt": 0}}]
+      }},
+      "girone_c": {{
+        "ultimi_risultati": [{{"casa": "", "ospite": "", "gol_casa": "", "gol_ospite": "", "data": "gg/mm/aaaa"}}],
+        "prossime_partite": [{{"casa": "", "ospite": "", "data": "gg/mm/aaaa"}}],
+        "classifica": [{{"pos": 1, "squadra": "", "pg": 0, "v": 0, "p": 0, "s": 0, "pt": 0}}]
+      }}
+    }},
+    "reggina": {{
+      "ultimi_risultati": [{{"casa": "", "ospite": "", "gol_casa": "", "gol_ospite": "", "data": "gg/mm/aaaa"}}],
+      "prossime_partite": [{{"casa": "", "ospite": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "squadra": "", "pg": 0, "v": 0, "p": 0, "s": 0, "pt": 0}}]
+    }},
+    "basket_serie_a": {{
+      "ultimi_risultati": [{{"evento": "", "esito": "", "data": "gg/mm/aaaa"}}],
+      "prossime_gare": [{{"evento": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
+    }},
+    "eurolega": {{
+      "ultimi_risultati": [{{"evento": "", "esito": "", "data": "gg/mm/aaaa"}}],
+      "prossime_gare": [{{"evento": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
+    }},
+    "tennis": {{
+      "ultimi_risultati": [{{"evento": "", "esito": "", "data": "gg/mm/aaaa"}}],
+      "prossime_gare": [{{"evento": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
+    }},
+    "ciclismo": {{
+      "ultimi_risultati": [{{"evento": "", "esito": "", "data": "gg/mm/aaaa"}}],
+      "prossime_gare": [{{"evento": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
+    }},
+    "motogp": {{
+      "ultimi_risultati": [{{"evento": "", "esito": "", "data": "gg/mm/aaaa"}}],
+      "prossime_gare": [{{"evento": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
+    }},
+    "sci_alpino": {{
+      "ultimi_risultati": [{{"evento": "", "esito": "", "data": "gg/mm/aaaa"}}],
+      "prossime_gare": [{{"evento": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
+    }},
+    "biathlon": {{
+      "ultimi_risultati": [{{"evento": "", "esito": "", "data": "gg/mm/aaaa"}}],
+      "prossime_gare": [{{"evento": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
+    }},
+    "nuoto": {{
+      "ultimi_risultati": [{{"evento": "", "esito": "", "data": "gg/mm/aaaa"}}],
+      "prossime_gare": [{{"evento": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
+    }},
+    "atletica": {{
+      "ultimi_risultati": [{{"evento": "", "esito": "", "data": "gg/mm/aaaa"}}],
+      "prossime_gare": [{{"evento": "", "data": "gg/mm/aaaa"}}],
+      "classifica": [{{"pos": 1, "voce": "", "valore": ""}}]
+    }}
+  }},
+  "guida
