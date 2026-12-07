@@ -137,7 +137,7 @@ def cerca_notizie_tavily(query, max_results=5):
         return ""
 
 
-def genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea):
+def genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea, fonti_serie_b, fonti_serie_c, fonti_reggina):
     fallback = {
         "prima_pagina": {
             "titolo_principale": "Edizione Sportiva del Giorno",
@@ -159,6 +159,11 @@ def genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_ser
             "champions_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
             "europa_league_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento.",
             "conference_league_approfondimento": fonti_coppe_seriea[:450] or "In aggiornamento."
+        },
+        "serie_minori_reggina": {
+            "serie_b": {"articolo": fonti_serie_b[:500] or "In aggiornamento.", "punti_chiave": []},
+            "serie_c": {"articolo": fonti_serie_c[:500] or "In aggiornamento.", "punti_chiave": []},
+            "reggina": {"titolo": "Pianeta Reggina", "articolo": fonti_reggina[:500] or "In aggiornamento.", "indiscrezioni": []}
         }
     }
 
@@ -178,8 +183,17 @@ FONTI JUVENTUS:
 FONTI NAZIONALE ITALIANA:
 {fonti_nazionale}
 
-FONTI SERIE A, CHAMPIONS, EUROPA LEAGUE E CONFERENCE LEAGUE (formazioni, indiscrezioni, sorteggi, risultati):
+FONTI SERIE A E COPPE EUROPEE:
 {fonti_coppe_seriea}
+
+FONTI SERIE B:
+{fonti_serie_b}
+
+FONTI SERIE C:
+{fonti_serie_c}
+
+FONTI REGGINA:
+{fonti_reggina}
 
 Restituisci esattamente questo schema JSON:
 {{
@@ -203,6 +217,21 @@ Restituisci esattamente questo schema JSON:
     "champions_approfondimento": "Analisi Champions League: risultati, classifica/tabellone, sorteggi, probabili formazioni e indiscrezioni (120-160 parole)",
     "europa_league_approfondimento": "Analisi Europa League: risultati, classifica/tabellone, sorteggi, probabili formazioni e indiscrezioni (120-160 parole)",
     "conference_league_approfondimento": "Analisi Conference League: risultati, classifica/tabellone, sorteggi, probabili formazioni e indiscrezioni (120-160 parole)"
+  }},
+  "serie_minori_reggina": {{
+    "serie_b": {{
+      "articolo": "Sintesi ultimi risultati, testa/coda della classifica, prossime gare e probabili formazioni di Serie B (140-180 parole)",
+      "punti_chiave": ["Risultato/Classifica 1", "Prossimo turno 2", "Indiscrezione dai campi 3"]
+    }},
+    "serie_c": {{
+      "articolo": "Sintesi gironi A, B e C di Serie C: ultimi risultati, capoliste, prossime partite e formazioni (140-180 parole)",
+      "punti_chiave": ["Girone A", "Girone B", "Girone C"]
+    }},
+    "reggina": {{
+      "titolo": "Titolo dedicato alla Reggina",
+      "articolo": "Ultime partite, classifica, prossimo avversario, probabili formazioni e notizie societarie/mercato sulla Reggina (150-200 parole)",
+      "indiscrezioni": ["Dal Sant'Agata 1", "Prossima sfida 2", "Classifica/Mercato 3"]
+    }}
   }}
 }}
 """
@@ -230,13 +259,19 @@ def main():
         "Serie A Champions League Europa League Conference League probabili formazioni risultati sorteggi oggi",
         6
     )
+    fonti_serie_b = cerca_notizie_tavily("Serie B risultati classifica prossime partite probabili formazioni oggi", 5)
+    fonti_serie_c = cerca_notizie_tavily("Serie C girone A B C risultati classifica prossime partite oggi", 5)
+    fonti_reggina = cerca_notizie_tavily("Reggina calcio ultime notizie risultati classifica prossima partita oggi", 5)
 
     serie_a_dati = estrai_dati_competizione("SA")
     champions_dati = estrai_dati_competizione("CL")
     europa_dati = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
     conference_dati = {"ultimi_risultati": [], "prossime_partite": [], "classifica": []}
 
-    ai_contenuti = genera_articoli_ai(fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea)
+    ai_contenuti = genera_articoli_ai(
+        fonti_sport, fonti_juve, fonti_nazionale, fonti_coppe_seriea,
+        fonti_serie_b, fonti_serie_c, fonti_reggina
+    )
     intrattenimento = get_tmdb_intrattenimento()
     meteo = get_meteo()
 
@@ -256,9 +291,9 @@ def main():
     os.makedirs("docs", exist_ok=True)
     with open("docs/dati_giornale.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
-    print("Giornale aggiornato con Serie A e Coppe Europee!")
+    print("Giornale aggiornato con Serie B, Serie C e Reggina!")
 
 
 if __name__ == "__main__":
     main()
-    
+            
