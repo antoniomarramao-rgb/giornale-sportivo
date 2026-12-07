@@ -462,15 +462,37 @@
 
     function renderGuidaTv(guida) {
       const g = guida || {};
-      const rows = (g.eventi || []).map(ev =>
-        `<tr><td><strong>${ev.ora || "-"}</strong></td><td>${ev.evento || ""}</td><td><span class="badge-voto">${ev.canale || "TV/Streaming"}</span></td></tr>`
+      const eventi = (g.eventi || []).filter(ev => ev && (ev.evento || ev.sport));
+      const rows = eventi.map(ev =>
+        `<tr>
+          <td><strong>${ev.ora || "-"}</strong></td>
+          <td>${ev.sport || "Sport"}</td>
+          <td><strong>${ev.evento || ""}</strong></td>
+          <td><span class="badge-voto">${ev.canale || "TV / Streaming"}</span></td>
+        </tr>`
       ).join("");
+
+      const tabellaHtml = rows
+        ? `<div class="media-card" style="margin-top:14px; overflow-x:auto;">
+            <table class="sport-table">
+              <thead>
+                <tr>
+                  <th>Ora</th>
+                  <th>Sport</th>
+                  <th>Evento</th>
+                  <th>Canale / Piattaforma</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`
+        : `<div class="media-card" style="margin-top:14px;"><p style="margin:0;">Nessun evento in palinsesto disponibile per questa edizione.</p></div>`;
 
       return `
         <div class="page-header"><span>Pagine 38 - 39</span><span>Guida TV Sportiva</span></div>
-        <h2 class="headline">Eventi Sportivi di Oggi in TV e Streaming</h2>
-        <p style="font-size:1.05rem; line-height:1.6;">${g.sintesi || ""}</p>
-        ${rows ? `<table class="sport-table" style="margin-top:16px;"><thead><tr><th>Ora</th><th>Evento / Partita</th><th>Canale / Piattaforma</th></tr></thead><tbody>${rows}</tbody></table>` : "<p>Dettaglio palinsesto in aggiornamento nella prossima edizione.</p>"}`;
+        <h2 class="headline">Guida TV Sportiva di Oggi</h2>
+        ${g.sintesi ? `<p style="margin:0 0 10px; color:#444; font-family:sans-serif; font-size:0.95rem;">${g.sintesi}</p>` : ""}
+        ${tabellaHtml}`;
     }
 
     async function caricaCalcioLive() {
