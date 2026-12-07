@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Il Quotidiano dello Sport</title>
+  <style>
+    :root {
+      --carta: #fdf8f2;
+      --testata: #c8102e;
+      --testo: #1a1a1a;
+      --bordo: #d6cfc7;
+    }
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: #e5e0d8;
+      color: var(--testo);
+    }
+    header {
+      background: var(--testata);
+      color: white;
+      padding: 16px 20px;
+      text-align: center;
+      border-bottom: 4px solid #111;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background: #111;
+      color: #fff;
+      padding: 8px 20px;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+    }
+    .nav-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      background: #fff;
+      border-bottom: 1px solid var(--bordo);
+      font-family: sans-serif;
+    }
+    .nav-bar button {
+      background: #f0ece6;
+      border: 1px solid var(--bordo);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .nav-bar button.active {
+      background: var(--testata);
+      color: white;
+      border-color: var(--testata);
+    }
+    .page-container {
+      max-width: 960px;
+      margin: 20px auto;
+      background: var(--carta);
+      padding: 28px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      border: 1px solid var(--bordo);
+      min-height: 70vh;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid #111;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    .headline {
+      font-size: 2.1rem;
+      line-height: 1.15;
+      margin: 10px 0;
+      color: #111;
+    }
+    .kicker {
+      color: var(--testata);
+      font-family: sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+    }
+    @media (max-width: 700px) {
+      .columns { grid-template-columns: 1fr; }
+    }
+    .box-spalla {
+      background: #f3ece2;
+      padding: 16px;
+      border-left: 4px solid var(--testata);
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .media-card {
+      background: #fff;
+      border: 1px solid var(--bordo);
+      padding: 14px;
+      border-radius: 4px;
+    }
+    .badge-voto {
+      background: var(--testata);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-family: sans-serif;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>La Gazzetta Personale</h1>
+  </header>
+  <div class="meta-bar">
+    <span id="data-aggiornamento">Caricamento edizione...</span>
+    <span id="meteo-bar">Meteo: --</span>
+  </div>
+  <nav class="nav-bar" id="menu-pagine"></nav>
+  <main class="page-container" id="contenuto-pagina">
+    <p>Caricamento articoli in corso...</p>
+  </main>
+
+  <script>
+    const INDICE_PAGINE = [
+      { id: "p1", label: "Pag. 1 - Prima Pagina" },
+      { id: "p2_3", label: "Pag. 2-3 - Serie A" },
+      { id: "p4_5", label: "Pag. 4-5 - Champions" },
+      { id: "p6_7", label: "Pag. 6-7 - Europa League" },
+      { id: "p8_9", label: "Pag. 8-9 - Conference" },
+      { id: "p10_11", label: "Pag. 10-11 - Juventus" },
+      { id: "p12_13", label: "Pag. 12-13 - Nazionale" },
+      { id: "p14", label: "Pag. 14 - Serie B" },
+      { id: "p15", label: "Pag. 15 - Serie C" },
+      { id: "p16", label: "Pag. 16 - Reggina" },
+      { id: "p17", label: "Pag. 17 - Calcio Live" },
+      { id: "p18", label: "Pag. 18 - Basket Serie A" },
+      { id: "p19", label: "Pag. 19 - Eurolega" },
+      { id: "p20_21", label: "Pag. 20-21 - Tennis" },
+      { id: "p22_23", label: "Pag. 22-23 - Ciclismo" },
+      { id: "p24_25", label: "Pag. 24-25 - Formula 1" },
+      { id: "p26_27", label: "Pag. 26-27 - MotoGP" },
+      { id: "p28_29", label: "Pag. 28-29 - Sci Alpino" },
+      { id: "p30_31", label: "Pag. 30-31 - Biathlon" },
+      { id: "p32_33", label: "Pag. 32-33 - Nuoto" },
+      { id: "p34_35", label: "Pag. 34-35 - Atletica" },
+      { id: "p36_37", label: "Pag. 36-37 - Altri Sport Live" },
+      { id: "p38_39", label: "Pag. 38-39 - Guida TV Oggi" },
+      { id: "p40", label: "Pag. 40 - Serie TV" },
+      { id: "p41", label: "Pag. 41 - Film Streaming" },
+      { id: "p42", label: "Pag. 42 - Film al Cinema" },
+      { id: "p43", label: "Pag. 43 - Oroscopo, Meteo & Santo" }
+    ];
+
+    let datiGiornale = null;
+
+    function renderMenu(activeId) {
+      const nav = document.getElementById("menu-pagine");
+      nav.innerHTML = INDICE_PAGINE.map(p =>
+        `<button class="${p.id === activeId ? 'active' : ''}" onclick="apriPagina('${p.id}')">${p.label}</button>`
+      ).join("");
+    }
+
+    function renderMediaCards(lista) {
+      if (!lista || !lista.length) return "<p>Nessun dato disponibile.</p>";
+      return `<div class="media-grid">` + lista.map(m => `
+        <div class="media-card">
+          <span class="badge-voto">Voto: ${m.voto}/10</span>
+          <h3>${m.titolo}</h3>
+          <small>Uscita: ${m.data || 'N.D.'}</small>
+          <p>${m.trama}</p>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function apriPagina(id) {
+      renderMenu(id);
+      const box = document.getElementById("contenuto-pagina");
+      if (!datiGiornale) return;
+
+      const { ai, intrattenimento, meteo } = datiGiornale;
+
+      if (id === "p1") {
+        box.innerHTML = `
+          <div class="page-header"><span>Pagina 1</span><span>Primo Piano</span></div>
+          <div class="kicker">${ai.prima_pagina.occhiello}</div>
+          <h2 class="headline">${ai.prima_pagina.titolo_principale}</h2>
+          <div class="columns">
+            <div><p style="font-size:1.1rem; line-height:1.6;">${ai.prima_pagina.editoriale}</p></div>
+            <aside class="box-spalla">
+              <h3>In Breve</h3>
+              <ul>${(ai.prima_pagina.spalla || []).map(s => `<li>${s}</li>`).join("")}</ul>
+            </aside>
+          </div>`;
+      } else if (id === "p10_11") {
+        box.innerHTML = `
+          <div class="page-header"><span>Pagine 10 - 11</span><span>Pianeta Juventus</span></div>
+          <h2 class="headline">${ai.juventus.titolo}</h2>
+          <p style="font-size:1.1rem; line-height:1.6;">${ai.juventus.articolo}</p>
+          <div class="box-spalla">
+            <h3>Dal Campo & Mercato</h3>
+            <ul>${(ai.juventus.indiscrezioni || []).map(i => `<li>${i}</li>`).join("")}</ul>
+          </div>`;
+      } else if (id === "p12_13") {
+        box.innerHTML = `
+          <div class="page-header"><span>Pagine 12 - 13</span><span>Nazionale Italiana</span></div>
+          <h2 class="headline">${ai.nazionale.titolo}</h2>
+          <p style="font-size:1.1rem; line-height:1.6;">${ai.nazionale.articolo}</p>`;
+      } else if (id === "p40") {
+        box.innerHTML = `<div class="page-header"><span>Pagina 40</span><span>Serie TV & Gradimento</span></div>` + renderMediaCards(intrattenimento.serie_tv);
+      } else if (id === "p41") {
+        box.innerHTML = `<div class="page-header"><span>Pagina 41</span><span>Film in Streaming</span></div>` + renderMediaCards(intrattenimento.film_streaming);
+      } else if (id === "p42") {
+        box.innerHTML = `<div class="page-header"><span>Pagina 42</span><span>Al Cinema</span></div>` + renderMediaCards(intrattenimento.film_cinema);
+      } else if (id === "p43") {
+        box.innerHTML = `
+          <div class="page-header"><span>Pagina 43</span><span>Almanacco & Meteo</span></div>
+          <h2>Previsioni Meteo di Oggi</h2>
+          <p>Temperatura Minima: <strong>${meteo.min}°C</strong> | Massima: <strong>${meteo.max}°C</strong> | Probabilità Pioggia: <strong>${meteo.pioggia}%</strong></p>
+          <p><em>Sezione Oroscopo e Santo del giorno pronta per il prossimo modulo Python.</em></p>`;
+      } else {
+        const info = INDICE_PAGINE.find(x => x.id === id);
+        box.innerHTML = `
+          <div class="page-header"><span>${info.label}</span><span>Modulo Dati Sportivi</span></div>
+          <h2>${info.label}</h2>
+          <p>Questa sezione è già impaginata nell'indice e verrà popolata con classifiche, risultati e calendari nel prossimo step di integrazione API sportive.</p>`;
+      }
+    }
+
+    fetch("dati_giornale.json")
+      .then(r => r.json())
+      .then(data => {
+        datiGiornale = data;
+        document.getElementById("data-aggiornamento").textContent = "Edizione aggiornata al: " + data.aggiornamento;
+        document.getElementById("meteo-bar").textContent = `Meteo: ${data.meteo.min}° / ${data.meteo.max}°C`;
+        apriPagina("p1");
+      })
+      .catch(() => {
+        renderMenu("p1");
+        document.getElementById("contenuto-pagina").innerHTML = "<p>In attesa della prima esecuzione di GitHub Actions per generare i dati.</p>";
+      });
+  </script>
+</body>
+</html>
