@@ -1,19 +1,19 @@
 {
-  "aggiornamento": "08/12/2026 06:23",
+  "aggiornamento": "09/12/2026 07:04",
   "meteo": {
-    "min": -5.1,
-    "max": 4.6,
+    "min": -0.5,
+    "max": 6.8,
     "pioggia": 0
   },
   "ai": {
     "prima_pagina": {
-      "titolo_principale": "Edizione Sportiva del 08/12/2026",
+      "titolo_principale": "Edizione Sportiva del 09/12/2026",
       "occhiello": "Primo Piano",
       "editoriale": "Aggiornamento sulle principali notizie sportive della giornata.",
       "spalla": [
-        "Notizie calciomercato - il live di oggi, 12 agosto · Gazzetta.it",
-        "📰 Tennis: tutte le news 🛑 Notizie dell'ultim'ora",
-        "Sport in TV oggi, venerdì 4 dicembre 2026: orari e canali di calcio, tennis e motori "
+        "Sport oggi in tv, la programmazione di sabato 12 settembre 2026: serie A, Gp F1 e Mot",
+        "Sport in TV oggi, venerdì 4 dicembre 2026: orari e canali di calcio, tennis e motori ",
+        "Sport in TV oggi, sabato 5 dicembre 2026: orari e canali di calcio, motori e basket -"
       ]
     },
     "juventus": {
@@ -23,8 +23,8 @@
           "occhiello": "Campo & Squadra",
           "titolo": "Ultime novità in casa Juventus",
           "paragrafi": [
-            "definitiva del reparto offensivo; completamento della rosa negli ultimi giorni di mercato. 🧠 Il punto chiave La Juventus sembra avere già una base competitiva, ma Spalletti stesso ha lasciato intendere che la squadra nec",
-            "Nonostante le voci sul possibile acquisto di un centrocampista Allegri ha chiuso il mercato della Juventus: \"Ne ho già tanti e bravi\". Il 26enne portiere di Latina, dopo quella contro il Bologna, questa sera otterrà nuov"
+            "Juventus 2026: mercato mirato o rivoluzione in vista?\nTra i pali, Mattia Perin dovrebbe essere confermato per affidabilità ed esperienza. Restano invece forti dubbi su Michele Di Gregorio, che nelle ultime uscite non ha ",
+            "Juve all'esame Valencia: Dybala uomo Champions\nPanchina per Chiellini, Cancelo, Szczesny e Dybala: titolari Cuadrado e De Sciglio. Nella SPAL Antenucci e Petagna in attacco, Kurtic c'è. La capolista Juventus ospita la SP"
           ]
         }
       ],
@@ -37,8 +37,8 @@
           "occhiello": "Azzurri",
           "titolo": "Quadro e notizie sulla Nazionale Italiana",
           "paragrafi": [
-            "Culturapunto Rapporto del mattino Italiano CulturaPunto.it Culturapunto Rapporto del mattino Blog Economia Locale Mondo Politica Tecnologia Calcio Nazionale Italiana: partite, convocati e ultime notizie Giorgio Marco Rom",
-            "Fonte: FIGC, federazione calcistica italiana. Fatti confermati e zone d’ombra Fatti confermati L’Italia ha vinto 4 Mondiali e 2 Europei (FIGC) Roberto Mancini è il commissario tecnico (Il Post) La Nazionale gioca la Nati"
+            "Calcio nazionale italiana: notizie, formazione e partite 2026 Cosa succede oggi nella nazionale italiana di calcio? Eventi in programma per la Nazionale oggi\n* Nella giornata di oggi è prevista una conferenza stampa di M",
+            "Calcio Nazionale Italiana: partite, convocati e ultime notizie Quali sono i convocati della Nazionale italiana oggi? Lista aggiornata dei giocatori convocati\n* Portieri (4): Elia Caprile, Marco Carnesecchi, Gianluigi Don"
           ]
         }
       ]
@@ -47,37 +47,37 @@
       "europa_league": {
         "ultimi_risultati": [
           {
+            "casa": "Europa Conference League in Diretta [LIVE]",
+            "ospite": "Europa Conference League in diretta - Risultati delle p",
+            "gol_casa": "-",
+            "gol_ospite": "-",
+            "data": "09/12/2026"
+          },
+          {
             "casa": "Europa League e Conference: i risultati de",
-            "ospite": "La classifica di Conference League dopo la prima giorna",
+            "ospite": "Conference League, tutti i risultati della prima giorna",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "casa": "Risultati Europa Conference League in Dire",
-            "ospite": "Qualificazione Qualificati attuali dal Conference Leagu",
+            "casa": "Conference League 2026/27: news, risultati",
+            "ospite": "Tutti gli scenari: Juve a un passo dagli ottavi. Milan ",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
-          },
-          {
-            "casa": "Classifica Conference League 2026/2027 · S",
-            "ospite": "· 12 · · Copenaghen · 7 · 4 · 2 · 1 · 1 · 7 · 5 · 2 · C",
-            "gol_casa": "-",
-            "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           }
         ],
         "prossime_partite": [
           {
-            "casa": "Europa League e Conference: i risultati delle italiane ",
+            "casa": "Europa Conference League in Diretta [LIVE] : Risultati ",
             "ospite": "Calendario / Aggiornamento",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "casa": "Risultati Europa Conference League in Diretta · LiveSco",
+            "casa": "Europa League e Conference: i risultati delle italiane ",
             "ospite": "Calendario / Aggiornamento",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -85,37 +85,37 @@
       "conference_league": {
         "ultimi_risultati": [
           {
+            "casa": "Europa Conference League in Diretta [LIVE]",
+            "ospite": "Europa Conference League in diretta - Risultati delle p",
+            "gol_casa": "-",
+            "gol_ospite": "-",
+            "data": "09/12/2026"
+          },
+          {
             "casa": "Europa League e Conference: i risultati de",
-            "ospite": "La classifica di Conference League dopo la prima giorna",
+            "ospite": "Conference League, tutti i risultati della prima giorna",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "casa": "Risultati Europa Conference League in Dire",
-            "ospite": "Qualificazione Qualificati attuali dal Conference Leagu",
+            "casa": "Conference League 2026/27: news, risultati",
+            "ospite": "Tutti gli scenari: Juve a un passo dagli ottavi. Milan ",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
-          },
-          {
-            "casa": "Classifica Conference League 2026/2027 · S",
-            "ospite": "· 12 · · Copenaghen · 7 · 4 · 2 · 1 · 1 · 7 · 5 · 2 · C",
-            "gol_casa": "-",
-            "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           }
         ],
         "prossime_partite": [
           {
-            "casa": "Europa League e Conference: i risultati delle italiane ",
+            "casa": "Europa Conference League in Diretta [LIVE] : Risultati ",
             "ospite": "Calendario / Aggiornamento",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "casa": "Risultati Europa Conference League in Diretta · LiveSco",
+            "casa": "Europa League e Conference: i risultati delle italiane ",
             "ospite": "Calendario / Aggiornamento",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -125,37 +125,37 @@
       "serie_b": {
         "ultimi_risultati": [
           {
-            "casa": "Calendario e risultati Serie B Calcio",
-            "ospite": "Calendario Serie B La prossima partita della Serie B sa",
+            "casa": "Risultati Serie B e Diretta Gol: classific",
+            "ospite": "Risultati Serie B in diretta: partite di oggi e classif",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "casa": "Classifica Serie A, B e C 2026: punti, for",
-            "ospite": "Dati aggiornati alle 15:33 (ora italiana). Orari e cana",
+            "casa": "Serie B, la classifica 2026 2027 aggiornat",
+            "ospite": "Serie B, la classifica 2026-2027: il Benevento supera i",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
             "casa": "Pronostici Serie B - Pronostici e quote su",
-            "ospite": "Noi di Livetipsportal.com sappiamo quanto la serie cade",
+            "ospite": "Pronostici Serie B sulle prossime partite: Italia Itali",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           }
         ],
         "prossime_partite": [
           {
-            "casa": "Calendario e risultati Serie B Calcio",
+            "casa": "Risultati Serie B e Diretta Gol: classifica e partite d",
             "ospite": "Calendario / Aggiornamento",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "casa": "Classifica Serie A, B e C 2026: punti, forma, marcatori",
+            "casa": "Serie B, la classifica 2026 2027 aggiornata dopo la qui",
             "ospite": "Calendario / Aggiornamento",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -163,37 +163,37 @@
       "reggina": {
         "ultimi_risultati": [
           {
-            "casa": "Serie D girone I 2026/27, risultati e clas",
-            "ospite": "La Reggina Riprende la Fuga, il Licata Supera il Siracu",
+            "casa": "Serie D: Reggina, vittoria pesante e Vibon",
+            "ospite": "Serie D: Reggina, vittoria pesante e Vibonese più vicin",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "casa": "Serie D: Reggina, vittoria pesante e Vibon",
-            "ospite": "Athletic Palermo – Ragusa 3-1 Gela – Nissa 1-1 Licata –",
+            "casa": "Serie D girone I 2026/27, risultati e clas",
+            "ospite": "Serie D girone I 2026/27, risultati e classifica 8ª gio",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
             "casa": "LE PAGELLE DELLA REGGINA - Rosario Girasol",
-            "ospite": "CLASSIFICA · · · · --- · · Reggina · 23 · · · Sambiase ",
+            "ospite": "CLASSIFICA · · · · --- · --- · · Reggina · 23 · · Sambi",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           }
         ],
         "prossime_partite": [
           {
-            "casa": "Serie D girone I 2026/27, risultati e classifica 8ª gio",
-            "ospite": "Calendario / Aggiornamento",
-            "data": "08/12/2026"
-          },
-          {
             "casa": "Serie D: Reggina, vittoria pesante e Vibonese più vicin",
             "ospite": "Calendario / Aggiornamento",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
+          },
+          {
+            "casa": "Serie D girone I 2026/27, risultati e classifica 8ª gio",
+            "ospite": "Calendario / Aggiornamento",
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -202,37 +202,37 @@
         "girone_a": {
           "ultimi_risultati": [
             {
-              "casa": "Serie C 2026-27 - Risultati dei 3 gironi e",
-              "ospite": "GIRONE A AGGIORNA I RISULTATI IN TEMPO REALE AGGIORNA I",
+              "casa": "Classifica Serie A, B e C 2026: punti, for",
+              "ospite": "Classifica Serie A, B e C aggiornata in tempo reale Cla",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
             },
             {
-              "casa": "Classifica Serie A, B e C 2026: punti, for",
-              "ospite": "Classifica calcolata dai risultati delle partite giocat",
+              "casa": "Serie C [LIVE] - I risultati di SuperCoppa",
+              "ospite": "Il calendario, i risultati, i marcatori e le classifich",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
             },
             {
               "casa": "Serie C, girone C: risultati di oggi, clas",
-              "ospite": "Savoia – 12 punti Cosenza – 10 punti Crotone – 1 punto ",
+              "ospite": "Scafatese – 21 punti Audace Cerignola – 20 punti Inter ",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
             }
           ],
           "prossime_partite": [
             {
-              "casa": "Serie C 2026-27 - Risultati dei 3 gironi e classifiche ",
-              "ospite": "Calendario / Aggiornamento",
-              "data": "08/12/2026"
-            },
-            {
               "casa": "Classifica Serie A, B e C 2026: punti, forma, marcatori",
               "ospite": "Calendario / Aggiornamento",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
+            },
+            {
+              "casa": "Serie C [LIVE] - I risultati di SuperCoppa e dei play o",
+              "ospite": "Calendario / Aggiornamento",
+              "data": "09/12/2026"
             }
           ],
           "classifica": []
@@ -240,37 +240,37 @@
         "girone_b": {
           "ultimi_risultati": [
             {
-              "casa": "Serie C 2026-27 - Risultati dei 3 gironi e",
-              "ospite": "GIRONE A AGGIORNA I RISULTATI IN TEMPO REALE AGGIORNA I",
+              "casa": "Classifica Serie A, B e C 2026: punti, for",
+              "ospite": "Classifica Serie A, B e C aggiornata in tempo reale Cla",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
             },
             {
-              "casa": "Classifica Serie A, B e C 2026: punti, for",
-              "ospite": "Classifica calcolata dai risultati delle partite giocat",
+              "casa": "Serie C [LIVE] - I risultati di SuperCoppa",
+              "ospite": "Il calendario, i risultati, i marcatori e le classifich",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
             },
             {
               "casa": "Serie C, girone C: risultati di oggi, clas",
-              "ospite": "Savoia – 12 punti Cosenza – 10 punti Crotone – 1 punto ",
+              "ospite": "Scafatese – 21 punti Audace Cerignola – 20 punti Inter ",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
             }
           ],
           "prossime_partite": [
             {
-              "casa": "Serie C 2026-27 - Risultati dei 3 gironi e classifiche ",
-              "ospite": "Calendario / Aggiornamento",
-              "data": "08/12/2026"
-            },
-            {
               "casa": "Classifica Serie A, B e C 2026: punti, forma, marcatori",
               "ospite": "Calendario / Aggiornamento",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
+            },
+            {
+              "casa": "Serie C [LIVE] - I risultati di SuperCoppa e dei play o",
+              "ospite": "Calendario / Aggiornamento",
+              "data": "09/12/2026"
             }
           ],
           "classifica": []
@@ -278,37 +278,37 @@
         "girone_c": {
           "ultimi_risultati": [
             {
-              "casa": "Serie C 2026-27 - Risultati dei 3 gironi e",
-              "ospite": "GIRONE A AGGIORNA I RISULTATI IN TEMPO REALE AGGIORNA I",
+              "casa": "Classifica Serie A, B e C 2026: punti, for",
+              "ospite": "Classifica Serie A, B e C aggiornata in tempo reale Cla",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
             },
             {
-              "casa": "Classifica Serie A, B e C 2026: punti, for",
-              "ospite": "Classifica calcolata dai risultati delle partite giocat",
+              "casa": "Serie C [LIVE] - I risultati di SuperCoppa",
+              "ospite": "Il calendario, i risultati, i marcatori e le classifich",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
             },
             {
               "casa": "Serie C, girone C: risultati di oggi, clas",
-              "ospite": "Savoia – 12 punti Cosenza – 10 punti Crotone – 1 punto ",
+              "ospite": "Scafatese – 21 punti Audace Cerignola – 20 punti Inter ",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
             }
           ],
           "prossime_partite": [
             {
-              "casa": "Serie C 2026-27 - Risultati dei 3 gironi e classifiche ",
-              "ospite": "Calendario / Aggiornamento",
-              "data": "08/12/2026"
-            },
-            {
               "casa": "Classifica Serie A, B e C 2026: punti, forma, marcatori",
               "ospite": "Calendario / Aggiornamento",
-              "data": "08/12/2026"
+              "data": "09/12/2026"
+            },
+            {
+              "casa": "Serie C [LIVE] - I risultati di SuperCoppa e dei play o",
+              "ospite": "Calendario / Aggiornamento",
+              "data": "09/12/2026"
             }
           ],
           "classifica": []
@@ -317,29 +317,29 @@
       "basket_serie_a": {
         "ultimi_risultati": [
           {
-            "evento": "LBA 8ª giornata · Risultati, classifica e prossimo turno - Sportando",
-            "esito": "Risultati UNA Hotels Reggio Emilia – Openjobmetis Varese 84-99 BC Roma – Tezenis Verona 88-89 N...",
-            "data": "08/12/2026"
+            "evento": "LBA, Serie A basket, 9ª giornata: Virtus prima, cadono Milano e Venezia",
+            "esito": "LBA Serie A, i risultati della 9ª giornata: Virtus Bologna in vetta, cadono Napoli, Milano e Ve...",
+            "data": "09/12/2026"
           },
           {
             "evento": "LBA Serie A · Calendario, risultati della 9^ giornata, classifica",
-            "esito": "· · · · · · · · · · ------------ · Pos. · Squadra · Punti · G · V · P · PF · PS · Diff. · · 1 ·...",
-            "data": "08/12/2026"
+            "esito": "Classifica LBA Serie A – 9ª giornata · · · · · · · · · · · --- · --- · --- · --- · --- · --- · ...",
+            "data": "09/12/2026"
           },
           {
             "evento": "LBA, Serie A basket, 7ª giornata: Napoli e Virtus Bologna in vetta",
-            "esito": "LBA LBA Serie A, i risultati della 7ª giornata: Napoli e Virtus in testa, Milano vince in attes...",
-            "data": "08/12/2026"
+            "esito": "LBA Serie A, i risultati della 7ª giornata: Napoli e Virtus in testa, Milano vince in attesa di...",
+            "data": "09/12/2026"
           }
         ],
         "prossime_gare": [
           {
-            "evento": "Aggiornamento: LBA 8ª giornata · Risultati, classifica e prossimo turno - Sportando",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: LBA, Serie A basket, 9ª giornata: Virtus prima, cadono Milano e Venezia",
+            "data": "09/12/2026"
           },
           {
             "evento": "Aggiornamento: LBA Serie A · Calendario, risultati della 9^ giornata, classifica",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -347,29 +347,29 @@
       "eurolega": {
         "ultimi_risultati": [
           {
-            "evento": "Eurolega Risultati in Diretta » Partite Oggi, Calendario, Livescore e Statistich",
-            "esito": "· · 7 · Image 146: KK PARTIZAN BEOGRAD NIS KK PARTIZAN BEOGRAD NIS · 15 · 9 · 6 · 0.60 · · 8 · ...",
-            "data": "08/12/2026"
-          },
-          {
             "evento": "Eurolega in Diretta [LIVE] : Risultati Basket Europa in tempo reale",
-            "esito": "· Squadra · % · G · V · P · Serie · · --------- · 1 · Olympiacos · 0.8 · 15 · 12 · 3 · 5 · · 2 ...",
-            "data": "08/12/2026"
+            "esito": "Eurolega in diretta - Risultati delle partite in tempo reale (Basket Europa) Classifica Euroleg...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Europei atletica: programma di oggi 12 agosto e risultati · Gazzetta.it",
-            "esito": "BASKET Notizie Basket italiano NBA Eurolega Altre Competizioni BASKET ITALIANO Notizie Serie A ...",
-            "data": "08/12/2026"
+            "evento": "Eurolega Risultati in Diretta » Partite Oggi, Calendario, Livescore e Statistich",
+            "esito": "Eurolega Risultati in Diretta » Partite Oggi, Calendario, Livescore e Statistiche\nCampionati pe...",
+            "data": "09/12/2026"
+          },
+          {
+            "evento": "Risultati Eurolega Ieri - Tabellini Partite Eurolega di Ieri (basket Europa)",
+            "esito": "Risultati Eurolega ieri e partite (Basket Europa) Classifica Eurolega · Squadra · % · G · V · P...",
+            "data": "09/12/2026"
           }
         ],
         "prossime_gare": [
           {
-            "evento": "Aggiornamento: Eurolega Risultati in Diretta » Partite Oggi, Calendario, Livescore e Stati",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Eurolega in Diretta [LIVE] : Risultati Basket Europa in tempo reale",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Aggiornamento: Eurolega in Diretta [LIVE] : Risultati Basket Europa in tempo reale",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Eurolega Risultati in Diretta » Partite Oggi, Calendario, Livescore e Stati",
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -378,28 +378,28 @@
         "ultimi_risultati": [
           {
             "evento": "Classifica WTA 2026 e notizie tennis femminile · Intesa Sanpaolo",
-            "esito": "· · · · · · ------ · Classifica WTA · Variazione · Giocatrice · Tornei · Punti · · 1 · 0 · Elen...",
-            "data": "08/12/2026"
+            "esito": "Classifica WTA: Rybakina n.1 a fine stagione, Anisimova fuori dalla top20 La classifica WTA di ...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Classifica ATP e WTA Live - Youaretennis",
-            "esito": "ATP · WTA Classifica ATP e WTA Live Ranking aggiornato in tempo reale, punti live durante i tor...",
-            "data": "08/12/2026"
+            "evento": "Ranking Tennis ATP e WTA: come funziona la classifica e i punti assegnati nei to",
+            "esito": "Ranking Tennis ATP e WTA: come si assegnano i punti per la classifica Punti per il ranking ATP ...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Tornei di tennis 2026: vincitori e risultati degli italiani",
-            "esito": "La stagione I tornei del 2026 Nella stagione 2026 ESPN registra 160 tornei ATP e WTA già conclu...",
-            "data": "08/12/2026"
+            "evento": "Risultati Tennis, Classifiche ATP & WTA & H2H · All Football",
+            "esito": "Risultati tennis, classifiche ATP & WTA Ultimi risultati tennis (35)\n- Mirra Andreeva 2-0 Diana...",
+            "data": "09/12/2026"
           }
         ],
         "prossime_gare": [
           {
             "evento": "Aggiornamento: Classifica WTA 2026 e notizie tennis femminile · Intesa Sanpaolo",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "evento": "Aggiornamento: Classifica ATP e WTA Live - Youaretennis",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Ranking Tennis ATP e WTA: come funziona la classifica e i punti assegnati n",
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -408,28 +408,28 @@
         "ultimi_risultati": [
           {
             "evento": "Risultati classifiche gare ciclismo - Prossime gare ciclismo",
-            "esito": "Luglio Giugno Maggio Aprile Marzo Anno 2011 Ottobre Settembre Agosto Luglio Giugno Maggio April...",
-            "data": "08/12/2026"
+            "esito": "home scrivi alla redazione collabora con noi contattaci OGNI GIOVEDÌ ORE 20,45 SU TELECHIARA E ...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Prossime Gare dal 12 agosto al 17 agosto 2026 – Ciclocolor Blog: Ciclismo in Ita",
-            "esito": "bici da ciclocross con classifica unica). Org: ASD-APS Cicloclub Estense – UISP. Info: Luigi 34...",
-            "data": "08/12/2026"
+            "evento": "Risultati Gare Strada - Federazione Ciclistica Italiana",
+            "esito": "RISULTATI GARE CICLISMO SU STRADA\n2026-09-12 - 19 COPPA DI SERA ESORDIENTI1 2026-09-12 - TRENTI...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Prossime Gare dal 4 Dicembre al 10 Dicembre – Ciclocolor Blog: Ciclismo in Itali",
-            "esito": "8/12 a Buttapietra (VR): ”1° Gran Premio CX Fidas – Buttapietra Cycling Team”,”11ª prova del 38...",
-            "data": "08/12/2026"
+            "evento": "Risultati Mondiali di Ciclismo 2026 oggi: classifica LIVE, tutte le gare in temp",
+            "esito": "Campionati del mondo di ciclismo su strada 2026: risultati, ordine d'arrivo e classifiche LIVE\n...",
+            "data": "09/12/2026"
           }
         ],
         "prossime_gare": [
           {
             "evento": "Aggiornamento: Risultati classifiche gare ciclismo - Prossime gare ciclismo",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "evento": "Aggiornamento: Prossime Gare dal 12 agosto al 17 agosto 2026 – Ciclocolor Blog: Ciclismo i",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Risultati Gare Strada - Federazione Ciclistica Italiana",
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -437,29 +437,29 @@
       "motogp": {
         "ultimi_risultati": [
           {
-            "evento": "Risultati & Classifica Gara MotoGP Italia 2026 · motogpmugello.com",
-            "esito": "1° – Marco Bezzecchi (Aprilia) 2° – Jorge Martin (Aprilia) +3.559 3° – Francesco Bagnaia (Ducat...",
-            "data": "08/12/2026"
-          },
-          {
-            "evento": "La classifica MotoGP oggi dopo il Gp Silverstone (Gran Bretagna) 2026 · Sky Spor",
-            "esito": "24 foto Jorge Martin vince la Sprint Race di Silverstone e porta a 17 punti il vantaggio su Ogu...",
-            "data": "08/12/2026"
+            "evento": "Risultati e Classifica Gara MotoGP Americhe 2026 · motogpmugello.com",
+            "esito": "12° – Brad Binder (KTM) +22.062 13° – Diogo Moreira (Honda) +22.201 14° – Franco Morbidelli (Du...",
+            "data": "09/12/2026"
           },
           {
             "evento": "MotoGP 2026: risultati, calendari e classifica Moto2, Moto3 e SBK - Quotidiano M",
             "esito": "Nella Sprint prendono punti i primi nove, con 12 punti al vincitore e poi 9, 7, 6, 5, 4, 3, 2 e...",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
+          },
+          {
+            "evento": "MotoGP 2026 - classifiche e risultati",
+            "esito": "Classifica Piloti · Pos · Pilota · Punti · · · · · · · · · · · · · · · · · · · · · · · · --- · ...",
+            "data": "09/12/2026"
           }
         ],
         "prossime_gare": [
           {
-            "evento": "Aggiornamento: Risultati & Classifica Gara MotoGP Italia 2026 · motogpmugello.com",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Risultati e Classifica Gara MotoGP Americhe 2026 · motogpmugello.com",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Aggiornamento: La classifica MotoGP oggi dopo il Gp Silverstone (Gran Bretagna) 2026 · Sky",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: MotoGP 2026: risultati, calendari e classifica Moto2, Moto3 e SBK - Quotidi",
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -467,29 +467,29 @@
       "sci_alpino": {
         "ultimi_risultati": [
           {
-            "evento": "Sci alpino oggi: gare in programma, risultati live, news su OA Sport",
-            "esito": "In classifica generale di Coppa del Mondo, invece, al momento, guida il brasiliano Lucas Pinhei...",
-            "data": "08/12/2026"
+            "evento": "Sci Alpino in cifre - Statistiche della Coppa del Mondo",
+            "esito": "Classifica aggiornata alla Coppa del Mondo 2026 · Pos · Nazione · ALL · DH · SG · GS · SL · KB ...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Classifica Coppa del Mondo sci alpino femminile 2026: vince Mikaela Shiffrin! A ",
-            "esito": "Mikaela Shiffrin Mikaela Shiffrin vince la classifica generale della Coppa del Mondo di sci alp...",
-            "data": "08/12/2026"
+            "evento": "Sci alpino oggi: gare in programma, risultati live, news su OA Sport",
+            "esito": "Il detentore della Sfera di Cristallo ha vinto di forza sulla pista Birds of Prey e si è portat...",
+            "data": "09/12/2026"
           },
           {
             "evento": "Coppa del Mondo di sci alpino 2026 - Wikipedia",
-            "esito": "· Pos. · Nome · Nazione · Punti · ------ · · 1 · Atle Lie McGrath · Norvegia (bandiera) Norvegi...",
-            "data": "08/12/2026"
+            "esito": "Coppa del Mondo di sci alpino 2026 Uomini Classifiche\nmodifica wikitesto] · Pos. · Nome · Nazio...",
+            "data": "09/12/2026"
           }
         ],
         "prossime_gare": [
           {
-            "evento": "Aggiornamento: Sci alpino oggi: gare in programma, risultati live, news su OA Sport",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Sci Alpino in cifre - Statistiche della Coppa del Mondo",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Aggiornamento: Classifica Coppa del Mondo sci alpino femminile 2026: vince Mikaela Shiffri",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Sci alpino oggi: gare in programma, risultati live, news su OA Sport",
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -497,29 +497,29 @@
       "biathlon": {
         "ultimi_risultati": [
           {
-            "evento": "Coppa del Mondo di biathlon: tutte le gare e le date 2026/2027",
-            "esito": "· Data · Stazione sciistica · Paese · Discipline · ------ · · 24.11. – 29.11.2026 · Kontiolahti...",
-            "data": "08/12/2026"
+            "evento": "Coppa del Mondo di biathlon 2026 - Wikipedia",
+            "esito": "Coppa del Mondo di biathlon 2026 Uomini Classifiche\nmodifica wikitesto] · Pos. · Nazione · Punt...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Risultati Biathlon LIVE a Hochfilzen Coppa del mondo 2026 / 2027: gare e classif",
-            "esito": "Coppa del mondo di biathlon 2026/27 a Hochfilzen LIVE: risultati, ordine di arrivo e aggiorname...",
-            "data": "08/12/2026"
+            "evento": "Biathlon, Coppa del Mondo, Vittozzi rientra e va a podio: terza nella sprint di ",
+            "esito": "Non avrebbe potuto esserci rientro migliore per Lisa Vittozzi, che con una super prestazione al...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Biathlon Azzurro: notizie, risultati e classifiche del biathlon",
-            "esito": "<!--THE END--> 1. 10L. VittozziLisa VittozziITA64 pt Dopo 2 gare su 21 Coppa del Mondo · Genera...",
-            "data": "08/12/2026"
+            "evento": "Risultati Biathlon: Italia seconda nella staffetta femminile 4x6km",
+            "esito": "Biathlon, la staffetta femminile azzurra seconda in Coppa del mondo a Ruhpolding dietro solo al...",
+            "data": "09/12/2026"
           }
         ],
         "prossime_gare": [
           {
-            "evento": "Aggiornamento: Coppa del Mondo di biathlon: tutte le gare e le date 2026/2027",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Coppa del Mondo di biathlon 2026 - Wikipedia",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Aggiornamento: Risultati Biathlon LIVE a Hochfilzen Coppa del mondo 2026 / 2027: gare e cl",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Biathlon, Coppa del Mondo, Vittozzi rientra e va a podio: terza nella sprin",
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -527,29 +527,29 @@
       "nuoto": {
         "ultimi_risultati": [
           {
-            "evento": "Europei nuoto 2026 oggi in tv: orari mercoledì 12 agosto, streaming, italiani in",
-            "esito": "18:30 semifinali 200 stile libero donne 18:40 finale 200 dorso uomini – Thomas Ceccon 18:47 fin...",
-            "data": "08/12/2026"
-          },
-          {
-            "evento": "Europei nuoto artistico e tuffi, i risultati delle gare di oggi · Sky Sport",
-            "esito": "La classifica dopo il primo round: Di Maria ultima 1. Pfeif (Germania): 70.50\n2. Bond (Gran Bre...",
-            "data": "08/12/2026"
+            "evento": "Mondiali nuoto vasca corta 2026, i risultati di oggi · Sky Sport",
+            "esito": "Mondiali nuoto vasca corta, i risultati di oggi: 4x100 Italia d'argento, bronzo Razzetti La sta...",
+            "data": "09/12/2026"
           },
           {
             "evento": "Europei di nuoto 2026, i risultati di venerdì: Taddeucci bronzo nella 3 km knock",
-            "esito": "Elisa Cosetti al terzo posto. Ricordiamo che le medaglie verranno assegnate domani sia nella ga...",
-            "data": "08/12/2026"
+            "esito": "Betlehem è medaglia d'oro!\nItaliani: Gregorio Paltrinieri 4°, Andrea Filadelli 10° TUFFI Tuffi ...",
+            "data": "09/12/2026"
+          },
+          {
+            "evento": "Home - Nuoto Pinnato - gare, record e risultati",
+            "esito": "Nuoto pinnato: gare, record e successi. Prossimi eventi\nScopri gli eventi imminenti, le princip...",
+            "data": "09/12/2026"
           }
         ],
         "prossime_gare": [
           {
-            "evento": "Aggiornamento: Europei nuoto 2026 oggi in tv: orari mercoledì 12 agosto, streaming, italia",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Mondiali nuoto vasca corta 2026, i risultati di oggi · Sky Sport",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Aggiornamento: Europei nuoto artistico e tuffi, i risultati delle gare di oggi · Sky Sport",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Europei di nuoto 2026, i risultati di venerdì: Taddeucci bronzo nella 3 km ",
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
@@ -558,36 +558,42 @@
         "ultimi_risultati": [
           {
             "evento": "Olimpiadi in cifre - Atletica leggera, medaglie, risultati e classifiche",
-            "esito": "· 10 · RUS · Russia · 26 · 28 · 25 · 79 · · 11 · ITA · Italia · 24 · 16 · 28 · 68 · · 12 · ETH ...",
-            "data": "08/12/2026"
+            "esito": "· Medagliere Atletica leggera · Oro · Argento · Bronzo · Totale · · · · --- · --- · --- · --- ·...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "Europei atletica 2026 oggi in tv: orari mercoledì 12 agosto, streaming, italiani",
-            "esito": "19.40 Decathlon, salto in alto: Dario Dester, Alberto Nonino 20.45 Lancio del martello (femmini...",
-            "data": "08/12/2026"
+            "evento": "Risultati, classifiche e comunicazioni - CSI Bologna - Centro Sportivo Italiano ",
+            "esito": "Ultime News di Atletica Campionato Provinciale di Atletica Leggera: risultati e classifiche\n* C...",
+            "data": "09/12/2026"
           },
           {
-            "evento": "FIDAL - Federazione Italiana Di Atletica Leggera",
-            "esito": "· · Giro Sabina, trionfo Todisco e Lunn Nonostante la pioggia improvvisa in un’estate torrida, ...",
-            "data": "08/12/2026"
+            "evento": "Campionati europei di atletica leggera 2026 - 800 metri piani femminili - Wikipe",
+            "esito": "Campionati europei di atletica leggera 2026 - 800 metri piani femminili Risultati Batterie di q...",
+            "data": "09/12/2026"
           }
         ],
         "prossime_gare": [
           {
             "evento": "Aggiornamento: Olimpiadi in cifre - Atletica leggera, medaglie, risultati e classifiche",
-            "data": "08/12/2026"
+            "data": "09/12/2026"
           },
           {
-            "evento": "Aggiornamento: Europei atletica 2026 oggi in tv: orari mercoledì 12 agosto, streaming, ita",
-            "data": "08/12/2026"
+            "evento": "Aggiornamento: Risultati, classifiche e comunicazioni - CSI Bologna - Centro Sportivo Ital",
+            "data": "09/12/2026"
           }
         ],
         "classifica": []
       }
     },
     "guida_tv": {
-      "sintesi": "Palinsesto sportivo del 08/12/2026",
+      "sintesi": "Palinsesto sportivo del 09/12/2026",
       "eventi": [
+        {
+          "ora": "TV / Streaming",
+          "sport": "Sport",
+          "evento": "Sport in tv oggi: programma completo e orari per sabato 12 settembre 2026 - Ilgi",
+          "canale": "Vedi programmazione"
+        },
         {
           "ora": "TV / Streaming",
           "sport": "Sport",
@@ -597,25 +603,19 @@
         {
           "ora": "TV / Streaming",
           "sport": "Sport",
+          "evento": "Calcio e Sport in Tv oggi: dove vedere in Televisione",
+          "canale": "Vedi programmazione"
+        },
+        {
+          "ora": "TV / Streaming",
+          "sport": "Sport",
           "evento": "Sport oggi in tv, la programmazione di giovedì 12 febbraio 2026: Milano Cortina ",
-          "canale": "Vedi programmazione"
-        },
-        {
-          "ora": "TV / Streaming",
-          "sport": "Sport",
-          "evento": "Sport in TV oggi, venerdì 4 dicembre 2026: orari e canali di calcio, tennis e mo",
-          "canale": "Vedi programmazione"
-        },
-        {
-          "ora": "TV / Streaming",
-          "sport": "Sport",
-          "evento": "Diretta Cremonese-Cagliari e Milan-Genoa sport in tv 8 gennaio 2026 · Gazzetta.i",
           "canale": "Vedi programmazione"
         }
       ]
     },
     "almanacco": {
-      "santo_del_giorno": "Santo del giorno (08/12/2026) — aggiornamento in corso",
+      "santo_del_giorno": "Santo del giorno (09/12/2026) — aggiornamento in corso",
       "oroscopo": "Giornata favorevole per organizzare impegni e recupero fisico. Segni di terra e acqua in evidenza."
     }
   },
@@ -979,117 +979,126 @@
     "champions": {
       "ultimi_risultati": [
         {
-          "casa": "Shaktar",
-          "ospite": "Fenerbahçe",
-          "gol_casa": 0,
-          "gol_ospite": 1,
-          "data": "25/11/2026"
-        },
-        {
-          "casa": "Sporting CP",
-          "ospite": "Man United",
-          "gol_casa": 2,
-          "gol_ospite": 2,
-          "data": "25/11/2026"
-        },
-        {
-          "casa": "Lille",
-          "ospite": "Bayern",
-          "gol_casa": 2,
-          "gol_ospite": 1,
-          "data": "25/11/2026"
-        },
-        {
-          "casa": "Club Brugge",
-          "ospite": "Liverpool",
-          "gol_casa": 0,
+          "casa": "PAE AEK",
+          "ospite": "Galatasaray",
+          "gol_casa": 3,
           "gol_ospite": 3,
-          "data": "25/11/2026"
-        },
-        {
-          "casa": "PSG",
-          "ospite": "Roma",
-          "gol_casa": 2,
-          "gol_ospite": 2,
-          "data": "25/11/2026"
-        },
-        {
-          "casa": "Atleti",
-          "ospite": "Viking",
-          "gol_casa": 2,
-          "gol_ospite": 0,
-          "data": "25/11/2026"
-        },
-        {
-          "casa": "Inter",
-          "ospite": "Stuttgart",
-          "gol_casa": 2,
-          "gol_ospite": 0,
-          "data": "25/11/2026"
-        },
-        {
-          "casa": "Slavia Praha",
-          "ospite": "Villarreal",
-          "gol_casa": 0,
-          "gol_ospite": 1,
-          "data": "25/11/2026"
-        }
-      ],
-      "prossime_partite": [
-        {
-          "casa": "Villarreal",
-          "ospite": "Sabah FK",
-          "data": "08/12/2026 17:45"
-        },
-        {
-          "casa": "Viking",
-          "ospite": "Feyenoord",
-          "data": "08/12/2026 17:45"
-        },
-        {
-          "casa": "Barça",
-          "ospite": "Man City",
-          "data": "08/12/2026 20:00"
-        },
-        {
-          "casa": "Aston Villa",
-          "ospite": "PSG",
-          "data": "08/12/2026 20:00"
-        },
-        {
-          "casa": "Bayern",
-          "ospite": "Slavia Praha",
-          "data": "08/12/2026 20:00"
-        },
-        {
-          "casa": "Napoli",
-          "ospite": "Club Brugge",
-          "data": "08/12/2026 20:00"
-        },
-        {
-          "casa": "Roma",
-          "ospite": "Sporting CP",
-          "data": "08/12/2026 20:00"
+          "data": "08/12/2026"
         },
         {
           "casa": "Man United",
           "ospite": "RB Leipzig",
-          "data": "08/12/2026 20:00"
+          "gol_casa": 1,
+          "gol_ospite": 1,
+          "data": "08/12/2026"
         },
         {
-          "casa": "PAE AEK",
-          "ospite": "Galatasaray",
-          "data": "08/12/2026 20:00"
+          "casa": "Roma",
+          "ospite": "Sporting CP",
+          "gol_casa": 0,
+          "gol_ospite": 0,
+          "data": "08/12/2026"
         },
+        {
+          "casa": "Napoli",
+          "ospite": "Club Brugge",
+          "gol_casa": 2,
+          "gol_ospite": 1,
+          "data": "08/12/2026"
+        },
+        {
+          "casa": "Bayern",
+          "ospite": "Slavia Praha",
+          "gol_casa": 3,
+          "gol_ospite": 5,
+          "data": "08/12/2026"
+        },
+        {
+          "casa": "Aston Villa",
+          "ospite": "PSG",
+          "gol_casa": 1,
+          "gol_ospite": 1,
+          "data": "08/12/2026"
+        },
+        {
+          "casa": "Barça",
+          "ospite": "Man City",
+          "gol_casa": 2,
+          "gol_ospite": 1,
+          "data": "08/12/2026"
+        },
+        {
+          "casa": "Viking",
+          "ospite": "Feyenoord",
+          "gol_casa": 3,
+          "gol_ospite": 2,
+          "data": "08/12/2026"
+        }
+      ],
+      "prossime_partite": [
         {
           "casa": "Real Betis",
           "ospite": "Como 1907",
           "data": "09/12/2026 17:45"
+        },
+        {
+          "casa": "Sl. Bratislava",
+          "ospite": "Shaktar",
+          "data": "09/12/2026 17:45"
+        },
+        {
+          "casa": "Arsenal",
+          "ospite": "Real Madrid",
+          "data": "09/12/2026 20:00"
+        },
+        {
+          "casa": "Dortmund",
+          "ospite": "Inter",
+          "data": "09/12/2026 20:00"
+        },
+        {
+          "casa": "PSV",
+          "ospite": "Atleti",
+          "data": "09/12/2026 20:00"
+        },
+        {
+          "casa": "Liverpool",
+          "ospite": "Porto",
+          "data": "09/12/2026 20:00"
+        },
+        {
+          "casa": "RC Lens",
+          "ospite": "Bodø/Glimt",
+          "data": "09/12/2026 20:00"
+        },
+        {
+          "casa": "LASK",
+          "ospite": "Fenerbahçe",
+          "data": "09/12/2026 20:00"
+        },
+        {
+          "casa": "Stuttgart",
+          "ospite": "Lille",
+          "data": "09/12/2026 20:00"
+        },
+        {
+          "casa": "Bodø/Glimt",
+          "ospite": "Atleti",
+          "data": "19/01/2027 17:45"
         }
       ],
       "classifica": [
         {
           "pos": 1,
+          "squadra": "Barça",
+          "pg": 6,
+          "v": 5,
+          "p": 0,
+          "s": 1,
+          "pt": 15
+        },
+        {
+          "pos": 2,
           "squadra": "Real Madrid",
           "pg": 5,
           "v": 5,
@@ -1098,26 +1107,17 @@
           "pt": 15
         },
         {
-          "pos": 2,
-          "squadra": "PSG",
-          "pg": 5,
-          "v": 4,
-          "p": 1,
-          "s": 0,
-          "pt": 13
-        },
-        {
           "pos": 3,
-          "squadra": "Como 1907",
-          "pg": 5,
+          "squadra": "PSG",
+          "pg": 6,
           "v": 4,
-          "p": 0,
-          "s": 1,
-          "pt": 12
+          "p": 2,
+          "s": 0,
+          "pt": 14
         },
         {
           "pos": 4,
-          "squadra": "Barça",
+          "squadra": "Como 1907",
           "pg": 5,
           "v": 4,
           "p": 0,
@@ -1153,24 +1153,33 @@
         },
         {
           "pos": 8,
-          "squadra": "Man City",
-          "pg": 5,
+          "squadra": "Sporting CP",
+          "pg": 6,
           "v": 3,
-          "p": 1,
+          "p": 2,
           "s": 1,
-          "pt": 10
+          "pt": 11
         },
         {
           "pos": 9,
-          "squadra": "Sporting CP",
-          "pg": 5,
+          "squadra": "Aston Villa",
+          "pg": 6,
           "v": 3,
           "p": 1,
-          "s": 1,
+          "s": 2,
           "pt": 10
         },
         {
           "pos": 10,
+          "squadra": "Man City",
+          "pg": 6,
+          "v": 3,
+          "p": 1,
+          "s": 2,
+          "pt": 10
+        },
+        {
+          "pos": 11,
           "squadra": "Dortmund",
           "pg": 5,
           "v": 3,
@@ -1179,16 +1188,16 @@
           "pt": 10
         },
         {
-          "pos": 11,
-          "squadra": "Aston Villa",
-          "pg": 5,
+          "pos": 12,
+          "squadra": "Galatasaray",
+          "pg": 6,
           "v": 3,
-          "p": 0,
+          "p": 1,
           "s": 2,
-          "pt": 9
+          "pt": 10
         },
         {
-          "pos": 12,
+          "pos": 13,
           "squadra": "Inter",
           "pg": 5,
           "v": 3,
@@ -1197,34 +1206,43 @@
           "pt": 9
         },
         {
-          "pos": 13,
-          "squadra": "Club Brugge",
-          "pg": 5,
-          "v": 3,
-          "p": 0,
-          "s": 2,
-          "pt": 9
-        },
-        {
           "pos": 14,
-          "squadra": "Galatasaray",
-          "pg": 5,
+          "squadra": "Club Brugge",
+          "pg": 6,
           "v": 3,
           "p": 0,
-          "s": 2,
+          "s": 3,
           "pt": 9
         },
         {
           "pos": 15,
-          "squadra": "Bayern",
-          "pg": 5,
-          "v": 2,
-          "p": 2,
-          "s": 1,
-          "pt": 8
+          "squadra": "Villarreal",
+          "pg": 6,
+          "v": 3,
+          "p": 0,
+          "s": 3,
+          "pt": 9
         },
         {
           "pos": 16,
+          "squadra": "Bayern",
+          "pg": 6,
+          "v": 2,
+          "p": 2,
+          "s": 2,
+          "pt": 8
+        },
+        {
+          "pos": 17,
+          "squadra": "Man United",
+          "pg": 6,
+          "v": 2,
+          "p": 2,
+          "s": 2,
+          "pt": 8
+        },
+        {
+          "pos": 18,
           "squadra": "Fenerbahçe",
           "pg": 5,
           "v": 2,
@@ -1233,7 +1251,7 @@
           "pt": 8
         },
         {
-          "pos": 17,
+          "pos": 19,
           "squadra": "Stuttgart",
           "pg": 5,
           "v": 2,
@@ -1242,26 +1260,8 @@
           "pt": 7
         },
         {
-          "pos": 18,
-          "squadra": "Atleti",
-          "pg": 5,
-          "v": 2,
-          "p": 1,
-          "s": 2,
-          "pt": 7
-        },
-        {
-          "pos": 19,
-          "squadra": "Man United",
-          "pg": 5,
-          "v": 2,
-          "p": 1,
-          "s": 2,
-          "pt": 7
-        },
-        {
           "pos": 20,
-          "squadra": "Bodø/Glimt",
+          "squadra": "Atleti",
           "pg": 5,
           "v": 2,
           "p": 1,
