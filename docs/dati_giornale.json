@@ -1,19 +1,19 @@
 {
-  "aggiornamento": "23/12/2026 06:10",
+  "aggiornamento": "24/12/2026 06:11",
   "meteo": {
-    "min": 3.0,
-    "max": 5.8,
+    "min": -0.5,
+    "max": 4.8,
     "pioggia": 0
   },
   "ai": {
     "prima_pagina": {
-      "titolo_principale": "Edizione Sportiva del 23/12/2026",
+      "titolo_principale": "Edizione Sportiva del 24/12/2026",
       "occhiello": "Primo Piano",
       "editoriale": "Aggiornamento sulle principali notizie sportive della giornata.",
       "spalla": [
-        "Sport in TV oggi, venerdì 4 dicembre 2026: orari e canali di calcio, tennis e motori ",
         "Il calcio in TV oggi (e non solo): tutti gli eventi e gli orari",
-        "Sport in TV oggi, sabato 5 dicembre 2026: orari e canali di calcio, motori e basket -"
+        "Il calcio in TV oggi (e non solo): tutti gli eventi e gli orari",
+        "Lo Sport sulle Prime Pagine dei Giornali, Lunedi 12 Ottobre 2026"
       ]
     },
     "juventus": {
@@ -23,8 +23,8 @@
           "occhiello": "Campo & Squadra",
           "titolo": "Ultime novità in casa Juventus",
           "paragrafi": [
-            "JDN Juventus Daily News Posts JDN Juventus Daily News · 2026-12-21T04:20:02+00:00\n⚪⚫ 𝗝𝘂𝘃𝗲, 𝘁𝗿𝗶𝗱𝗲𝗻𝘁𝗲 𝗲 𝗺𝗲𝗿𝗰𝗮𝘁𝗼\nConfortato dal ritorno di Kolo e dall'efficacia di Woltemade, Spalletti studia il tridente con Yildiz dopo la ",
-            "Kessié, Milan-Alvyn Sanches, Napoli sul 💎 della Juve: il mercato di oggi🤑 / OneFootball OneFootball Video\nProtagoniste anche le big del nostro campionato, impegnato dietro la scrivania dopo la prima giornata. Scopriamo i"
+            "main-background JuventusNotizie Juventus Notizie Spalletti mangia il panettone, ma la Roma può ancora cambiare il suo Natale 22:5018/12/2026 Juventus v AC Monza - Serie A 2026/27 Roma vs Juventus: Dove guardare la partit",
+            "JDN Juventus Daily News Posts JDN Juventus Daily News · 2026-12-21T04:20:02+00:00\n⚪⚫ 𝗝𝘂𝘃𝗲, 𝘁𝗿𝗶𝗱𝗲𝗻𝘁𝗲 𝗲 𝗺𝗲𝗿𝗰𝗮𝘁𝗼\nConfortato dal ritorno di Kolo e dall'efficacia di Woltemade, Spalletti studia il tridente con Yildiz dopo la "
           ]
         }
       ],
@@ -51,33 +51,33 @@
             "ospite": "Conference League: risultati in diretta e partite di og",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "casa": "Europa Conference League in Diretta [LIVE]",
             "ospite": "Europa Conference League in diretta - Risultati delle p",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "casa": "Europa League e Conference: i risultati de",
-            "ospite": "Conference League, tutti i risultati della prima giorna",
+            "casa": "Classifica Europa Conference League - UEFA",
+            "ospite": "Classifica Europa Conference League - UEFA - 2026/2027\n",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "prossime_partite": [
           {
             "casa": "Risultati Live UEFA Europa Conference League di Oggi · ",
             "ospite": "Calendario / Aggiornamento",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "casa": "Europa Conference League in Diretta [LIVE] : Risultati ",
             "ospite": "Calendario / Aggiornamento",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -89,33 +89,33 @@
             "ospite": "Conference League: risultati in diretta e partite di og",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "casa": "Europa Conference League in Diretta [LIVE]",
             "ospite": "Europa Conference League in diretta - Risultati delle p",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "casa": "Europa League e Conference: i risultati de",
-            "ospite": "Conference League, tutti i risultati della prima giorna",
+            "casa": "Classifica Europa Conference League - UEFA",
+            "ospite": "Classifica Europa Conference League - UEFA - 2026/2027\n",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "prossime_partite": [
           {
             "casa": "Risultati Live UEFA Europa Conference League di Oggi · ",
             "ospite": "Calendario / Aggiornamento",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "casa": "Europa Conference League in Diretta [LIVE] : Risultati ",
             "ospite": "Calendario / Aggiornamento",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -125,37 +125,37 @@
       "serie_b": {
         "ultimi_risultati": [
           {
-            "casa": "Serie B, la 23a giornata: i risultati in d",
-            "ospite": "Serie B, la 23a giornata: i risultati in diretta e la c",
+            "casa": "Risultati Serie B e Diretta Gol: classific",
+            "ospite": "Risultati Serie B in diretta: partite di oggi e classif",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "casa": "Classifica Serie A, B e C 2026: punti, for",
             "ospite": "Classifica Serie A, B e C aggiornata in tempo reale Cla",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "casa": "Risultati Serie B e Diretta Gol: classific",
-            "ospite": "Risultati Serie B in diretta: partite di oggi e classif",
+            "casa": "Serie B, la classifica 2026 2027 aggiornat",
+            "ospite": "Serie B, la classifica 2026-2027. I risultati e i gol d",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "prossime_partite": [
           {
-            "casa": "Serie B, la 23a giornata: i risultati in diretta e la c",
+            "casa": "Risultati Serie B e Diretta Gol: classifica e partite d",
             "ospite": "Calendario / Aggiornamento",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "casa": "Classifica Serie A, B e C 2026: punti, forma, marcatori",
             "ospite": "Calendario / Aggiornamento",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -167,33 +167,33 @@
             "ospite": "Serie D: Reggina oggi in campo per riprendersi la vetta",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
-          },
-          {
-            "casa": "Reggina — classifica, partite e statistich",
-            "ospite": "Italy Serie D · Serie D, Group I 26/27 Reggina è 2ª in ",
-            "gol_casa": "-",
-            "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "casa": "Serie A, risultati e classifica dopo l'und",
             "ospite": "CLASSIFICA · · · · --- · --- · · Reggina · 26 · · Sambi",
             "gol_casa": "-",
             "gol_ospite": "-",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
+          },
+          {
+            "casa": "Reggina — classifica, partite e statistich",
+            "ospite": "Italy Serie D · Serie D, Group I 26/27 Reggina è 2ª in ",
+            "gol_casa": "-",
+            "gol_ospite": "-",
+            "data": "24/12/2026"
           }
         ],
         "prossime_partite": [
           {
             "casa": "Serie D: Reggina oggi in campo per riprendersi la vetta",
             "ospite": "Calendario / Aggiornamento",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "casa": "Reggina — classifica, partite e statistiche · ScoreTren",
+            "casa": "Serie A, risultati e classifica dopo l'undicesima giorn",
             "ospite": "Calendario / Aggiornamento",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -206,33 +206,33 @@
               "ospite": "Risultati Serie C - tutti i gironi Classifica Serie C -",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             },
             {
               "casa": "Classifica Serie A, B e C 2026: punti, for",
               "ospite": "Classifica Serie A, B e C aggiornata in tempo reale Cla",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             },
             {
-              "casa": "Serie C - Tutti i risultati del campionato",
-              "ospite": "Il calendario, i risultati, i marcatori e le classifich",
+              "casa": "Serie C girone B. Conclusa la giornata 24:",
+              "ospite": "Serie C girone B. Conclusa la giornata 24: ecco come ca",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             }
           ],
           "prossime_partite": [
             {
               "casa": "Risultati Serie C Live: Classifiche Gironi A, B, C e Pa",
               "ospite": "Calendario / Aggiornamento",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             },
             {
               "casa": "Classifica Serie A, B e C 2026: punti, forma, marcatori",
               "ospite": "Calendario / Aggiornamento",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             }
           ],
           "classifica": []
@@ -244,33 +244,33 @@
               "ospite": "Risultati Serie C - tutti i gironi Classifica Serie C -",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             },
             {
               "casa": "Classifica Serie A, B e C 2026: punti, for",
               "ospite": "Classifica Serie A, B e C aggiornata in tempo reale Cla",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             },
             {
-              "casa": "Serie C - Tutti i risultati del campionato",
-              "ospite": "Il calendario, i risultati, i marcatori e le classifich",
+              "casa": "Serie C girone B. Conclusa la giornata 24:",
+              "ospite": "Serie C girone B. Conclusa la giornata 24: ecco come ca",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             }
           ],
           "prossime_partite": [
             {
               "casa": "Risultati Serie C Live: Classifiche Gironi A, B, C e Pa",
               "ospite": "Calendario / Aggiornamento",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             },
             {
               "casa": "Classifica Serie A, B e C 2026: punti, forma, marcatori",
               "ospite": "Calendario / Aggiornamento",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             }
           ],
           "classifica": []
@@ -282,33 +282,33 @@
               "ospite": "Risultati Serie C - tutti i gironi Classifica Serie C -",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             },
             {
               "casa": "Classifica Serie A, B e C 2026: punti, for",
               "ospite": "Classifica Serie A, B e C aggiornata in tempo reale Cla",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             },
             {
-              "casa": "Serie C - Tutti i risultati del campionato",
-              "ospite": "Il calendario, i risultati, i marcatori e le classifich",
+              "casa": "Serie C girone B. Conclusa la giornata 24:",
+              "ospite": "Serie C girone B. Conclusa la giornata 24: ecco come ca",
               "gol_casa": "-",
               "gol_ospite": "-",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             }
           ],
           "prossime_partite": [
             {
               "casa": "Risultati Serie C Live: Classifiche Gironi A, B, C e Pa",
               "ospite": "Calendario / Aggiornamento",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             },
             {
               "casa": "Classifica Serie A, B e C 2026: punti, forma, marcatori",
               "ospite": "Calendario / Aggiornamento",
-              "data": "23/12/2026"
+              "data": "24/12/2026"
             }
           ],
           "classifica": []
@@ -317,29 +317,29 @@
       "basket_serie_a": {
         "ultimi_risultati": [
           {
-            "evento": "LBA - I risultati della 1a giornata 2026-2027 e la classifica aggiornata",
-            "esito": "LBA - I risultati della 1a giornata 2026-2027 e la classifica aggiornata LBA SERIE A: LA CLASSI...",
-            "data": "23/12/2026"
-          },
-          {
             "evento": "LBA Serie A, i risultati della 4a giornata e la classifica aggiornata: Virtus Bo",
             "esito": "LBA Serie A, i risultati della 4a giornata e la classifica aggiornata: Virtus Bologna in vetta ...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "evento": "Serie A LBA 2026/27: classifica, risultati, tabellini e statistiche · TK",
             "esito": "Serie A LBA 2026/2027 Classifica · \\ · Squadra · G · V · P · V% · PT+ · PT- · +/- · Ultime 5 · ...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
+          },
+          {
+            "evento": "LBA Serie A · Calendario, risultati della 12^ giornata e la classifica",
+            "esito": "12ª giornata – Serie A SisalClub LBA Serie A – Classifica 12a giornata · · · · · · · · · · · --...",
+            "data": "24/12/2026"
           }
         ],
         "prossime_gare": [
           {
-            "evento": "Aggiornamento: LBA - I risultati della 1a giornata 2026-2027 e la classifica aggiornata",
-            "data": "23/12/2026"
+            "evento": "Aggiornamento: LBA Serie A, i risultati della 4a giornata e la classifica aggiornata: Virt",
+            "data": "24/12/2026"
           },
           {
-            "evento": "Aggiornamento: LBA Serie A, i risultati della 4a giornata e la classifica aggiornata: Virt",
-            "data": "23/12/2026"
+            "evento": "Aggiornamento: Serie A LBA 2026/27: classifica, risultati, tabellini e statistiche · TK",
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -349,27 +349,27 @@
           {
             "evento": "EuroLeague Basketball - 18a giornata: calendario, risultati, classifica",
             "esito": "Diciottesima giornata di EuroLeague EuroLeague 2026/27 – Classifica dopo 17 giornate · · · · · ...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "evento": "EuroLeague Basketball - 18a giornata: calendario, risultati, classifica",
-            "esito": "Diciottesima giornata di EuroLeague · · · · · · · --- · --- · --- · --- · --- · · 18/12 · 18:30...",
-            "data": "23/12/2026"
+            "evento": "EuroLeague Basketball - 16a giornata: calendario, risultati, classifica. Olympia",
+            "esito": "Sedicesima giornata di EuroLeague EuroLeague 2026/27 – Classifica parziale dopo 16 giornate · ·...",
+            "data": "24/12/2026"
           },
           {
-            "evento": "Eurolega Basket Classifica, Risultati Live e Calendario (26/27) · All Football",
-            "esito": "Eurolega Basket – Classifica, Risultati e Calendario (26/27) Ultimi Risultati Finali (18) · Dat...",
-            "data": "23/12/2026"
+            "evento": "Eurolega in Diretta [LIVE] : Risultati Basket Europa in tempo reale",
+            "esito": "Eurolega in diretta - Risultati delle partite in tempo reale (Basket Europa) Classifica Euroleg...",
+            "data": "24/12/2026"
           }
         ],
         "prossime_gare": [
           {
             "evento": "Aggiornamento: EuroLeague Basketball - 18a giornata: calendario, risultati, classifica",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "evento": "Aggiornamento: EuroLeague Basketball - 18a giornata: calendario, risultati, classifica",
-            "data": "23/12/2026"
+            "evento": "Aggiornamento: EuroLeague Basketball - 16a giornata: calendario, risultati, classifica. Ol",
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -379,27 +379,27 @@
           {
             "evento": "Notizie di Tennis: News di oggi, Risultati e Classifiche - Pagina 587",
             "esito": "SEGUI I TORNEI Salute Classifica ATP\n1. Jannik Sinner 10.950\n2. Alexander Zverev 10.070\n3. Carl...",
-            "data": "23/12/2026"
-          },
-          {
-            "evento": "Tornei di tennis 2026: vincitori e risultati degli italiani",
-            "esito": "La stagione I tornei del 2026 Nella stagione 2026 ESPN registra 160 tornei ATP e WTA già conclu...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "evento": "Classifica ATP e WTA Live - Youaretennis",
             "esito": "ATP · WTA Classifica ATP e WTA Live Ranking aggiornato in tempo reale, punti live durante i tor...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
+          },
+          {
+            "evento": "Tornei di tennis 2026: vincitori e risultati degli italiani",
+            "esito": "La stagione I tornei del 2026 Nella stagione 2026 ESPN registra 160 tornei ATP e WTA già conclu...",
+            "data": "24/12/2026"
           }
         ],
         "prossime_gare": [
           {
             "evento": "Aggiornamento: Notizie di Tennis: News di oggi, Risultati e Classifiche - Pagina 587",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "evento": "Aggiornamento: Tornei di tennis 2026: vincitori e risultati degli italiani",
-            "data": "23/12/2026"
+            "evento": "Aggiornamento: Classifica ATP e WTA Live - Youaretennis",
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -409,27 +409,27 @@
           {
             "evento": "Risultati classifiche gare ciclismo - Prossime gare ciclismo",
             "esito": "3 2 1 4 2 scheda 7° Negrente Mattia ( XDS ASTANA DEVELOPMENT TEAM ) 99 2 2 0 1 3 scheda 8° Maga...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "evento": "Risultati Mondiali di Ciclismo 2026 oggi: classifica LIVE, tutte le gare in temp",
             "esito": "Campionati del mondo di ciclismo su strada 2026: risultati, ordine d'arrivo e classifiche LIVE\n...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "evento": "Ciclismo Elite-Under23 - Classifica, Risultati e Prossime Gare Categoria Elite-U",
-            "esito": "Risultati Gare Categoria Elite-Under23 2026:\n2026-06-14 - VENETO - GAMBELLARA (VI)9 TROFEO MEMO...",
-            "data": "23/12/2026"
+            "evento": "Ciclismo Esordienti - Classifica, Risultati e Prossime Gare Categoria Esordienti",
+            "esito": "ABRUZZO BASILICATA CALABRIA CAMPANIA EMILIA ROMAGNA FRIULI VENEZIA G. LAZIO LIGURIA LOMBARDIA M...",
+            "data": "24/12/2026"
           }
         ],
         "prossime_gare": [
           {
             "evento": "Aggiornamento: Risultati classifiche gare ciclismo - Prossime gare ciclismo",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "evento": "Aggiornamento: Risultati Mondiali di Ciclismo 2026 oggi: classifica LIVE, tutte le gare in",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -438,28 +438,28 @@
         "ultimi_risultati": [
           {
             "evento": "MotoGP™ Risultati e Classifiche · 2026",
-            "esito": "Risultati Most popular\nlabel.sliderNext\n- 00:41:08 \\ MotoGP™ VIDEOPASS \\ After the Flag: l'anal...",
-            "data": "23/12/2026"
-          },
-          {
-            "evento": "MotoGP™ Risultati e Classifiche · 2026",
-            "esito": "Risultati\n- Risultati\n- Classifiche\n- Statistiche\n- Record Most popular Precedente label.slider...",
-            "data": "23/12/2026"
+            "esito": "- English\n- Español\n- Italiano\n- Français\n- Deutsch\n- Português\n- Indonesian\n- 日本語 [...] Risult...",
+            "data": "24/12/2026"
           },
           {
             "evento": "MotoGP™ Risultati e Classifiche · 2026",
             "esito": "Risultati Most popular\nlabel.sliderNext\n- 00:05:39 \\ Tutto d'oro: gli highlights del campione d...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
+          },
+          {
+            "evento": "Risultati & Classifica Gara MotoGP Italia 2026 · motogpsepang.com",
+            "esito": "RISULTATI GARA / MotoGP Italia 2026\n5° – Fabio Di Giannantonio (Ducati) +5.453 6° – Pedro Acost...",
+            "data": "24/12/2026"
           }
         ],
         "prossime_gare": [
           {
             "evento": "Aggiornamento: MotoGP™ Risultati e Classifiche · 2026",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "evento": "Aggiornamento: MotoGP™ Risultati e Classifiche · 2026",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -467,29 +467,29 @@
       "sci_alpino": {
         "ultimi_risultati": [
           {
-            "evento": "Classifica Coppa del Mondo sci alpino maschile 2026-2027: Pinheiro Braathen al c",
-            "esito": "Classifica Coppa del Mondo sci alpino maschile 2026-2027: Pinheiro Braathen al comando, Vinatze...",
-            "data": "23/12/2026"
-          },
-          {
             "evento": "Sci Alpino in cifre - Statistiche della Coppa del Mondo",
             "esito": "Classifica aggiornata alla Coppa del Mondo 2026 · Pos · Nazione · ALL · DH · SG · GS · SL · KB ...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
+          },
+          {
+            "evento": "Classifica Coppa del Mondo sci alpino maschile 2026-2027: Pinheiro Braathen allu",
+            "esito": "Classifica Coppa del Mondo sci alpino maschile 2026-2027: Pinheiro Braathen allunga in testa\nPi...",
+            "data": "24/12/2026"
           },
           {
             "evento": "Classifica generale e classifiche di specialità della Coppa del Mondo di sci alp",
             "esito": "Classifica Generale Coppa del Mondo di Sci Alpino maschile 2026-27\n01. PINHEIRO BRAATHEN Lucas ...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "prossime_gare": [
           {
-            "evento": "Aggiornamento: Classifica Coppa del Mondo sci alpino maschile 2026-2027: Pinheiro Braathen",
-            "data": "23/12/2026"
+            "evento": "Aggiornamento: Sci Alpino in cifre - Statistiche della Coppa del Mondo",
+            "data": "24/12/2026"
           },
           {
-            "evento": "Aggiornamento: Sci Alpino in cifre - Statistiche della Coppa del Mondo",
-            "data": "23/12/2026"
+            "evento": "Aggiornamento: Classifica Coppa del Mondo sci alpino maschile 2026-2027: Pinheiro Braathen",
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -497,29 +497,29 @@
       "biathlon": {
         "ultimi_risultati": [
           {
-            "evento": "Classifica Coppa del Mondo biathlon maschile 2026-2027: Wright allunga su Perrot",
-            "esito": "Classifica Coppa del Mondo biathlon maschile 2026-2027: Wright allunga su Perrot, Giacomel ai m...",
-            "data": "23/12/2026"
+            "evento": "La Coppa del mondo di biathlon 2026/27 parte da Kontiolahti: la Germania con sei",
+            "esito": "La Coppa del mondo di biathlon 2026/27 parte da Kontiolahti: la Germania con sei posti per gene...",
+            "data": "24/12/2026"
           },
           {
             "evento": "Risultati Biathlon LIVE a Hochfilzen Coppa del mondo 2026 / 2027: gare e classif",
             "esito": "Coppa del mondo di biathlon 2026/27 a Hochfilzen LIVE: risultati, ordine di arrivo e aggiorname...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "evento": "Coppa del Mondo di biathlon 2026 - Wikipedia",
             "esito": "Coppa del Mondo di biathlon 2026\nIn campo femminile la francese Lou Jeanmonnot ha vinto la Copp...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "prossime_gare": [
           {
-            "evento": "Aggiornamento: Classifica Coppa del Mondo biathlon maschile 2026-2027: Wright allunga su P",
-            "data": "23/12/2026"
+            "evento": "Aggiornamento: La Coppa del mondo di biathlon 2026/27 parte da Kontiolahti: la Germania co",
+            "data": "24/12/2026"
           },
           {
             "evento": "Aggiornamento: Risultati Biathlon LIVE a Hochfilzen Coppa del mondo 2026 / 2027: gare e cl",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -529,27 +529,27 @@
           {
             "evento": "Federazione Italiana Nuoto - Risultati e classifiche",
             "esito": "Risultati e classifiche nuoto Questa sezione contiene classifiche e risultati delle gare nazion...",
-            "data": "23/12/2026"
-          },
-          {
-            "evento": "Pechino. Day 5 PM. Il programma pomeridiano, La startlist.",
-            "esito": "DAY 6 – Domenica 6 dicembre\n1. Kate Douglass (USA) 22.57 WR\n2. Gretchen Walsh (USA) 22.69\n3. 3)...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "evento": "Pechino. Day 1 AM. Sara Curtis da primato italiano nei 100 dorso (55.31). Razzet",
             "esito": "400 SL D: Lani Pallister (AUS) 3:56.11 – =13) Quadarella - Cesarano 4:01.61 • 100 DO D: Kathari...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
+          },
+          {
+            "evento": "Pechino. Day 1 AM. Sara Curtis da primato italiano nei 100 dorso (55.31). Razzet",
+            "esito": "400 SL D: Lani Pallister (AUS) 3:56.11 – =13) Quadarella - Cesarano 4:01.61 • 100 DO D: Kathari...",
+            "data": "24/12/2026"
           }
         ],
         "prossime_gare": [
           {
             "evento": "Aggiornamento: Federazione Italiana Nuoto - Risultati e classifiche",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "evento": "Aggiornamento: Pechino. Day 5 PM. Il programma pomeridiano, La startlist.",
-            "data": "23/12/2026"
+            "evento": "Aggiornamento: Pechino. Day 1 AM. Sara Curtis da primato italiano nei 100 dorso (55.31). R",
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
@@ -559,41 +559,35 @@
           {
             "evento": "FIDAL - Federazione Italiana Di Atletica Leggera",
             "esito": "Risultati e Classifiche · · · · --- · --- · · MANIFESTAZIONI No Stadia Anno 2026 · DATA · · XII...",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "evento": "Risultati Gare · Atletica Leggera · FTAL",
             "esito": "Risultati Seguici su... Ftal - Tutti i diritti riservati.",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
-            "evento": "FIDAL - Federazione Italiana Di Atletica Leggera",
-            "esito": "No Stadia. Il fine settimana in regione A Trino in palio i titoli regionali della Mezza Dodecar...",
-            "data": "23/12/2026"
+            "evento": "Risultati, classifiche e comunicazioni - CSI Bologna - Centro Sportivo Italiano ",
+            "esito": "Ultime News di Atletica Campionato Provinciale di Atletica Leggera: risultati e classifiche\n* C...",
+            "data": "24/12/2026"
           }
         ],
         "prossime_gare": [
           {
             "evento": "Aggiornamento: FIDAL - Federazione Italiana Di Atletica Leggera",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           },
           {
             "evento": "Aggiornamento: Risultati Gare · Atletica Leggera · FTAL",
-            "data": "23/12/2026"
+            "data": "24/12/2026"
           }
         ],
         "classifica": []
       }
     },
     "guida_tv": {
-      "sintesi": "Palinsesto sportivo del 23/12/2026",
+      "sintesi": "Palinsesto sportivo del 24/12/2026",
       "eventi": [
-        {
-          "ora": "TV / Streaming",
-          "sport": "Sport",
-          "evento": "Sport in TV oggi, lunedì 23 novembre 2026: orari e canali di calcio, tennis e ba",
-          "canale": "Vedi programmazione"
-        },
         {
           "ora": "TV / Streaming",
           "sport": "Sport",
@@ -603,7 +597,13 @@
         {
           "ora": "TV / Streaming",
           "sport": "Sport",
-          "evento": "Sport in TV oggi, giovedì 17 dicembre 2026: orari e canali di calcio, basket e v",
+          "evento": "Sport in TV oggi, sabato 12 dicembre 2026: programma, canali e dirette streaming",
+          "canale": "Vedi programmazione"
+        },
+        {
+          "ora": "TV / Streaming",
+          "sport": "Sport",
+          "evento": "Sport in TV oggi, giovedì 26 novembre 2026: orari e canali di calcio, tennis e b",
           "canale": "Vedi programmazione"
         },
         {
@@ -615,7 +615,7 @@
       ]
     },
     "almanacco": {
-      "santo_del_giorno": "Santo del giorno (23/12/2026) — aggiornamento in corso",
+      "santo_del_giorno": "Santo del giorno (24/12/2026) — aggiornamento in corso",
       "oroscopo": "Giornata favorevole per organizzare impegni e recupero fisico. Segni di terra e acqua in evidenza."
     }
   },
